@@ -1994,3 +1994,50 @@ O menu levava a `/pt/lancamentos` e o "Ver todos" do carrossel da home a `/pt/la
 único lançamento, com as mesmas peças). Agora tudo leva a `/pt/lancamentos` (home, bloco da página Coleções e mapa do
 site); o endereço de cada lançamento redireciona para ela (308, `next.config.ts`, também `/en/new-arrivals/...`) e saiu
 do sitemap. A página por lançamento continua no código, sem link.
+
+## 46. 30/11/2026: reunião de 27/11, página da peça nova e o que a Franccino pediu em 30/11
+
+Branch `claude/ecstatic-euler-f4dvdt` (saída da `main` = `develop` em 30/11). Sem PR ainda: o CI só roda em PR, e os
+testes da API desta seção (Pest) não rodaram nesta máquina (PHP 8.3, sem `vendor`; o Pint veio do `builds/pint` do
+repositório laravel/pint, só para o hook do commit).
+
+- **Home:** designers logo depois de Área interna e Área externa; setas na faixa de designers (`RailArrows`: avança ou
+  volta um retrato mexendo no tempo da animação de CSS; com movimento reduzido, rola a faixa).
+- **Menu Produtos:** "Ver todos os produtos" embaixo das duas áreas (`.nav-panel__everything`).
+- **Área do Profissional:** Acabamentos como terceira entrada (pedido de 27/11).
+- **Galerias da Fábrica e do Corporativo:** "Fechar" no lugar de "Ver menos".
+- **Casoca:** só no rodapé (sai do topo; Instagram e Pinterest continuam lá em cima, à espera da decisão do Marcelo).
+- **Listas ("Ver mais"):** sem o limite de 3 somas; o próximo grupo entra sozinho perto do fim da grade, até a última
+  peça (pedido de 30/11: "pode deixar a tela grande"). Testado na Área interna: 24 → 186 peças, sem pular de página.
+- **Página da peça (versão 1 do PDF de 19/11, com o nome em destaque em cima, pedido do Matheus):**
+  - nome e linha em cima; esteira de fotos (a foto no centro, as vizinhas cortadas, contador, Fotos/3D embaixo);
+  - ficha: frase, designer, linha, área, referência, medidas em linha, cores, variações, acabamento e a lista;
+  - ao lado, linhas que abrem (`<details>`): Sobre a peça, Materiais e acabamentos, Medidas, Arquivos para projeto;
+  - "A peça em projeto": foto de ambiente de borda a borda e duas fotos de uso, vindas de `ambient_photos` (fotos com
+    ponto clicável da peça; aparece quando a API publicada mandar o campo);
+  - ficha técnica em três colunas, em areia (`#ficha-tecnica`): medidas com o desenho da fábrica, materiais com as
+    amostras, arquivos; depois o designer e "Mais peças de {designer}";
+  - botão da lista de desejos só com a sacolinha (o texto fica no `title` e para o leitor de tela);
+  - saiu o desenho de caixas calculado das medidas (`DimensionDrawing`, `dimension-drawing.ts`): o desenho só aparece
+    com o desenho técnico da fábrica (`technical_drawing`).
+- **API (migration nenhuma, só coleções de mídia):** `Product` ganhou `technical_drawing` (PNG/WebP); `Collection`
+  ganhou `card` (arte do cartão da página Coleções). Os dois no painel, na API de gestão (`Resources.php`), na
+  importação em massa e em `docs/api.md` e `docs/data-model.md`. `ProductDetail` manda `technical_drawing` e
+  `ambient_photos`; `CollectionCard` manda `card`.
+- **Fotos das coleções (pergunta do Matheus):** o site novo recortava o banner largo (1920 × 500) num bloco 16:9 e
+  perdia o nome e a nitidez. O site antigo usa uma arte própria, 900 × 576, com "COLEÇÃO X" escrito. A lista
+  `api/database/data/wordpress/2026-11-30-cartoes-colecoes.json` põe as 11 artes do site antigo no campo `card` no
+  deploy (`content:apply collections`); o cartão mostra a arte inteira (25:16). As artes têm só 900 px: em tela retina
+  ficam um pouco moles; vale pedir os originais.
+
+### 46.1 Pendente (depende de arquivo ou token)
+
+- **Material de 30/11 (Franccino):** banner da home só com o vídeo "FRANCCINO CLARA ARTE - HORIZONTAL - V4.mp4"; banners
+  de Área interna, Área externa, Fábrica e Produtos; texto novo da Fábrica; tirar as fotos avulsas depois do segundo
+  vídeo da Fábrica. Os links do OneDrive pedem login (nem a API nem o navegador sem conta baixam): pedir os arquivos no
+  Google Drive. O vídeo precisa ser comprimido antes (H.264, 1080p, sem áudio, até ~8 MB, com capa).
+- **Desenho técnico:** converter os DWG do Drive em PNG (LibreDWG → SVG → PNG, fora do site; aprovado pelo Pedro Ivo em
+  30/11) e enviar como `technical_drawing` pela importação. Precisa do `GOOGLE_DRIVE_TOKEN` e do `CONTENT_IMPORT_TOKEN`.
+- **Catálogos:** 7 PDFs na pasta `CATÁLOGOS` do Drive (30/11), a enviar como arquivo "Catálogo" (mesmos tokens).
+- **Blocos da Poltrona Augusta** (26/11) e 8 imagens de peças novas (24 e 25/11) no Drive.
+- **Lançamentos:** a foto que o Matheus vai mandar.

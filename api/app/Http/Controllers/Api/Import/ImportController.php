@@ -39,8 +39,8 @@ class ImportController extends Controller
 {
     /** Collections each kind of record accepts, and how the record is found. */
     private const TARGETS = [
-        'product' => ['model' => Product::class, 'key' => 'slug->pt', 'collections' => ['cover', 'gallery', 'cutout', 'model_3d']],
-        'project' => ['model' => Project::class, 'key' => 'slug->pt', 'collections' => ['cover', 'gallery', 'video', 'video_poster']],
+        'product' => ['model' => Product::class, 'key' => 'slug->pt', 'collections' => ['cover', 'gallery', 'cutout', 'model_3d', 'technical_drawing', 'top_view']],
+        'project' => ['model' => Project::class, 'key' => 'slug->pt', 'collections' => ['cover', 'card', 'gallery', 'video', 'video_poster']],
         'designer' => ['model' => Designer::class, 'key' => 'slug', 'collections' => ['portrait', 'signature']],
         'collection' => ['model' => Collection::class, 'key' => 'slug->pt', 'collections' => ['cover', 'gallery', 'video', 'video_poster']],
         'launch' => ['model' => Launch::class, 'key' => 'slug->pt', 'collections' => ['cover', 'gallery']],

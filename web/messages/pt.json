@@ -77,7 +77,8 @@
     "areaAll": "Ver todos",
     "collectionsAll": "Ver todas",
     "submenu": "Mostrar as opções de {area}",
-    "seeAllLine": "Ver tudo"
+    "seeAllLine": "Ver tudo",
+    "allProducts": "Ver todos os produtos"
   },
   "quote": {
     "viewList": "Ver a lista de desejos",
@@ -329,7 +330,24 @@
     "variants": {
       "title": "Variações"
     },
-    "back": "Voltar"
+    "back": "Voltar",
+    "pdp": {
+      "dims": "{value} cm",
+      "dimsRound": "Ø {value} cm",
+      "sku": "Referência",
+      "designer": "Designer",
+      "line": "Linha",
+      "collection": "Coleção",
+      "materialsFinishes": "Materiais e acabamentos",
+      "dimensions": "Medidas",
+      "files": "Arquivos para projeto",
+      "filesLead": "Blocos 3D e 2D, modelo 3D e ficha técnica desta peça.",
+      "filesLink": "Ver os arquivos",
+      "technical": "Ficha técnica",
+      "inProject": "A peça em projeto",
+      "ambientLabel": "Fotos de uso",
+      "moreBy": "Mais peças de {name}"
+    }
   },
   "catalog": {
     "filters": {
@@ -410,7 +428,6 @@
     "loadMore": {
       "button": "Ver mais",
       "loading": "Carregando…",
-      "nextPage": "Ver as próximas peças",
       "count": "{shown} de {total} peças",
       "error": "Não foi possível carregar mais peças. Por favor, tente novamente.",
       "previousPage": "Ver as peças anteriores"
@@ -518,6 +535,10 @@
       "short": "Os catálogos das coleções e das linhas, em PDF.",
       "empty": "Os catálogos estarão aqui em breve.",
       "download": "Baixar"
+    },
+    "finishes": {
+      "title": "Acabamentos",
+      "short": "As madeiras, os tecidos e os demais materiais das peças."
     },
     "all": {
       "button": "Baixar todos os arquivos da coleção",
@@ -630,7 +651,9 @@
     "designers": {
       "title": "Quem assina as peças",
       "lead": "Designers e estúdios que assinam peças com a fábrica.",
-      "all": "Todos os designers"
+      "all": "Todos os designers",
+      "previous": "Designer anterior",
+      "next": "Próximo designer"
     },
     "factory": {
       "cta": "Conheça a fábrica"
@@ -968,7 +991,7 @@
   },
   "gallery": {
     "more": "Ver mais {count, plural, one {# imagem} other {# imagens}}",
-    "less": "Ver menos",
+    "less": "Fechar",
     "open": "Ver {count, plural, one {a imagem} other {as # imagens}}",
     "openAt": "Abrir a imagem {index}",
     "close": "Fechar as imagens"

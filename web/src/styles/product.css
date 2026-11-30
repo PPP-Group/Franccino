@@ -1,33 +1,3 @@
-/*
-  Página de produto: galeria, painel, blocos (acabamentos, medidas, compra,
-  downloads) e faixa do designer, portados de
-  design/prototype/assets/styles.css (bloco "product page" 1034-1388,
-  `.designer-strip--text` 1936-1938 e, do `@media (max-width: 640px)`
-  1821-1838, `.designer-strip > :first-child` e `.buy__secondary`), com os
-  ajustes do plano P4 (Task 7, Step 4):
-  - `var(--ink-2)` → `var(--ink-muted)`; `var(--ok)` → `var(--garden)`.
-  - `.gallery__stage.is-swapping img` e `.stage-3d__label` (só no protótipo)
-    removidos.
-  - `.thumbs button[aria-current='true']` → `[aria-pressed='true']`.
-  - `.swatch span` → `.swatch img, .swatch__fallback`, com `object-fit: cover`.
-  - `.downloads a` → `.download > button` (a Task 8 troca o link por botão que
-    busca a URL assinada sob demanda).
-  - `.swatch` usa `var(--line-field)` na borda (R17: contraste ≥ 3:1; `--line`
-    sozinho fica abaixo disso).
-*/
-
-.product {
-  display: grid;
-  /*
-    A foto é o centro da página (retorno de 17/11/2026): a coluna dela fica com dois terços da largura, e o painel de
-    texto nunca fica abaixo de 20rem (acabamentos, medidas e o botão da lista cabem ali).
-  */
-  grid-template-columns: minmax(0, 2fr) minmax(20rem, 1fr);
-  gap: clamp(var(--space-6), 4vw, var(--space-8));
-  align-items: start;
-  padding-bottom: var(--section-y-tight);
-}
-
 .gallery {
   display: grid;
   gap: var(--space-3);
@@ -186,24 +156,6 @@
   object-fit: contain;
 }
 
-/*
-  Painel da peça, de cima para baixo: título, metadados e texto; acabamentos; medidas; orçamento; arquivos. Cada bloco
-  abre com um fio e um título de item (--fs-h3), a --space-6 do anterior.
-*/
-.panel {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.panel__head {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.panel__head .meta a {
-  color: var(--ink);
-}
-
 .block {
   border-top: 1px solid var(--line);
   padding-top: var(--space-5);
@@ -299,39 +251,16 @@
   gap: var(--space-4);
 }
 
-.dims svg {
+/* Desenho técnico da fábrica (do 2D, SVG em fundo branco): traço preto sobre o papel, sem moldura. */
+.dims__drawing {
+  margin: 0;
+}
+
+.dims__drawing img {
+  display: block;
   width: 100%;
-  /* Menor (revisão da Franccino, 18/11/2026: a parte técnica mais discreta). */
-  max-width: 16rem;
+  max-width: 30rem;
   height: auto;
-  background: var(--paper);
-  border: 1px solid var(--line);
-}
-
-.dim-shape {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.4;
-}
-
-.dim-line {
-  stroke: var(--ink-muted);
-}
-
-.dim-seat {
-  stroke: var(--ink);
-  stroke-dasharray: 3 3;
-}
-
-.dim-ground {
-  stroke: var(--line-strong);
-}
-
-/* Unidade do desenho (viewBox), não da tela: o SVG escala, e 12 unidades dão 12 a 14 px na tela. */
-.dims svg text {
-  fill: var(--ink-muted);
-  font-family: var(--font);
-  font-size: 12px;
 }
 
 .dims dl {
@@ -364,7 +293,7 @@
   gap: var(--space-2);
 }
 
-/* A seta de cada medida, do tamanho do texto (a regra `.dims svg` é a do desenho, não vale para ela). */
+/* A seta de cada medida, do tamanho do texto. */
 .dims .dims__arrow {
   flex: none;
   width: 16px;
@@ -401,8 +330,8 @@
 }
 
 .buy__row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   align-items: stretch;
 }
@@ -460,8 +389,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Só a sacolinha, quadrada (30/11/2026: a faixa preta com texto tinha "cara de checkout"). */
 .buy__add {
+  width: 48px;
   height: 48px;
+  padding: 0;
+  justify-content: center;
 }
 
 /* O ícone troca (lista → visto); o pulo do visto é a microinteração 12d de motion.css. */
@@ -642,10 +575,6 @@
 }
 
 @media (max-width: 980px) {
-  .product {
-    grid-template-columns: 1fr;
-  }
-
   .gallery {
     position: static;
   }
@@ -657,39 +586,6 @@
   .gallery__stage {
     width: 100%;
     max-height: max(15rem, 62svh);
-  }
-
-  /*
-    Uma coluna, na ordem do que a pessoa faz ao abrir a peça (retorno de 17/11/2026): a foto, o nome, as cores e o
-    acabamento a escolher, o botão da lista; depois o texto, os materiais, as medidas e os arquivos. Ao lado da foto
-    (acima de 980 px) a ordem continua a do código.
-  */
-  .panel > * {
-    order: 10;
-  }
-
-  .panel > .panel__head {
-    order: 1;
-  }
-
-  .panel > .colors {
-    order: 2;
-  }
-
-  .panel > .variants {
-    order: 3;
-  }
-
-  .panel > .finish-picker {
-    order: 4;
-  }
-
-  .panel > .buy {
-    order: 5;
-  }
-
-  .panel > .product-about {
-    order: 6;
   }
 }
 
@@ -742,17 +638,6 @@
     grid-template-columns: 44px minmax(24px, auto) 44px;
   }
 
-  .buy__add {
-    padding-inline: var(--space-2);
-    font-size: var(--fs-caption);
-    gap: var(--space-1);
-  }
-
-  .buy__add .icon {
-    width: 16px;
-    height: 16px;
-  }
-
   .designer-strip {
     grid-template-columns: 1fr;
     gap: var(--space-5);
@@ -760,13 +645,6 @@
 
   .designer-strip img {
     max-width: 120px;
-  }
-}
-
-/* Em telas estreitas (até 389 px: 360 e 375 px), sem o ícone o texto do botão ainda cabe em uma linha. */
-@media (max-width: 389px) {
-  .buy__add .buy__add-icon {
-    display: none;
   }
 }
 
@@ -1021,4 +899,376 @@ a.colors__item:focus-visible {
   width: 16px;
   height: 16px;
   transform: scaleX(-1);
+}
+
+/* ---------- página da peça, versão 1 (prévia de 19/11/2026, escolhida em 27/11/2026) ---------- */
+
+/* O nome em destaque, em cima das fotos (pedido da Franccino: primeiro o nome, depois as fotos, depois a ficha). */
+.pdp-title {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  text-align: center;
+  padding-block: var(--space-6) var(--space-5);
+}
+
+.pdp-title h1 {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+}
+
+.pdp-title__eyebrow {
+  margin: 0;
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.pdp-title__eyebrow:empty {
+  display: none;
+}
+
+/*
+  Esteira: a foto da vez no centro, em fundo branco, e as vizinhas cortadas pelas bordas do conteúdo. Não fica presa ao
+  rolar (a coluna do lado não existe mais), e as miniaturas dão lugar ao contador.
+*/
+.gallery--strip {
+  position: static;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.gallery--strip .gallery__stage {
+  width: 100%;
+  aspect-ratio: auto;
+  height: clamp(18rem, 58svh, 40rem);
+  max-height: none;
+}
+
+.gallery--strip .gallery__stage > img {
+  inset: 0 22%;
+}
+
+.gallery--strip .gallery__stage[style*='--stage-ratio'] > img {
+  width: min(56cqw, 100cqh * var(--stage-ratio), var(--stage-img-max, 56cqw));
+}
+
+.gallery__peek {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  width: 26%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity var(--t-fast) var(--ease-out);
+}
+
+.gallery__peek:hover {
+  opacity: 1;
+}
+
+.gallery__peek.is-prev {
+  left: -10%;
+}
+
+.gallery__peek.is-next {
+  right: -10%;
+}
+
+.gallery__peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gallery--strip .photo-arrow {
+  z-index: 2;
+}
+
+.gallery__count {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-3);
+  margin: 0;
+  font-size: var(--fs-label);
+  color: var(--ink-muted);
+}
+
+.gallery--strip .stage-toggle {
+  position: static;
+}
+
+/* Ficha à esquerda; à direita, as linhas que abrem (Sobre a peça, Materiais e acabamentos, Medidas, Arquivos). */
+.pdp-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(var(--space-6), 5vw, var(--space-9));
+  align-items: start;
+  padding-block: var(--space-7) var(--section-y-tight);
+}
+
+.pdp-summary {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.pdp-summary .lead {
+  margin: 0;
+}
+
+.pdp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin: 0;
+}
+
+.pdp-facts dt {
+  font-size: var(--fs-label);
+  color: var(--ink-muted);
+}
+
+.pdp-facts dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pdp-facts a {
+  color: inherit;
+}
+
+.pdp-dims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: var(--space-3) 0;
+  list-style: none;
+  border-block: 1px solid var(--line);
+  font-size: var(--fs-ui);
+}
+
+.pdp-dims__label {
+  color: var(--ink-muted);
+  margin-right: var(--space-2);
+}
+
+.pdp-summary .buy {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pdp-details {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.pdp-detail {
+  border-bottom: 1px solid var(--line);
+}
+
+.pdp-detail summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pdp-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.pdp-detail summary::after {
+  content: '+';
+  font-size: var(--fs-lead);
+  font-weight: var(--weight-light);
+  letter-spacing: 0;
+}
+
+.pdp-detail[open] summary::after {
+  content: '−';
+}
+
+.pdp-detail__body {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+  font-size: var(--fs-ui);
+  color: var(--ink-muted);
+}
+
+.pdp-detail__body p {
+  margin: 0;
+}
+
+/* A peça num projeto: a foto de borda a borda, com o nome do projeto embaixo, à esquerda. */
+.pdp-ambient {
+  display: grid;
+  gap: var(--space-5);
+  padding-bottom: var(--section-y-tight);
+}
+
+.pdp-ambient__hero {
+  position: relative;
+  margin: 0;
+  height: clamp(22rem, 72svh, 48rem);
+}
+
+.pdp-ambient__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-ambient__hero figcaption {
+  position: absolute;
+  left: var(--gutter, var(--space-5));
+  bottom: var(--space-6);
+  display: grid;
+  gap: var(--space-1);
+  color: var(--paper);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
+}
+
+.pdp-ambient__label {
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pdp-ambient__hero figcaption a {
+  color: inherit;
+  font-size: var(--fs-h3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.pdp-ambient__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.pdp-ambient__pair img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Ficha técnica em três colunas, em fundo areia: medidas com o desenho, materiais com as amostras e os arquivos. */
+.pdp-technical {
+  background: var(--sand);
+  padding-block: var(--section-y-tight);
+  scroll-margin-top: var(--header);
+}
+
+.pdp-technical__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(var(--space-6), 4vw, var(--space-8));
+  align-items: start;
+}
+
+.pdp-technical__col {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.pdp-technical__col > h3 {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pdp-technical__col p {
+  margin: 0;
+}
+
+.pdp-technical .block {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pdp-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdp-swatches li {
+  display: grid;
+  gap: var(--space-1);
+  width: 72px;
+  font-size: var(--fs-label);
+  color: var(--ink-muted);
+}
+
+.pdp-swatches img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+
+@media (max-width: 61.25rem) {
+  .pdp-info,
+  .pdp-technical__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 35rem) {
+  .gallery--strip .gallery__stage {
+    height: clamp(16rem, 48svh, 26rem);
+  }
+
+  .gallery--strip .gallery__stage > img {
+    inset: 0 12%;
+  }
+
+  .gallery--strip .gallery__stage[style*='--stage-ratio'] > img {
+    width: min(76cqw, 100cqh * var(--stage-ratio), var(--stage-img-max, 76cqw));
+  }
+
+  .gallery__peek {
+    width: 22%;
+  }
+
+  .gallery__peek.is-prev {
+    left: -14%;
+  }
+
+  .gallery__peek.is-next {
+    right: -14%;
+  }
+
+  .pdp-ambient__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Os títulos das três colunas no mesmo estilo (o bloco de arquivos traz o seu, "Integre ao seu projeto"). */
+.pdp-technical .block__title h2 {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }

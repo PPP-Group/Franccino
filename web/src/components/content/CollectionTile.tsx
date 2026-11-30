@@ -7,6 +7,9 @@ import { CoverTile } from './CoverTile';
 /** Proporção do bloco (16:9): todos iguais, mesmo com capas de proporções diferentes. */
 export const TILE_RATIO = 16 / 9;
 
+/** Proporção da arte do cartão (900 × 576 no site antigo). */
+export const CARD_RATIO = 25 / 16;
+
 /** Pontos do `sizes` do bloco: a largura toda no celular, meia tela (2 por linha) no resto. */
 export const TILE_SLOTS = [{ media: '(max-width: 48rem)', width: '100vw' }, { width: '50vw' }];
 
@@ -24,15 +27,23 @@ export function CollectionTile({
   priority?: boolean;
 }) {
   const common = useTranslations('common');
+  // Com a arte do cartão (o nome escrito na foto, como no site antigo; 30/11/2026), ela entra inteira, sem recorte; a
+  // foto que cresce até o banner fica só com a capa (são fotos diferentes).
+  const card = collection.card ?? null;
   return (
     <CoverTile
       href={{ pathname: '/collections/[slug]', params: { slug: collection.slug } }}
       title={collection.name}
       cta={common('learnMore')}
-      image={collection.cover}
-      sizes={fixedBoxCoverSizes(collection.cover, TILE_RATIO, TILE_SLOTS)}
+      image={card ?? collection.cover}
+      sizes={
+        card
+          ? fixedBoxCoverSizes(card, CARD_RATIO, TILE_SLOTS)
+          : fixedBoxCoverSizes(collection.cover, TILE_RATIO, TILE_SLOTS)
+      }
       priority={priority}
-      morph={morphName('collection', collection.slug)}
+      morph={card ? undefined : morphName('collection', collection.slug)}
+      art={Boolean(card)}
     />
   );
 }

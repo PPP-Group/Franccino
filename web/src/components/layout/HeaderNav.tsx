@@ -80,7 +80,7 @@ export function HeaderNav({
 }: {
   menus: NavMenus;
   tabImages: NavTabImages;
-  /** Instagram, Pinterest e Casoca (HeaderSocial): na barra no computador e no fim do menu aberto no celular. */
+  /** Instagram e Pinterest (HeaderSocial): na barra no computador e no fim do menu aberto no celular. */
   social?: ReactNode;
   socialInMenu?: ReactNode;
 }) {
@@ -390,6 +390,20 @@ export function HeaderNav({
                         </ul>
                       </div>
                     ))}
+                    {/* Reunião de 27/11/2026: além das duas áreas, um caminho para todas as peças juntas. */}
+                    <p className="nav-panel__everything">
+                      <Link
+                        className="nav-panel__heading"
+                        href="/products"
+                        onClick={() => {
+                          closePanel();
+                          setOpen(false);
+                        }}
+                      >
+                        {t('allProducts')}
+                        <Icon name="arrow" />
+                      </Link>
+                    </p>
                   </div>
                   {expanded ? (
                     <RowPeek

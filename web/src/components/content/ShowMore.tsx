@@ -5,7 +5,7 @@ import { useRef, useState, type ReactNode } from 'react';
 
 /**
  * Galeria longa com "Ver mais" (revisão de 13/11/2026: projeto e Fábrica). Fechada, os itens marcados com `is-extra`
- * pelo servidor ficam escondidos (sem salto ao hidratar); aberta, o "Ver menos" fica preso ao pé da tela enquanto a
+ * pelo servidor ficam escondidos (sem salto ao hidratar); aberta, o "Fechar" (reunião de 27/11/2026: no lugar de "Ver menos") fica preso ao pé da tela enquanto a
  * galeria passa, e fechar volta ao começo dela.
  */
 export function ShowMore({

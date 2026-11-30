@@ -4,6 +4,8 @@ namespace App\Http\Resources\V1;
 
 use App\Models\Finish;
 use App\Models\Product;
+use App\Models\Project;
+use App\Models\Scene;
 use App\Support\ImagePresenter;
 use App\Support\Locales;
 use App\Support\Localized;
@@ -46,6 +48,8 @@ class ProductDetailResource extends ProductCardResource
             'finishes' => $this->finishes($product),
             'gallery' => ImagePresenter::presentMany($this->galleryWithoutCover($product), $name),
             'top_view' => ImagePresenter::present($product->getFirstMedia('top_view'), $name),
+            'technical_drawing' => ImagePresenter::present($product->getFirstMedia('technical_drawing'), $name),
+            'ambient_photos' => $this->ambientPhotos($product, $name),
             'rooms' => array_values(array_unique($product->rooms ?? [])),
             'variants' => $this->variants($product),
             'model_3d' => $this->model3d($product),
@@ -153,6 +157,49 @@ class ProductDetailResource extends ProductCardResource
         }
 
         return ['size' => $media->size];
+    }
+
+    /**
+     * Room photos where this product has a clickable point (`scene_hotspots`), with the published project the photo
+     * belongs to: the "a peça em projeto" block of the product page (27/11/2026). The photo is the one the points sit
+     * on (`photo_media_id`) or the scene's own photo; the project is the scene's or, for a project photo, its owner.
+     * Photos with a project come first; up to 3.
+     *
+     * @return list<array{image: array<string, mixed>, project: array{name: string|null, slug: string|null}|null}>
+     */
+    private function ambientPhotos(Product $product, string $name): array
+    {
+        $scenes = Scene::query()
+            ->where('is_published', true)
+            ->whereHas('hotspots', fn ($query) => $query->where('product_id', $product->id))
+            ->with(['media', 'photo.model', 'project'])
+            ->orderBy('id')
+            ->get();
+
+        $photos = [];
+        $seen = [];
+        foreach ($scenes as $scene) {
+            $media = $scene->photo ?? $scene->getFirstMedia('image');
+            if ($media === null || isset($seen[$media->id])) {
+                continue;
+            }
+            $image = ImagePresenter::present($media, $name);
+            if ($image === null) {
+                continue;
+            }
+            $seen[$media->id] = true;
+            $project = $scene->project ?? ($media->model instanceof Project ? $media->model : null);
+            $photos[] = [
+                'image' => $image,
+                'project' => $project !== null && $project->is_published
+                    ? ['name' => Localized::value($project, 'title'), 'slug' => Localized::value($project, 'slug')]
+                    : null,
+            ];
+        }
+
+        usort($photos, fn (array $a, array $b) => ($a['project'] === null) <=> ($b['project'] === null));
+
+        return array_slice($photos, 0, 3);
     }
 
     /**

@@ -117,7 +117,7 @@ Mídia: `portrait` (1) e `signature` (1, assinatura ou logo em PNG sem fundo, 20
 | legacy_wp_id, legacy_url              |                |                                                                                                  |
 | search_text                           | text, null     | nomes sem acento e em minúsculas, para a busca; mantido pelo model (`HasSearchText`, 2026-10-21) |
 
-Mídia: `cover` (1), `gallery` (n), `video` (1, MP4, o filme da coleção, 2026-11-13) e `video_poster` (1, capa do vídeo). Pivot `collection_product` (`collection_id`, `product_id`, `sort_order`).
+Mídia: `cover` (1), `card` (1, opcional, arte do cartão da página Coleções com o nome da coleção, 2026-11-30), `gallery` (n), `video` (1, MP4, o filme da coleção, 2026-11-13) e `video_poster` (1, capa do vídeo). Pivot `collection_product` (`collection_id`, `product_id`, `sort_order`).
 
 ### products
 
@@ -162,7 +162,7 @@ Mídia: `cover` (1), `gallery` (n), `video` (1, MP4, o filme da coleção, 2026-
 (revisão de 2026-11-12): `width_max`, `depth_max` e `height_max` (opcionais) fecham o intervalo, ex. largura de 1000
 a 1500 = `width: 1000, width_max: 1500`. Várias opções de tamanho continuam sendo várias variantes.
 
-Mídia: `cover` (1, imagem de listagem), `gallery` (n), `cutout` (1, opcional, PNG ou WebP com fundo transparente para o carrossel; as conversões WebP mantêm a transparência), `top_view` (1, opcional, PNG ou WebP, vista de cima para a sala para montar), `model_3d` (1, GLB, sem conversões, disco privado `downloads`).
+Mídia: `cover` (1, imagem de listagem), `gallery` (n), `cutout` (1, opcional, PNG ou WebP com fundo transparente para o carrossel; as conversões WebP mantêm a transparência), `top_view` (1, opcional, PNG ou WebP, vista de cima para a sala para montar), `technical_drawing` (1, opcional, PNG ou WebP, desenho técnico com as medidas feito do 2D da fábrica, 2026-11-30), `model_3d` (1, GLB, sem conversões, disco privado `downloads`).
 Pivots: `finish_product` (`sort_order`), `collection_product`, `launch_product`, `product_project`,
 `product_variants` (`product_id`, `variant_id`, `sort_order`; variações da peça, lidas nos dois sentidos).
 

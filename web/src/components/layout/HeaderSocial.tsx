@@ -4,9 +4,8 @@ import type { Settings } from '@/lib/api/types';
 import { HEADER_SOCIAL, socialLinks } from '@/lib/settings';
 
 /**
- * Instagram, Pinterest e Casoca à direita do menu ("Alterações site", Franccino, 18/11/2026). Só os que têm endereço
- * em Configurações › Redes sociais. O Casoca não tem ícone oficial numa biblioteca de ícones: vai o nome, em caixa alta
- * pequena, como os itens do menu.
+ * Instagram e Pinterest à direita do menu ("Alterações site", Franccino, 18/11/2026; o Casoca foi para o rodapé em
+ * 30/11/2026). Só os que têm endereço em Configurações › Redes sociais.
  */
 export function HeaderSocial({
   settings,

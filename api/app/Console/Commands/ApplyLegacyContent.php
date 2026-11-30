@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Client as ClientLogo;
+use App\Models\Collection;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\Project;
@@ -63,6 +64,7 @@ class ApplyLegacyContent extends Command
         $this->newStores($list['new_stores'] ?? [], $client);
         $this->stores($list['stores'] ?? [], $client);
         $this->projects($list['projects'] ?? [], $client);
+        $this->collections($list['collections'] ?? [], $client);
         $this->clients($list['clients'] ?? [], $client);
         $this->pages($list['pages'] ?? [], $client);
         $this->scenes($list['scenes'] ?? [], $client);
@@ -199,6 +201,21 @@ class ApplyLegacyContent extends Command
                 $this->count('Fotos dos projetos', $project !== null && ! in_array($url, $existing, true)
                     && $this->attach($project, 'gallery', $url, $client));
             }
+        }
+    }
+
+    /**
+     * Card art of the collections index (the old site's 900 × 576 art with the collection name; 30/11/2026), only on
+     * collections that have none yet.
+     *
+     * @param  list<array{slug: string, card: string}>  $items
+     */
+    private function collections(array $items, Client $client): void
+    {
+        foreach ($items as $item) {
+            $collection = Collection::query()->where('slug->pt', $item['slug'])->first();
+            $this->count('Artes dos cartões das coleções', $collection !== null && ! $collection->hasMedia('card')
+                && $this->attach($collection, 'card', $item['card'], $client));
         }
     }
 

@@ -77,7 +77,8 @@
     "areaAll": "View all",
     "collectionsAll": "View all",
     "submenu": "Show the {area} options",
-    "seeAllLine": "View all"
+    "seeAllLine": "View all",
+    "allProducts": "View all products"
   },
   "quote": {
     "viewList": "View wishlist",
@@ -329,7 +330,24 @@
     "variants": {
       "title": "Variations"
     },
-    "back": "Back"
+    "back": "Back",
+    "pdp": {
+      "dims": "{value} cm",
+      "dimsRound": "Ø {value} cm",
+      "sku": "Reference",
+      "designer": "Designer",
+      "line": "Line",
+      "collection": "Collection",
+      "materialsFinishes": "Materials and finishes",
+      "dimensions": "Dimensions",
+      "files": "Project files",
+      "filesLead": "3D and 2D blocks, 3D model and spec sheet for this piece.",
+      "filesLink": "See the files",
+      "technical": "Technical sheet",
+      "inProject": "The piece in a project",
+      "ambientLabel": "Photos in use",
+      "moreBy": "More pieces by {name}"
+    }
   },
   "catalog": {
     "filters": {
@@ -410,7 +428,6 @@
     "loadMore": {
       "button": "View more",
       "loading": "Loading…",
-      "nextPage": "See the next pieces",
       "count": "{shown} of {total} pieces",
       "error": "We could not load more pieces. Please try again.",
       "previousPage": "See the previous pieces"
@@ -518,6 +535,10 @@
       "short": "Catalogs of our collections and lines, in PDF.",
       "empty": "Catalogs will be available here soon.",
       "download": "Download"
+    },
+    "finishes": {
+      "title": "Finishes",
+      "short": "The woods, fabrics and other materials of our pieces."
     },
     "all": {
       "button": "Download all files in this collection",
@@ -630,7 +651,9 @@
     "designers": {
       "title": "The designers",
       "lead": "Designers and studios who sign pieces with the factory.",
-      "all": "All designers"
+      "all": "All designers",
+      "previous": "Previous designer",
+      "next": "Next designer"
     },
     "factory": {
       "cta": "Discover the factory"
@@ -968,7 +991,7 @@
   },
   "gallery": {
     "more": "See {count, plural, one {# more image} other {# more images}}",
-    "less": "See less",
+    "less": "Close",
     "open": "See {count, plural, one {the image} other {all # images}}",
     "openAt": "Open image {index}",
     "close": "Close the images"

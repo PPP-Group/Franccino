@@ -50,6 +50,7 @@ return [
     'product.color_ids' => 'As outras peças que são esta mesma peça em outra cor. Elas continuam aparecendo separadas nas listas, mas ficam ligadas: na página da peça dá para trocar de cor, e no hover das listas aparecem as capas das outras cores. Basta ligar em uma delas; todas do grupo ficam ligadas entre si.',
     'product.color_name' => 'Nome da cor desta peça (por exemplo, Laranja), mostrado na troca de cor da página. Opcional: sem ele, a troca mostra só a foto.',
     'product.variants' => 'Outras versões desta peça (por exemplo, com e sem braço, ou em outra medida). Aparecem na página da peça como "Variações", nas duas peças: basta ligar em uma delas.',
+    'product.technical_drawing' => 'Opcional. O desenho técnico da peça com as medidas, feito do arquivo 2D da fábrica, em PNG ou WebP. Aparece em Medidas, na página da peça; sem ele, as medidas aparecem só em texto.',
     'product.top_view' => 'Opcional. O desenho da peça vista de cima (planta), em PNG ou WebP com fundo transparente, cortado rente à peça. Na sala para montar, ele substitui a foto; sem ele, a sala mostra a capa.',
     'product.cutout' => 'Opcional. A mesma peça da capa, recortada: PNG ou WebP com fundo transparente, só a peça, cortada rente a ela e sem sombra, na diagonal virada para a esquerda, com pelo menos 2000 px. É a foto do carrossel de lançamentos e coleções; sem ela, o carrossel usa a capa.',
     'product.model_3d' => 'Arquivo 3D em GLB, até 5 MB. Ele aparece no botão "3D" da página do produto.',
@@ -57,6 +58,7 @@ return [
 
     // Coleção e lançamento
     'collection.name' => 'Nome da coleção, ex.: Tempo.',
+    'collection.card' => 'Opcional. A arte do cartão na página Coleções, com o nome da coleção escrito (ideal 1800 × 1152 px, proporção 25:16). Sem ela, o cartão usa a capa.',
     'collection.cover' => 'Foto grande e horizontal (ideal 2400 × 1200 px). Aparece no bloco da coleção e no topo da página dela.',
     'launch.title' => 'Nome do lançamento, ex.: Coleção Tempo 25 anos.',
     'launch.cover' => 'Foto grande e horizontal (ideal 2400 × 1200 px) para o topo do lançamento.',
