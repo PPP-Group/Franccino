@@ -330,7 +330,24 @@
     "variants": {
       "title": "Variações"
     },
-    "back": "Voltar"
+    "back": "Voltar",
+    "pdp": {
+      "dims": "{value} cm",
+      "dimsRound": "Ø {value} cm",
+      "sku": "Referência",
+      "designer": "Designer",
+      "line": "Linha",
+      "collection": "Coleção",
+      "materialsFinishes": "Materiais e acabamentos",
+      "dimensions": "Medidas",
+      "files": "Arquivos para projeto",
+      "filesLead": "Blocos 3D e 2D, modelo 3D e ficha técnica desta peça.",
+      "filesLink": "Ver os arquivos",
+      "technical": "Ficha técnica",
+      "inProject": "A peça em projeto",
+      "ambientLabel": "Fotos de uso",
+      "moreBy": "Mais peças de {name}"
+    }
   },
   "catalog": {
     "filters": {

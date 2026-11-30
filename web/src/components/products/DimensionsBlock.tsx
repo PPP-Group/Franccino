@@ -3,12 +3,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { Locale } from '@/i18n/config';
-import type { Dimension } from '@/lib/api/types';
+import { ApiImage } from '@/components/media/ApiImage';
+import type { Dimension, Image } from '@/lib/api/types';
 import { formatCentimeters } from '@/lib/format/dimensions';
-import { computeDrawing } from '@/lib/product/dimension-drawing';
 import { nextRovingIndex } from '@/lib/ui/roving';
 import { Icon } from '@/components/ui/Icon';
-import { DimensionDrawing } from './DimensionDrawing';
 
 type FactKey = 'width' | 'depth' | 'height' | 'diameter' | 'seatHeight';
 type Fact = { key: FactKey; value: number; max: number | null };
@@ -48,7 +47,20 @@ function factsOf(dimension: Dimension): Fact[] {
   return candidates.filter((fact): fact is Fact => fact.value !== null);
 }
 
-export function DimensionsBlock({ dimensions }: { dimensions: Dimension[] }) {
+/**
+ * Medidas da peça. O desenho só aparece quando a peça tem o desenho técnico da fábrica (`drawing`, convertido do 2D):
+ * o desenho de caixas calculado das medidas saiu (reunião de 18/11/2026, "meio quadradão"). `bare`: sem a seção e o
+ * título, para dentro de outro bloco com título (as linhas que abrem e o bloco técnico da página da peça).
+ */
+export function DimensionsBlock({
+  dimensions,
+  drawing = null,
+  bare = false,
+}: {
+  dimensions: Dimension[];
+  drawing?: Image | null;
+  bare?: boolean;
+}) {
   const t = useTranslations('product.dimensions');
   const locale = useLocale() as Locale;
   const baseId = useId();
@@ -62,7 +74,6 @@ export function DimensionsBlock({ dimensions }: { dimensions: Dimension[] }) {
   const current = usable[Math.min(active, usable.length - 1)]!;
   const cm = (mm: number) => formatCentimeters(mm, locale);
   const facts = factsOf(current);
-  const geometry = computeDrawing(current);
   const summary = facts
     .map((fact) =>
       t(`inline.${fact.key}`, {
@@ -90,11 +101,14 @@ export function DimensionsBlock({ dimensions }: { dimensions: Dimension[] }) {
     tabRefs.current[next]?.focus();
   }
 
+  const Wrapper = bare ? 'div' : 'section';
   return (
-    <section className="block" aria-labelledby={`${baseId}-title`}>
-      <div className="block__title">
-        <h2 id={`${baseId}-title`}>{t('title')}</h2>
-      </div>
+    <Wrapper className={bare ? 'dims-block' : 'block'} aria-labelledby={bare ? undefined : `${baseId}-title`}>
+      {bare ? null : (
+        <div className="block__title">
+          <h2 id={`${baseId}-title`}>{t('title')}</h2>
+        </div>
+      )}
       {tabbed ? (
         <div className="tabs" role="tablist" aria-label={t('variants')}>
           {usable.map((dimension, index) => (
@@ -123,21 +137,13 @@ export function DimensionsBlock({ dimensions }: { dimensions: Dimension[] }) {
         role={tabbed ? 'tabpanel' : undefined}
         aria-labelledby={tabbed ? `${baseId}-tab-${active}` : undefined}
       >
-        {geometry ? (
-          <DimensionDrawing
-            geometry={geometry}
-            labels={{
-              title: t('drawing', { facts: summary }),
-              front: t('front'),
-              side: t('side'),
-              width: geometry.round
-                ? t('diameterValue', { value: cm(geometry.widthMm) })
-                : cm(geometry.widthMm),
-              depth: geometry.depthMm !== null ? cm(geometry.depthMm) : null,
-              height: cm(geometry.heightMm),
-              seat: geometry.seatMm !== null ? cm(geometry.seatMm) : null,
-            }}
-          />
+        {drawing ? (
+          <figure className="dims__drawing">
+            <ApiImage
+              image={{ ...drawing, alt: drawing.alt || t('drawing', { facts: summary }) }}
+              sizes="480px"
+            />
+          </figure>
         ) : null}
         <dl className="num dims__facts">
           {facts.map((fact) => (
@@ -153,6 +159,6 @@ export function DimensionsBlock({ dimensions }: { dimensions: Dimension[] }) {
           ))}
         </dl>
       </div>
-    </section>
+    </Wrapper>
   );
 }

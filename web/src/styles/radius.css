@@ -69,6 +69,8 @@ a:focus-visible {
 .designer-strip img,
 .designer-strip__pieces img,
 .gallery__stage,
+.pdp-swatches img,
+.pdp-ambient__pair img,
 .thumbs button,
 .gallery-peek__thumbs button,
 .gallery-strip img,
@@ -175,6 +177,8 @@ a:focus-visible {
    próprio `overflow` e não entram aqui. */
 .hover-zoom,
 .gallery__stage,
+.pdp-swatches img,
+.pdp-ambient__pair img,
 .video__frame,
 .scene__card,
 .stepper,

@@ -21,6 +21,8 @@ const wants3dFromUrl = () => new URLSearchParams(window.location.search).get('vi
 /** Largura real do palco (`.product`, 7 de 12 colunas; uma coluna abaixo de 61,25rem; até ~810 px no `--max`). */
 /** Miniaturas: 5 por linha ao lado do painel, 4 no celular. */
 const THUMB_SIZES = '(max-width: 35rem) 24vw, (max-width: 61.25rem) 18vw, 160px';
+/** Vizinhas da esteira: um quarto da largura no computador, a ponta no celular. */
+const PEEK_SIZES = '(max-width: 35rem) 40vw, 30vw';
 
 /**
  * Maior largura que a foto tem de verdade (a maior conversão, ou o original). O palco não amplia além dela: as fotos
@@ -40,6 +42,11 @@ type ProductStageProps = {
   name: string;
   slug: string;
   model: ProductDetail['model_3d'];
+  /**
+   * Esteira (página da peça, versão 1 escolhida pela Franccino em 27/11/2026): a foto no centro, as vizinhas cortadas
+   * nas laterais, o contador embaixo e Fotos/3D abaixo do palco, sem as miniaturas.
+   */
+  strip?: boolean;
 };
 
 type StartViewTransition = (update: () => Promise<void> | void) => ViewTransition;
@@ -52,7 +59,7 @@ const VIEWER_PANEL = 'photo-viewer-panel';
  * Galeria com alternância Fotos/3D. `?view=3d` é lido no cliente (useSyncExternalStore)
  * para a página de produto continuar estática.
  */
-export function ProductStage({ images, name, slug, model }: ProductStageProps) {
+export function ProductStage({ images, name, slug, model, strip = false }: ProductStageProps) {
   const t = useTranslations('product.stage');
   const wants3d = useSyncExternalStore(subscribeNoop, wants3dFromUrl, () => false);
   const [chosen, setChosen] = useState<Mode | null>(null);
@@ -143,15 +150,30 @@ export function ProductStage({ images, name, slug, model }: ProductStageProps) {
     };
   }, [leavingId, index]);
 
+  const toggle = model ? (
+    <div className="stage-toggle" role="group" aria-label={t('viewLabel')}>
+      <button type="button" aria-pressed={mode === 'photo'} onClick={() => setChosen('photo')}>
+        <Icon name="photo" />
+        <span>{t('photos')}</span>
+      </button>
+      <button type="button" aria-pressed={mode === '3d'} onClick={() => setChosen('3d')}>
+        <Icon name="cube" />
+        <span>{t('model')}</span>
+      </button>
+    </div>
+  ) : null;
+
   return (
-    <div className="gallery">
+    <div className={strip ? 'gallery gallery--strip' : 'gallery'}>
       {/* Clicar na foto (fora dos botões) abre a foto em tela cheia; o botão do canto faz o mesmo pelo teclado. */}
       <div
         ref={stageRef}
         className={mode === '3d' ? 'gallery__stage is-3d' : 'gallery__stage is-zoomable'}
         style={stageStyle}
         onClick={(event) => {
-          if (mode === 'photo' && current && (event.target as Element).tagName === 'IMG') toggleViewer(true);
+          const target = event.target as Element;
+          if (mode === 'photo' && current && target.tagName === 'IMG' && !target.closest('.gallery__peek'))
+            toggleViewer(true);
         }}
       >
         {current ? (
@@ -174,6 +196,26 @@ export function ProductStage({ images, name, slug, model }: ProductStageProps) {
             fade={false}
             className={leaving.fading ? 'gallery__leaving is-fading' : 'gallery__leaving'}
           />
+        ) : null}
+        {strip && mode === 'photo' && images.length > 1 ? (
+          // As vizinhas, cortadas nas laterais: decorativas (as setas fazem o mesmo pelo teclado e pelo leitor de tela).
+          <>
+            {[-1, 1].map((direction) => {
+              const neighbor = images[stepIndex(index, direction as 1 | -1, images.length)];
+              return neighbor ? (
+                <button
+                  key={direction}
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className={direction < 0 ? 'gallery__peek is-prev' : 'gallery__peek is-next'}
+                  onClick={() => step(direction as 1 | -1)}
+                >
+                  <ApiImage image={{ ...neighbor, alt: '' }} sizes={PEEK_SIZES} fade={false} />
+                </button>
+              ) : null;
+            })}
+          </>
         ) : null}
         {model && mode === '3d' ? (
           <div className="stage-3d">
@@ -210,20 +252,15 @@ export function ProductStage({ images, name, slug, model }: ProductStageProps) {
             </button>
           </>
         ) : null}
-        {model ? (
-          <div className="stage-toggle" role="group" aria-label={t('viewLabel')}>
-            <button type="button" aria-pressed={mode === 'photo'} onClick={() => setChosen('photo')}>
-              <Icon name="photo" />
-              <span>{t('photos')}</span>
-            </button>
-            <button type="button" aria-pressed={mode === '3d'} onClick={() => setChosen('3d')}>
-              <Icon name="cube" />
-              <span>{t('model')}</span>
-            </button>
-          </div>
+        {!strip ? toggle : null}
+        {strip && mode === 'photo' && images.length > 1 ? (
+          <p className="gallery__count num" aria-hidden="true">
+            {t('count', { index: index + 1, total: images.length })}
+          </p>
         ) : null}
       </div>
-      {images.length > 1 ? (
+      {strip ? toggle : null}
+      {!strip && images.length > 1 ? (
         <div className="thumbs" role="group" aria-label={t('thumbsLabel')}>
           {images.map((item, i) => (
             <button

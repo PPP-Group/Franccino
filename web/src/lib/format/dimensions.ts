@@ -29,7 +29,7 @@ export const DEFAULT_DIMENSION_LABELS: Record<Locale, DimensionLabels> = {
  * mm → cm, até uma casa decimal, no separador do idioma (`Intl.NumberFormat`
  * via `htmlLang`). Formatador único de milímetro→centímetro: usado tanto pela
  * lista compacta de `formatDimension` quanto pelas medidas cheias em
- * `DimensionsBlock`/`DimensionDrawing` (Task 8). Sem agrupamento de milhar
+ * `DimensionsBlock` (Task 8). Sem agrupamento de milhar
  * (`useGrouping: false`): "1200" vira "1200", não "1.200".
  */
 export function formatCentimeters(mm: number, locale: Locale): string {

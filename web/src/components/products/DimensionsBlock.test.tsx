@@ -5,13 +5,12 @@ import { DimensionsBlock } from './DimensionsBlock';
 const chair = { label: null, width: 520, depth: 560, height: 800, seat_height: 460, diameter: null };
 
 describe('DimensionsBlock', () => {
-  it('lists the measures in cm with a described drawing', () => {
+  it('lists the measures in cm, without the computed box drawing (18/11/2026)', () => {
     const html = renderWithIntl(<DimensionsBlock dimensions={[chair]} />);
     expect(html).toContain('>Largura</dt><dd>52</dd>');
     expect(html).toContain('>Altura do assento</dt><dd>46</dd>');
-    expect(html).toContain(
-      'aria-label="Desenho técnico com as medidas: largura 52 cm, profundidade 56 cm, altura 80 cm, altura do assento 46 cm"',
-    );
+    expect(html).not.toContain('dim-shape');
+    expect(html).not.toContain('dims__drawing');
     expect(html).not.toContain('role="tablist"');
   });
 
@@ -41,5 +40,21 @@ describe('DimensionsBlock', () => {
     );
     expect(html).toContain('>Largura</dt><dd>100 a 150</dd>');
     expect(html).toContain('class="icon dims__arrow"');
+  });
+
+  it('shows the factory drawing when the piece has one, described by the measures', () => {
+    const drawing = {
+      id: 9,
+      src: '/d.svg',
+      srcset: [],
+      width: 800,
+      height: 400,
+      alt: '',
+      blur_data_url: null,
+    };
+    const html = renderWithIntl(<DimensionsBlock dimensions={[chair]} drawing={drawing} bare />);
+    expect(html).toContain('dims__drawing');
+    expect(html).toContain('alt="Desenho técnico com as medidas: largura 52 cm');
+    expect(html).not.toContain('<h2');
   });
 });

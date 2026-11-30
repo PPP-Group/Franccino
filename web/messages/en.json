@@ -330,7 +330,24 @@
     "variants": {
       "title": "Variations"
     },
-    "back": "Back"
+    "back": "Back",
+    "pdp": {
+      "dims": "{value} cm",
+      "dimsRound": "Ø {value} cm",
+      "sku": "Reference",
+      "designer": "Designer",
+      "line": "Line",
+      "collection": "Collection",
+      "materialsFinishes": "Materials and finishes",
+      "dimensions": "Dimensions",
+      "files": "Project files",
+      "filesLead": "3D and 2D blocks, 3D model and spec sheet for this piece.",
+      "filesLink": "See the files",
+      "technical": "Technical sheet",
+      "inProject": "The piece in a project",
+      "ambientLabel": "Photos in use",
+      "moreBy": "More pieces by {name}"
+    }
   },
   "catalog": {
     "filters": {
