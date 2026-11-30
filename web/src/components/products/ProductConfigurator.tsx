@@ -34,6 +34,8 @@ type ProductConfiguratorProps = {
   children?: ReactNode;
   /** Formulário "Pedir orçamento só desta peça": abre embaixo da linha de ações, pelo botão dela. */
   quoteForm?: ReactNode;
+  /** Sem acabamentos cadastrados, mostra a nota e o link de Acabamentos (a página nova da peça os põe em outro lugar). */
+  finishFallback?: boolean;
 };
 
 type Feedback = { kind: 'added' | 'full'; text: string };
@@ -48,6 +50,7 @@ export function ProductConfigurator({
   finishesNote,
   children,
   quoteForm,
+  finishFallback = true,
 }: ProductConfiguratorProps) {
   const t = useTranslations('product');
   const q = useTranslations('quote');
@@ -108,7 +111,7 @@ export function ProductConfigurator({
           onSelect={(group, id) => setSelection((current) => selectFinish(current, group, id))}
           note={finishesNote}
         />
-      ) : (
+      ) : finishFallback ? (
         // Peça sem acabamentos cadastrados: a nota dela (quando há) e o caminho para a página Acabamentos (retorno de
         // 13/11/2026: a página só se achava pelo endereço).
         <section className="block" aria-labelledby={`${quoteId}-finishes`}>
@@ -120,7 +123,7 @@ export function ProductConfigurator({
             <span>{t('finishes.seeAll')}</span>
           </Link>
         </section>
-      )}
+      ) : null}
 
       {children}
 
@@ -129,7 +132,8 @@ export function ProductConfigurator({
         orçamento", os dois com 48 px) e, separada por um fio, a linha das outras formas de pedir, com o mesmo espaço
         entre elas e um divisor. O botão principal fica verde com o visto e "Adicionada à lista" enquanto a peça está na
         lista com a quantidade escolhida; o ícone e o contador da lista no cabeçalho pulsam uma vez (microinteração 12d,
-        motion.css).
+        motion.css). Desde 30/11/2026 o botão é só a sacolinha, pequeno (a Franccino achou a faixa preta com texto "cara de
+        checkout"); o texto fica para o leitor de tela e para o `title`.
       */}
       <section className="buy block" aria-label={t('buyLabel')}>
         {pending.length > 0 ? (
@@ -140,13 +144,14 @@ export function ProductConfigurator({
           <button
             type="button"
             className={state === 'added' ? 'btn buy__add is-added' : 'btn buy__add'}
+            title={t(ADD_LABEL[state])}
             aria-disabled={state === 'added' ? true : undefined}
             onClick={handleAdd}
           >
-            <span className="buy__add-icon add-icon" key={state === 'added' ? 'check' : 'list'}>
-              <Icon name={state === 'added' ? 'check' : 'list'} />
+            <span className="buy__add-icon add-icon" key={state === 'added' ? 'check' : 'bag'}>
+              <Icon name={state === 'added' ? 'check' : 'bag'} />
             </span>
-            <span>{t(ADD_LABEL[state])}</span>
+            <span className="visually-hidden">{t(ADD_LABEL[state])}</span>
           </button>
         </div>
         <p className={feedback?.kind === 'full' ? 'feedback feedback--alert' : 'feedback'} role="status">

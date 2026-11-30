@@ -96,6 +96,8 @@ export type ProductColor = {
 
 export type ProductVariant = { id: number; slug: string; name: string; image: Image | null };
 
+export type AmbientPhoto = { image: Image; project: { name: string; slug: string } | null };
+
 export type ProductDetail = ProductCard & {
   slugs: Record<Locale, string | null>;
   sku: string | null;
@@ -112,6 +114,10 @@ export type ProductDetail = ProductCard & {
   }[];
   gallery: Image[];
   /** O GLB fica em disco privado: o visualizador pede o link na hora (`requestModelLink`). */
+  /** Desenho técnico da fábrica (SVG convertido do 2D); sem ele, as medidas aparecem só em texto (27/11/2026). */
+  technical_drawing?: Image | null;
+  /** Fotos de ambiente em que a peça tem um ponto clicável, com o projeto da foto (página da peça, 27/11/2026). */
+  ambient_photos?: AmbientPhoto[];
   /** Vista de cima (planta) para a sala para montar; sem ela, a sala usa a capa (item 29). */
   top_view?: Image | null;
   /** Ambientes da peça (item 8). */
@@ -148,6 +154,8 @@ export type Category = CategoryRef & {
 export type CollectionCard = CollectionRef & {
   summary: string | null;
   cover: Image | null;
+  /** Arte do cartão da página Coleções, com o nome escrito (30/11/2026); opcional enquanto a API publicada não manda. */
+  card?: Image | null;
   product_count: number;
 };
 

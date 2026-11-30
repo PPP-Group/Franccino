@@ -347,8 +347,8 @@ html[data-img-fade]:active-view-transition img[data-img]:not([data-loaded]) {
     animation: clients-loop calc(var(--rail-count, 8) * 5s) linear infinite;
   }
 
-  .designer-rail:hover .designer-rail__track,
-  .designer-rail:focus-within .designer-rail__track {
+  .designer-rail-frame:hover .designer-rail__track,
+  .designer-rail-frame:focus-within .designer-rail__track {
     animation-play-state: paused;
   }
 }

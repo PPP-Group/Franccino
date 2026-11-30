@@ -2,6 +2,7 @@
 
 use App\Console\Commands\ApplyLegacyContent;
 use App\Models\Client;
+use App\Models\Collection;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\Project;
@@ -152,4 +153,27 @@ it('creates an old-site product listed in new_products only once', function () {
 
     $this->artisan('franccino:content:apply', ['file' => $this->list])->assertSuccessful();
     expect(Product::query()->count())->toBe(1);
+});
+
+it('adds the card art to collections that have none (30/11/2026)', function () {
+    $empty = Collection::factory()->create(['slug' => ['pt' => 'colecao-gerais']]);
+    $filled = Collection::factory()->create(['slug' => ['pt' => 'colecao-tempo']]);
+    $filled->addMedia(UploadedFile::fake()->image('arte.jpg', 900, 576))->toMediaCollection('card');
+    $url = 'https://franccino.com.br/wp-content/uploads/2024/10/';
+
+    File::put($this->list, json_encode([
+        'version' => 'teste',
+        'collections' => [
+            ['slug' => 'colecao-gerais', 'card' => $url.'Gerais_02.webp'],
+            ['slug' => 'colecao-tempo', 'card' => $url.'Tempo_02.webp'],
+            ['slug' => 'nao-existe', 'card' => $url.'Nada.webp'],
+        ],
+    ]));
+
+    $this->artisan('franccino:content:apply', ['file' => $this->list])->assertSuccessful();
+
+    expect($empty->refresh()->getMedia('card'))->toHaveCount(1)
+        ->and($empty->getFirstMedia('card')->getCustomProperty('legacy_url'))->toBe($url.'Gerais_02.webp')
+        ->and($filled->refresh()->getMedia('card'))->toHaveCount(1)
+        ->and($filled->getFirstMedia('card')->getCustomProperty('legacy_url'))->toBeNull();
 });

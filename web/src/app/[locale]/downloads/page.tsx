@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: DownloadsPageProps): Promise<
 }
 
 /**
- * Área do Profissional (reunião com a Franccino, 18/11/2026, como a área de downloads da donaflormobilia.com): duas
- * entradas, Blocos 3D (os arquivos de cada peça, com os filtros) e Catálogos. Os links antigos com filtro
+ * Área do Profissional (reunião com a Franccino, 18/11/2026, como a área de downloads da donaflormobilia.com): Blocos 3D
+ * (os arquivos de cada peça, com os filtros), Catálogos e, desde a reunião de 27/11/2026, Acabamentos. Os links antigos com filtro
  * (`?q=`, `?format=`, da página da peça e de favoritos) vão direto para os blocos, com os mesmos filtros.
  */
 export default async function DownloadsPage({ params, searchParams }: DownloadsPageProps) {
@@ -57,6 +57,8 @@ export default async function DownloadsPage({ params, searchParams }: DownloadsP
       title: t('catalogs.title'),
       lead: t('catalogs.short'),
     },
+    // Reunião de 27/11/2026: os acabamentos também aqui, para a página não ficar escondida dentro das peças.
+    { key: 'finishes', href: '/finishes' as const, title: t('finishes.title'), lead: t('finishes.short') },
   ];
   return (
     <main className="wrap">

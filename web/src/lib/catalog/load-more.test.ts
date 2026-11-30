@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { loadMoreAction, MAX_LOADS, previousStart, sanitizeListQuery, undoLoad } from './load-more';
+import { loadMoreAction, previousStart, sanitizeListQuery, undoLoad } from './load-more';
 
 describe('loadMoreAction', () => {
-  it('offers the button until the limit, then the next page link, and nothing at the end', () => {
+  it('offers the button until the last page, with no limit on how many loads', () => {
     expect(loadMoreAction({ page: 1, loads: 0 }, 9)).toBe('button');
-    expect(loadMoreAction({ page: 4, loads: MAX_LOADS }, 9)).toBe('next-page');
+    expect(loadMoreAction({ page: 4, loads: 3 }, 9)).toBe('button');
+    expect(loadMoreAction({ page: 8, loads: 7 }, 9)).toBe('button');
     expect(loadMoreAction({ page: 9, loads: 2 }, 9)).toBe('none');
     expect(loadMoreAction({ page: 1, loads: 0 }, 1)).toBe('none');
   });
@@ -24,11 +25,10 @@ describe('sanitizeListQuery', () => {
 });
 
 describe('previousStart', () => {
-  it('goes back one stretch of the grid (an opened page plus the loads), never before the first page', () => {
+  it('goes back one page, never before the first', () => {
     expect(previousStart(1)).toBeNull();
-    expect(previousStart(5)).toBe(1);
-    expect(previousStart(9)).toBe(5);
-    expect(previousStart(3)).toBe(1);
+    expect(previousStart(5)).toBe(4);
+    expect(previousStart(2)).toBe(1);
   });
 });
 

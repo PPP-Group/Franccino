@@ -88,6 +88,7 @@ final class Resources
                     'gallery' => ['kind' => 'image', 'single' => false, 'description' => 'Outras fotos.'],
                     'cutout' => ['kind' => 'cutout', 'single' => true, 'description' => 'Foto sem fundo (PNG ou WebP transparente) para o carrossel da home.'],
                     'top_view' => ['kind' => 'cutout', 'single' => true, 'description' => 'Vista de cima (planta) para a sala para montar.'],
+                    'technical_drawing' => ['kind' => 'cutout', 'single' => true, 'description' => 'Desenho técnico com as medidas (PNG ou WebP feito do 2D da fábrica), na página da peça.'],
                     'model_3d' => ['kind' => 'glb', 'single' => true, 'description' => 'Modelo 3D em GLB.'],
                 ],
                 'files' => true,
@@ -120,6 +121,7 @@ final class Resources
                 ],
                 'media' => [
                     'cover' => ['kind' => 'image', 'single' => true, 'description' => 'Capa.'],
+                    'card' => ['kind' => 'image', 'single' => true, 'description' => 'Arte do cartão na página Coleções (900 × 576, com o nome da coleção).'],
                     'gallery' => ['kind' => 'image', 'single' => false, 'description' => 'Fotos.'],
                     'video' => ['kind' => 'video', 'single' => true, 'description' => 'Filme (MP4).'],
                     'video_poster' => ['kind' => 'image', 'single' => true, 'description' => 'Capa do filme.'],

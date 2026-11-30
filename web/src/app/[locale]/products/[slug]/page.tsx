@@ -6,10 +6,11 @@ import { ContactForm } from '@/components/forms/ContactForm';
 import { BackLink } from '@/components/products/BackLink';
 import { DesignerStrip } from '@/components/products/DesignerStrip';
 import { DimensionsBlock } from '@/components/products/DimensionsBlock';
+import { DimensionsInline } from '@/components/products/DimensionsInline';
+import { ApiImage } from '@/components/media/ApiImage';
 import { ProductConfigurator } from '@/components/products/ProductConfigurator';
 import { ProductRail } from '@/components/products/ProductRail';
 import { ProductStage } from '@/components/products/ProductStage';
-import { ClampedText } from '@/components/ui/ClampedText';
 import { ProductColors } from '@/components/products/ProductColors';
 import { ProductVariants } from '@/components/products/ProductVariants';
 import { RecentlyViewed } from '@/components/recent/RecentlyViewed';
@@ -140,13 +141,25 @@ export default async function ProductPage({ params }: Props) {
   const shown = new Set([product.id, ...product.line_products.map((item) => item.id)]);
   const related = product.related.filter((item) => !shown.has(item.id));
   // "Peças que você viu" no fim não repete a peça aberta nem as das esteiras acima.
-  const onPage = [...shown, ...related.map((item) => item.id)];
+  // Outras peças do designer, numa esteira própria (a versão 1 tem "Da mesma designer" no fim).
+  const designerPieces = (designer?.products ?? []).filter((item) => item.id !== product.id).slice(0, 8);
+  const onPage = [...shown, ...related.map((item) => item.id), ...designerPieces.map((item) => item.id)];
   const card = toProductCard(product);
   // Conteúdo sem tradução volta em português (locale_fallback): marcar o idioma para leitores de tela.
   const contentLang = product.locale_fallback && locale !== 'pt' ? 'pt-BR' : undefined;
 
+  const ambient = product.ambient_photos ?? [];
+  const [stageAmbient, ...useAmbient] = ambient;
+  const swatches = product.finishes.flatMap((group) => group.items).filter((item) => item.swatch);
+  const hasFiles = product.files.length > 0;
+
+  /*
+    Página da peça, versão 1 da prévia de 19/11/2026, escolhida pela Franccino em 27/11/2026: o nome da peça em
+    destaque em cima, a esteira de fotos em fundo branco, a ficha (frase, designer, linha, medidas e a lista de desejos)
+    com as informações em linhas que abrem ao lado, a peça num projeto, a ficha técnica em três colunas e o designer.
+  */
   return (
-    <main>
+    <main className="pdp">
       <JsonLd data={productJsonLd(product, url)} />
       <JsonLd data={breadcrumb} />
       <TrackView product={card} locale={locale} slugs={product.slugs} />
@@ -155,106 +168,192 @@ export default async function ProductPage({ params }: Props) {
           <BackLink fallback={categoryHref(product)} />
           <Breadcrumbs label={common('breadcrumb')} items={crumbs} />
         </div>
+        <header className="pdp-title">
+          <p className="pdp-title__eyebrow">
+            {[product.collections[0]?.name, product.area.brand_name].filter(Boolean).join(' · ')}
+          </p>
+          <h1>{product.name}</h1>
+        </header>
         {product.cover ? (
           <LeadSource card={card} morph={productMorphName(product.slug)} paths={leadPaths(product, locale)} />
         ) : null}
-        <div className="product">
-          <ProductStage
-            images={galleryImages(product)}
-            name={product.name}
-            slug={product.slug}
-            model={product.model_3d}
-          />
-          <div className="panel">
-            <div className="panel__head">
-              <h1>{product.name}</h1>
-              <ul className="meta meta-inline">
-                <li>{product.category.singular_name}</li>
-                <li>
+        <ProductStage
+          images={galleryImages(product)}
+          name={product.name}
+          slug={product.slug}
+          model={product.model_3d}
+          strip
+        />
+
+        <div className="pdp-info">
+          <div className="pdp-summary">
+            {product.tagline ? (
+              <p className="lead" lang={contentLang}>
+                {product.tagline}
+              </p>
+            ) : null}
+            {contentLang ? <p className="meta">{t('fallbackNotice')}</p> : null}
+            <dl className="pdp-facts">
+              {designerRef ? (
+                <div>
+                  <dt>{t('pdp.designer')}</dt>
+                  <dd>
+                    <Link href={{ pathname: '/designers/[slug]', params: { slug: designerRef.slug } }}>
+                      {designerRef.name}
+                    </Link>
+                  </dd>
+                </div>
+              ) : null}
+              {product.line ? (
+                <div>
+                  <dt>{t('pdp.line')}</dt>
+                  <dd>{product.line.name}</dd>
+                </div>
+              ) : null}
+              <div>
+                <dt>{product.category.singular_name}</dt>
+                <dd>
                   <AreaDot area={product.area.key} />
                   {product.area.brand_name}
-                </li>
-                {designerRef ? (
-                  <li>
-                    {t.rich('designBy', {
-                      name: designerRef.name,
-                      designer: (chunks) => (
-                        <Link href={{ pathname: '/designers/[slug]', params: { slug: designerRef.slug } }}>
-                          {chunks}
-                        </Link>
-                      ),
-                    })}
-                  </li>
-                ) : null}
-                {product.sku ? <li className="num">{t('sku', { sku: product.sku })}</li> : null}
-              </ul>
-              {product.tagline ? (
-                <p className="lead" lang={contentLang}>
-                  {product.tagline}
-                </p>
+                </dd>
+              </div>
+              {product.sku ? (
+                <div>
+                  <dt>{t('pdp.sku')}</dt>
+                  <dd className="num">{product.sku}</dd>
+                </div>
               ) : null}
-              {contentLang ? <p className="meta">{t('fallbackNotice')}</p> : null}
-            </div>
-
-            {/*
-              Descrição e materiais em seções com título, como Acabamentos e Medidas (retorno de 17/11/2026: só o "Ver
-              mais" não dizia do que era o texto). No celular elas vêm depois do botão da lista (product.css).
-            */}
-            {product.description ? (
-              <section className="product-about block" aria-labelledby="product-about-title">
-                <div className="block__title">
-                  <h2 id="product-about-title">{t('about')}</h2>
-                </div>
-                <div lang={contentLang}>
-                  <ClampedText lines={4}>
-                    <RichText html={product.description} className="prose" />
-                  </ClampedText>
-                </div>
-              </section>
-            ) : null}
-
-            {/*
-              Materiais com a nota de acabamento da peça logo embaixo: toda a descrição num lugar só (revisão da
-              Franccino, 18/11/2026: parte do texto aparecia sob Acabamentos).
-            */}
-            {product.materials || product.finishes_note ? (
-              <section className="product-about block" aria-labelledby="product-materials-title">
-                <div className="block__title">
-                  <h2 id="product-materials-title">{t('materials')}</h2>
-                </div>
-                <div lang={contentLang}>
-                  <ClampedText lines={3} className="meta">
-                    {product.materials ? <p>{product.materials}</p> : null}
-                    {product.finishes_note ? <p>{product.finishes_note}</p> : null}
-                  </ClampedText>
-                </div>
-              </section>
-            ) : null}
+            </dl>
+            <DimensionsInline dimensions={product.dimensions} />
 
             <ProductColors product={card} />
-
             <ProductVariants variants={product.variants ?? []} />
 
             <ProductConfigurator
               product={{ ...card, finishes: product.finishes }}
               whatsapp={settings.quotes_whatsapp}
               finishesNote={null}
+              finishFallback={false}
               quoteForm={<ContactForm type="quote" productId={product.id} submitLabel={t('sendQuote')} />}
-            >
-              <DimensionsBlock dimensions={product.dimensions} />
-            </ProductConfigurator>
-
-            <TechnicalLibrary files={product.files} productName={product.name} />
-
-            <FileDownloads
-              files={product.files.filter((file) => programOf(file) === null)}
-              title={t('downloads.title')}
             />
+          </div>
 
+          {/* As informações em linhas que abrem (`<details>`, sem JavaScript); "Sobre a peça" já vem aberta. */}
+          <div className="pdp-details">
+            {product.description ? (
+              <details className="pdp-detail" open>
+                <summary>{t('about')}</summary>
+                <div className="pdp-detail__body prose" lang={contentLang}>
+                  <RichText html={product.description} />
+                </div>
+              </details>
+            ) : null}
+            <details className="pdp-detail">
+              <summary>{t('pdp.materialsFinishes')}</summary>
+              <div className="pdp-detail__body" lang={contentLang}>
+                {product.materials ? <p>{product.materials}</p> : null}
+                <p className="meta">{product.finishes_note ?? t('finishes.swatchBook')}</p>
+                <Link className="link-arrow" href="/finishes">
+                  <span>{t('finishes.seeAll')}</span>
+                  <Icon name="arrow" />
+                </Link>
+              </div>
+            </details>
+            {product.dimensions.length > 0 ? (
+              <details className="pdp-detail">
+                <summary>{t('pdp.dimensions')}</summary>
+                <div className="pdp-detail__body">
+                  <DimensionsBlock dimensions={product.dimensions} bare />
+                </div>
+              </details>
+            ) : null}
+            <details className="pdp-detail">
+              <summary>{t('pdp.files')}</summary>
+              <div className="pdp-detail__body">
+                <p className="meta">{t('pdp.filesLead')}</p>
+                <a className="link-arrow" href="#ficha-tecnica">
+                  <span>{t('pdp.filesLink')}</span>
+                  <Icon name="arrow" />
+                </a>
+              </div>
+            </details>
             <MediaLinks items={product.media_links} headingId="product-media" />
           </div>
         </div>
       </div>
+
+      {stageAmbient ? (
+        <section className="pdp-ambient" aria-label={t('pdp.inProject')}>
+          <figure className="pdp-ambient__hero">
+            <ApiImage image={stageAmbient.image} sizes="100vw" />
+            {stageAmbient.project ? (
+              <figcaption>
+                <span className="pdp-ambient__label">{t('pdp.inProject')}</span>
+                <Link href={{ pathname: '/projects/[slug]', params: { slug: stageAmbient.project.slug } }}>
+                  {stageAmbient.project.name}
+                </Link>
+              </figcaption>
+            ) : null}
+          </figure>
+          {useAmbient.length > 0 ? (
+            <div className="wrap pdp-ambient__pair" aria-label={t('pdp.ambientLabel')}>
+              {useAmbient.slice(0, 2).map((photo) => (
+                <ApiImage key={photo.image.id} image={photo.image} sizes="(max-width: 35rem) 92vw, 46vw" />
+              ))}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
+      <section className="pdp-technical" id="ficha-tecnica" aria-labelledby="pdp-technical-title">
+        <div className="wrap">
+          <h2 id="pdp-technical-title" className="visually-hidden">
+            {t('pdp.technical')}
+          </h2>
+          <div className="pdp-technical__grid">
+            {product.dimensions.length > 0 ? (
+              <div className="pdp-technical__col">
+                <h3>{t('pdp.dimensions')}</h3>
+                <DimensionsBlock
+                  dimensions={product.dimensions}
+                  drawing={product.technical_drawing ?? null}
+                  bare
+                />
+              </div>
+            ) : null}
+            <div className="pdp-technical__col">
+              <h3>{t('materials')}</h3>
+              <div lang={contentLang}>
+                {product.materials ? <p>{product.materials}</p> : null}
+                {product.finishes_note ? <p className="meta">{product.finishes_note}</p> : null}
+              </div>
+              {swatches.length > 0 ? (
+                <ul className="pdp-swatches">
+                  {swatches.map((item) => (
+                    <li key={item.id}>
+                      {item.swatch ? <ApiImage image={{ ...item.swatch, alt: '' }} sizes="96px" /> : null}
+                      <span>{item.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+            <div className="pdp-technical__col">
+              {hasFiles ? (
+                <>
+                  <TechnicalLibrary files={product.files} productName={product.name} />
+                  <FileDownloads
+                    files={product.files.filter((file) => programOf(file) === null)}
+                    title={t('downloads.title')}
+                  />
+                </>
+              ) : (
+                <TechnicalLibrary files={[]} productName={product.name} />
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/*
         Seções de continuidade com o fundo alternado (areia, branco...), como na home: cada uma fica separada da
@@ -262,8 +361,21 @@ export default async function ProductPage({ params }: Props) {
         a seção que some não quebra a sequência.
       */}
       <div className="tone-stack tone-stack--paper">
-        {/* Só o designer, sem as fotos das peças dele (revisão da Franccino, 18/11/2026). */}
         {designer ? <DesignerStrip designer={designer} pieces={[]} /> : null}
+        {designer && designerPieces.length > 0 ? (
+          <section className="section" aria-labelledby="designer-pieces-title">
+            <div className="wrap" data-reveal>
+              <div className="section-head">
+                <h2 id="designer-pieces-title">{t('pdp.moreBy', { name: designer.name })}</h2>
+              </div>
+              <ProductRail
+                label={t('pdp.moreBy', { name: designer.name })}
+                products={designerPieces}
+                scope="designer"
+              />
+            </div>
+          </section>
+        ) : null}
 
         {product.line_products.length > 0 ? (
           <section className="section" aria-labelledby="line-title">

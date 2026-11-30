@@ -69,10 +69,10 @@ export default async function HomePage({ params }: Props) {
   const collections = allCollections.filter((collection) => collection.cover);
   const projects = projectPage.data.filter((project) => project.cover);
 
-  // Ordem da home depois do banner ("Alterações site", Franccino, 18/11/2026: a home estava enorme). Lançamentos, logo
-  // depois os designers (o diferencial da marca), as áreas, as coleções, os ambientes, o Corporativo e a Fábrica. Saíram
-  // a peça avulsa, os blocos técnicos (agora no menu, Área do Profissional), as lojas (no menu) e a Sala para montar.
-  // Cada bloco some sem dado (Lei de Tesler); o tom é dado depois, só aos que ficam.
+  // Ordem da home depois do banner ("Alterações site", Franccino, 18/11/2026: a home estava enorme). Lançamentos, as
+  // áreas, os designers (reunião de 27/11/2026: logo depois de Área interna e Área externa), as coleções, os ambientes,
+  // o Corporativo e a Fábrica. Saíram a peça avulsa, os blocos técnicos (agora no menu, Área do Profissional), as lojas
+  // (no menu) e a Sala para montar. Cada bloco some sem dado (Lei de Tesler); o tom é dado depois, só aos que ficam.
   const blocks: HomeBlock[] = [];
   if (launch && launchPage.data.length > 0) {
     blocks.push({
@@ -80,14 +80,14 @@ export default async function HomePage({ params }: Props) {
       render: (tone) => <LaunchesSection launch={launch} products={launchPage.data} tone={tone} />,
     });
   }
+  if (areas.length > 0)
+    blocks.push({ key: 'lines', bleed: true, render: () => <LinesSection areas={areas} /> });
   if (home.designers.length > 0) {
     blocks.push({
       key: 'designers',
       render: (tone) => <DesignersSection designers={home.designers} tone={tone} />,
     });
   }
-  if (areas.length > 0)
-    blocks.push({ key: 'lines', bleed: true, render: () => <LinesSection areas={areas} /> });
   if (collections.length > 0) {
     blocks.push({
       key: 'collections',

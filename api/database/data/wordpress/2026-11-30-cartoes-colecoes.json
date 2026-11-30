@@ -1,0 +1,50 @@
+{
+  "version": "2026-11-30-cartoes-colecoes",
+  "note": "Arte do cartão de cada coleção na página Coleções, como no site antigo (900 x 576, com o nome escrito). Pedido da Franccino em 30/11/2026. Só preenche coleção sem arte.",
+  "collections": [
+    {
+      "slug": "colecao-tempo",
+      "card": "https://franccino.com.br/wp-content/uploads/2026/03/900x576.webp"
+    },
+    {
+      "slug": "colecao-traco",
+      "card": "https://franccino.com.br/wp-content/uploads/2026/01/Traco_02.webp"
+    },
+    {
+      "slug": "colecao-arp",
+      "card": "https://franccino.com.br/wp-content/uploads/2026/01/ARP_02.webp"
+    },
+    {
+      "slug": "colecao-avito",
+      "card": "https://franccino.com.br/wp-content/uploads/2025/03/Avito_02.webp"
+    },
+    {
+      "slug": "colecao-gerais",
+      "card": "https://franccino.com.br/wp-content/uploads/2024/10/Gerais_02.webp"
+    },
+    {
+      "slug": "colecao-caminhos",
+      "card": "https://franccino.com.br/wp-content/uploads/2024/10/Caminhos_02.webp"
+    },
+    {
+      "slug": "colecao-encontro",
+      "card": "https://franccino.com.br/wp-content/uploads/2024/10/Encontro_02.webp"
+    },
+    {
+      "slug": "colecao-horizonte",
+      "card": "https://franccino.com.br/wp-content/uploads/2024/10/Horizonte_02.webp"
+    },
+    {
+      "slug": "colecao-outset",
+      "card": "https://franccino.com.br/wp-content/uploads/2024/01/Outset_02.webp"
+    },
+    {
+      "slug": "colecao-elo",
+      "card": "https://franccino.com.br/wp-content/uploads/2024/04/Elo_02.webp"
+    },
+    {
+      "slug": "colecao-origem",
+      "card": "https://franccino.com.br/wp-content/uploads/2024/04/Origem_02.webp"
+    }
+  ]
+}
