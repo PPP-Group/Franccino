@@ -94,7 +94,8 @@ it('shows the activity log only to admins', function () {
 it('registers each listener once (no automatic discovery on top of the explicit ones)', function (string $event, int $count) {
     expect(Event::getListeners($event))->toHaveCount($count);
 })->with([
-    [Login::class, 1],
+    // Ours (RecordPanelActivity) and, since Filament 5.12, the one that rotates the notification mailbox.
+    [Login::class, 2],
     // WebP conversion, then the photo size.
     [MediaHasBeenAddedEvent::class, 2],
     [ConversionHasBeenCompletedEvent::class, 1],
