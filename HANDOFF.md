@@ -2041,3 +2041,30 @@ repositório laravel/pint, só para o hook do commit).
 - **Catálogos:** 7 PDFs na pasta `CATÁLOGOS` do Drive (30/11), a enviar como arquivo "Catálogo" (mesmos tokens).
 - **Blocos da Poltrona Augusta** (26/11) e 8 imagens de peças novas (24 e 25/11) no Drive.
 - **Lançamentos:** a foto que o Matheus vai mandar.
+
+## 47. 30/11/2026: material de 30/11 no preview
+
+Branch `claude/conteudo-30-11` (saída da `claude/ecstatic-euler-f4dvdt`), só este registro. Os arquivos ficaram na área
+temporária da sessão, nada de mídia no repositório.
+
+- **Enviado pela importação:**
+  - Poltrona Augusta: bloco 3D (SketchUp) e bloco 2D (AutoCAD) como arquivos da peça;
+  - **desenho técnico de 114 peças** (`technical_drawing`, a rota já aceitava, deploy do #166). Os DWG das listas
+    `design/drive/2026-11-12-auditoria.json` e `2026-11-13-blocos.json` e o da Augusta passaram por LibreDWG 0.13.3
+    (`dwg2dxf`, compilado na sessão) e ezdxf + matplotlib: PNG em cinza, fundo branco, até 2000 px, recortado rente. O
+    `dwg2SVG` não serve (enquadramento errado e traço de 0,1 px). Uma versão por peça (Sofá Royale 2200, Mesa Joey
+    2200 × 1100, Buffet Heritage 2100 com porta...); as Mesas laterais Pino, Cone e Lua ficaram lado a lado num desenho.
+  - Fora: Cadeira Self com e sem braço (o LibreDWG não lê o arquivo) e as folhas de módulos (Sofá Antônio, Boto,
+    Majestic e Noa, Mesas de jantar Noa e Anne), que não cabem num desenho só.
+- **Não dá pela importação (painel ou conector):** banner da home em vídeo e despublicar os outros dois, capa das áreas e
+  das páginas, texto da Fábrica. Arquivos prontos entregues ao Pedro Ivo: vídeo "Clara Arte horizontal V4" comprimido
+  (1080p, H.264, sem áudio, 7,7 MB, de 794 MB) com capa, banners da Área interna (Silvia_Carvalho7348) e externa
+  (\_BFR9220) em 2560 px, vídeo da Fábrica ("Queima do Alho 2026 30SEG", 9 MB) com capa.
+  - A capa da Fábrica no painel só aceita foto: o vídeo como banner pede código novo. A capa sugerida é o quadro aéreo
+    da fábrica.
+  - "Fotos depois do segundo vídeo": na página, o segundo vídeo (Marcenaria) já é o último bloco. Confirmar com a
+    Franccino se são as galerias entre os dois vídeos.
+- **Catálogos (mesmo dia, com o ok do Pedro Ivo):** os 7 PDFs da pasta `CATÁLOGOS` entraram como Catálogo do designer
+  Estúdio Franccino, publicados, com títulos em pt e en (ex.: "Mini Catálogo Franccino", "Apresentação da marca –
+  Corporativo (PT)"). O `GET /downloads/catalogs` devolve os 7; eles também aparecem nos downloads da página do Estúdio.
+- **Esperando a Franccino:** o "Banner_1600x473 (1).png" da página Produtos, que não está no zip nem no Drive.
