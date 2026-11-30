@@ -2064,6 +2064,7 @@ temporária da sessão, nada de mídia no repositório.
     da fábrica.
   - "Fotos depois do segundo vídeo": na página, o segundo vídeo (Marcenaria) já é o último bloco. Confirmar com a
     Franccino se são as galerias entre os dois vídeos.
-- **Esperando a Franccino:**
-  - o "Banner_1600x473 (1).png" da página Produtos, que não está no zip nem no Drive;
-  - o dono dos 7 catálogos gerais (a importação só aceita peça, designer ou lançamento, e o card mostra a foto do dono).
+- **Catálogos (mesmo dia, com o ok do Pedro Ivo):** os 7 PDFs da pasta `CATÁLOGOS` entraram como Catálogo do designer
+  Estúdio Franccino, publicados, com títulos em pt e en (ex.: "Mini Catálogo Franccino", "Apresentação da marca –
+  Corporativo (PT)"). O `GET /downloads/catalogs` devolve os 7; eles também aparecem nos downloads da página do Estúdio.
+- **Esperando a Franccino:** o "Banner_1600x473 (1).png" da página Produtos, que não está no zip nem no Drive.
