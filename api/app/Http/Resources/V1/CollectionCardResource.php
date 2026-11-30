@@ -31,6 +31,7 @@ class CollectionCardResource extends JsonResource
             ...$ref,
             'summary' => Localized::value($collection, 'summary'),
             'cover' => ImagePresenter::present($collection->getFirstMedia('cover'), $ref['name']),
+            'card' => ImagePresenter::present($collection->getFirstMedia('card'), $ref['name']),
             'product_count' => $collection->products_count
                 ?? ($collection->relationLoaded('products')
                     ? $collection->products->count()

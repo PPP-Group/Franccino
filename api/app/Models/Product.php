@@ -72,6 +72,11 @@ class Product extends Model implements HasMedia
         $this->addMediaCollection('top_view')
             ->singleFile()
             ->acceptsMimeTypes(['image/png', 'image/webp']);
+        // Factory drawing with the measures (PNG or WebP made from the 2D DWG; 27/11/2026): shown on the product page
+        // instead of a drawing computed from the measures.
+        $this->addMediaCollection('technical_drawing')
+            ->singleFile()
+            ->acceptsMimeTypes(['image/png', 'image/webp']);
         $this->addMediaCollection('model_3d')
             ->useDisk('downloads')
             ->singleFile()

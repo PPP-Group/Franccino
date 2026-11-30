@@ -230,6 +230,11 @@ class ProductForm
                 ->collection('top_view')
                 ->image()
                 ->acceptedFileTypes(['image/png', 'image/webp']),
+            SpatieMediaLibraryFileUpload::make('technical_drawing')
+                ->label(__('Technical drawing (from the factory 2D)'))
+                ->collection('technical_drawing')
+                ->image()
+                ->acceptedFileTypes(['image/png', 'image/webp']),
             SpatieMediaLibraryFileUpload::make('model_3d')
                 ->label(__('3D model'))
                 ->collection('model_3d')

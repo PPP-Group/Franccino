@@ -41,6 +41,8 @@ class Collection extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('cover')->singleFile();
+        // Card art for the collections index (900 × 576 with the collection name, as on the old site; 30/11/2026).
+        $this->addMediaCollection('card')->singleFile();
         $this->addMediaCollection('gallery');
         // Vídeo da página (o filme do projeto, o manifesto da coleção), tocado só no clique; a capa dele é opcional.
         $this->addMediaCollection('video')

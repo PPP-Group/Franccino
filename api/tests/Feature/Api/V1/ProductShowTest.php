@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Product;
+use App\Models\Project;
+use App\Models\Scene;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -164,6 +166,37 @@ it('lists published variations in both directions, with rooms and top view (revi
 
     expect($response->json('data.rooms'))->toBe(['living'])
         ->and($response->json('data.top_view'))->toBeNull()
+        ->and($response->json('data.technical_drawing'))->toBeNull()
+        ->and($response->json('data.ambient_photos'))->toBe([])
         ->and(collect($response->json('data.variants'))->pluck('slug')->all())
         ->toBe(['cadeira-aura-com-braco', 'banqueta-aura']);
+});
+
+it('lists the room photos where the piece has a point, project photos first (27/11/2026)', function () {
+    Storage::fake('media');
+    $product = publishedProduct();
+    $project = Project::factory()->create([
+        'is_published' => true,
+        'title' => ['pt' => 'Clara Arte Resort'],
+        'slug' => ['pt' => 'clara-arte'],
+    ]);
+
+    $loose = Scene::factory()->create(['is_published' => true]);
+    $loose->addMedia(UploadedFile::fake()->image('solta.jpg', 1600, 900))->toMediaCollection('image');
+    $loose->hotspots()->create(['product_id' => $product->id, 'x' => 10, 'y' => 10]);
+
+    $inProject = Scene::factory()->create(['is_published' => true, 'project_id' => $project->id]);
+    $inProject->addMedia(UploadedFile::fake()->image('projeto.jpg', 1600, 900))->toMediaCollection('image');
+    $inProject->hotspots()->create(['product_id' => $product->id, 'x' => 50, 'y' => 50]);
+
+    $draft = Scene::factory()->create(['is_published' => false]);
+    $draft->addMedia(UploadedFile::fake()->image('rascunho.jpg', 1600, 900))->toMediaCollection('image');
+    $draft->hotspots()->create(['product_id' => $product->id, 'x' => 20, 'y' => 20]);
+
+    $photos = $this->getJson('/api/v1/products/cadeira-aura')->assertOk()->json('data.ambient_photos');
+
+    expect($photos)->toHaveCount(2)
+        ->and($photos[0]['project'])->toBe(['name' => 'Clara Arte Resort', 'slug' => 'clara-arte'])
+        ->and($photos[1]['project'])->toBeNull()
+        ->and($photos[0]['image']['src'])->toBeString();
 });

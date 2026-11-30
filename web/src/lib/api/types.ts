@@ -154,6 +154,8 @@ export type Category = CategoryRef & {
 export type CollectionCard = CollectionRef & {
   summary: string | null;
   cover: Image | null;
+  /** Arte do cartão da página Coleções, com o nome escrito (30/11/2026); opcional enquanto a API publicada não manda. */
+  card?: Image | null;
   product_count: number;
 };
 

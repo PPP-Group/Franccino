@@ -1097,6 +1097,11 @@
   object-fit: cover;
 }
 
+/* Arte do cartão com o nome escrito (30/11/2026): inteira, na proporção dela. */
+.collection-tile--art .collection-tile__media {
+  aspect-ratio: 25 / 16;
+}
+
 .collection-tile__overlay {
   position: absolute;
   inset: 0;
