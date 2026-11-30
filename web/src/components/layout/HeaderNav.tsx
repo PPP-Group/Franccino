@@ -390,6 +390,20 @@ export function HeaderNav({
                         </ul>
                       </div>
                     ))}
+                    {/* Reunião de 27/11/2026: além das duas áreas, um caminho para todas as peças juntas. */}
+                    <p className="nav-panel__everything">
+                      <Link
+                        className="nav-panel__heading"
+                        href="/products"
+                        onClick={() => {
+                          closePanel();
+                          setOpen(false);
+                        }}
+                      >
+                        {t('allProducts')}
+                        <Icon name="arrow" />
+                      </Link>
+                    </p>
                   </div>
                   {expanded ? (
                     <RowPeek

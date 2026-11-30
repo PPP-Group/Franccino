@@ -6,6 +6,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import type { DesignerCard } from '@/lib/api/types';
 import { morphName, morphTypes } from '@/lib/ui/morph';
+import { RailArrows } from './RailArrows';
 import { sectionClass, type Tone } from './tone';
 
 /** Largura desenhada do retrato na faixa (motion.css e home.css: 15rem no computador, 10rem no celular). */
@@ -20,7 +21,7 @@ export function designersInRail(designers: DesignerCard[]): DesignerCard[] {
  * Designers da home: só retrato e nome. Reunião com a Franccino (18/11/2026): no lugar de 4 retratos fixos, que davam a
  * ideia de que uns designers valem mais que outros, todos passam numa faixa em loop contínuo, em ordem alfabética, como a
  * faixa de clientes (para no hover; parada e rolável com movimento reduzido). Cada retrato abre a página do designer.
- * A segunda cópia da faixa (para o loop sem emenda) fica fora do leitor de tela e do teclado, sem o nome do movimento.
+ * Setas dos lados voltam ou avançam um retrato (reunião de 27/11/2026). A segunda cópia da faixa (para o loop sem emenda) fica fora do leitor de tela e do teclado, sem o nome do movimento.
  */
 export function DesignersSection({ designers, tone }: { designers: DesignerCard[]; tone: Tone }) {
   const t = useTranslations('home.designers');
@@ -65,13 +66,16 @@ export function DesignersSection({ designers, tone }: { designers: DesignerCard[
           </Link>
         </div>
       </div>
-      <div className="designer-rail" data-reveal="">
-        <div className="designer-rail__track" style={{ '--rail-count': sorted.length } as CSSProperties}>
-          <ul className="designer-rail__list">{items(0)}</ul>
-          <ul className="designer-rail__list" aria-hidden="true">
-            {items(1)}
-          </ul>
+      <div className="designer-rail-frame" data-reveal="">
+        <div className="designer-rail" id="designer-rail">
+          <div className="designer-rail__track" style={{ '--rail-count': sorted.length } as CSSProperties}>
+            <ul className="designer-rail__list">{items(0)}</ul>
+            <ul className="designer-rail__list" aria-hidden="true">
+              {items(1)}
+            </ul>
+          </div>
         </div>
+        {sorted.length > 1 ? <RailArrows railId="designer-rail" /> : null}
       </div>
     </section>
   );

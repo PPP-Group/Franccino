@@ -77,7 +77,8 @@
     "areaAll": "Ver todos",
     "collectionsAll": "Ver todas",
     "submenu": "Mostrar as opções de {area}",
-    "seeAllLine": "Ver tudo"
+    "seeAllLine": "Ver tudo",
+    "allProducts": "Ver todos os produtos"
   },
   "quote": {
     "viewList": "Ver a lista de desejos",
@@ -519,6 +520,10 @@
       "empty": "Os catálogos estarão aqui em breve.",
       "download": "Baixar"
     },
+    "finishes": {
+      "title": "Acabamentos",
+      "short": "As madeiras, os tecidos e os demais materiais das peças."
+    },
     "all": {
       "button": "Baixar todos os arquivos da coleção",
       "preparing": "Preparando o arquivo…",
@@ -630,7 +635,9 @@
     "designers": {
       "title": "Quem assina as peças",
       "lead": "Designers e estúdios que assinam peças com a fábrica.",
-      "all": "Todos os designers"
+      "all": "Todos os designers",
+      "previous": "Designer anterior",
+      "next": "Próximo designer"
     },
     "factory": {
       "cta": "Conheça a fábrica"
@@ -968,7 +975,7 @@
   },
   "gallery": {
     "more": "Ver mais {count, plural, one {# imagem} other {# imagens}}",
-    "less": "Ver menos",
+    "less": "Fechar",
     "open": "Ver {count, plural, one {a imagem} other {as # imagens}}",
     "openAt": "Abrir a imagem {index}",
     "close": "Fechar as imagens"

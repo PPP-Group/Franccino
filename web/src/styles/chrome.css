@@ -374,6 +374,28 @@ body:has(.hero--full) #conteudo {
   color: var(--ink);
 }
 
+.nav-panel__everything {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  max-width: none;
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.nav-panel__everything a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.nav-panel__everything a:hover,
+.nav-panel__everything a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .nav-panel__area .nav-panel__see-all {
   margin-bottom: var(--space-3);
 }
