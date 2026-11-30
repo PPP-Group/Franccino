@@ -80,7 +80,7 @@ export function HeaderNav({
 }: {
   menus: NavMenus;
   tabImages: NavTabImages;
-  /** Instagram, Pinterest e Casoca (HeaderSocial): na barra no computador e no fim do menu aberto no celular. */
+  /** Instagram e Pinterest (HeaderSocial): na barra no computador e no fim do menu aberto no celular. */
   social?: ReactNode;
   socialInMenu?: ReactNode;
 }) {

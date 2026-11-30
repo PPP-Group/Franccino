@@ -411,7 +411,6 @@
     "loadMore": {
       "button": "View more",
       "loading": "Loading…",
-      "nextPage": "See the next pieces",
       "count": "{shown} of {total} pieces",
       "error": "We could not load more pieces. Please try again.",
       "previousPage": "See the previous pieces"
