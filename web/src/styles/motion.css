@@ -875,3 +875,19 @@ html[data-img-fade]:active-view-transition img[data-img]:not([data-loaded]) {
 ::view-transition-old(photo-viewer-panel) {
   animation: morph-leave var(--t-mid) var(--ease-out) both;
 }
+
+/* Carregando o 3D da peça: o traço anda de um lado ao outro da linha (retorno de 01/12/2026). */
+@media (prefers-reduced-motion: no-preference) {
+  .stage-3d__loader::after {
+    animation: model-loading 1.2s var(--ease-in-out) infinite;
+  }
+}
+
+@keyframes model-loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}

@@ -433,11 +433,16 @@ body:has(.hero--full) #conteudo {
   position: relative;
 }
 
-.lang > * + * {
+/*
+  A barra fica só antes do link do outro idioma (o idioma atual vem sempre primeiro). Com "* + *", o marcador que o
+  React deixa no lugar enquanto a página carrega (um <template> antes do PT) virava "idioma" e punha uma barra antes do
+  PT por um instante, empurrando o menu (retorno de 01/12/2026).
+*/
+.lang > a {
   margin-left: calc(var(--space-2) * 2 + 0.4em);
 }
 
-.lang > * + *::before {
+.lang > a::before {
   content: '/';
   position: absolute;
   right: calc(100% + var(--space-2));

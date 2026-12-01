@@ -199,10 +199,10 @@ body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero
   z-index: 1;
   left: 50%;
   bottom: var(--space-6);
-  /* Mais grossa (retorno de 01/12/2026): com 1 px sumia sobre o vídeo. */
-  width: 3px;
+  /* Mais grossa (retorno de 01/12/2026): com 1 px sumia sobre o vídeo; 3 px ficou pesado. Pontas arredondadas em radius.css. */
+  width: 2px;
   height: var(--space-8);
-  margin-left: -1.5px;
+  margin-left: -1px;
   overflow: hidden;
   background: var(--on-photo-rule);
   animation: hero-in var(--t-slow) var(--ease-out) var(--t-slow) both;
