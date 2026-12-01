@@ -48,7 +48,8 @@ export function FactorySection({ page, tone }: { page: PageContent; tone: Tone }
         data-morph-link={morph}
       >
         <span className="factory-band__media">
-          <MorphImage name={morph} image={page.cover} sizes={heroSizes(page.cover)} />
+          {/* Foto fixa na tela: o carregamento "lazy" às vezes nunca começava e a faixa ficava preta (01/12/2026). */}
+          <MorphImage name={morph} image={page.cover} sizes={heroSizes(page.cover)} priority />
         </span>
         <div className="wrap factory-band__wrap">
           <div className="factory-band__copy" data-reveal="">
