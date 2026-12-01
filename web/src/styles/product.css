@@ -1083,6 +1083,20 @@ a.colors__item:focus-visible {
   right: calc(50vw - var(--slide-w) / 2);
 }
 
+/*
+  A foto em tela cheia fica dentro da galeria, mas fora da esteira: sem a largura do slide, as duas setas caíam juntas à
+  esquerda e só a da frente aparecia (retorno de 01/12/2026). Na tela cheia, uma de cada lado.
+*/
+.gallery--strip .photo-viewer .photo-arrow.is-prev {
+  left: var(--space-4);
+  right: auto;
+}
+
+.gallery--strip .photo-viewer .photo-arrow.is-next {
+  right: var(--space-4);
+  left: auto;
+}
+
 .gallery__count {
   position: absolute;
   left: 50%;
