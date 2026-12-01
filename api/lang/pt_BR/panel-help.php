@@ -58,6 +58,7 @@ return [
 
     // Coleção e lançamento
     'collection.name' => 'Nome da coleção, ex.: Tempo.',
+    'page.cover_video' => 'Opcional. Vídeo curto (até uns 10 MB, sem som) que roda em loop no banner da página, por cima da capa. Sem ele, fica só a capa.',
     'collection.card' => 'Opcional. A arte do cartão na página Coleções, com o nome da coleção escrito (ideal 1800 × 1152 px, proporção 25:16). Sem ela, o cartão usa a capa.',
     'collection.cover' => 'Foto grande e horizontal (ideal 2400 × 1200 px). Aparece no bloco da coleção e no topo da página dela.',
     'launch.title' => 'Nome do lançamento, ex.: Coleção Tempo 25 anos.',

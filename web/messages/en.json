@@ -337,12 +337,8 @@
       "sku": "Reference",
       "designer": "Designer",
       "line": "Line",
-      "collection": "Collection",
       "materialsFinishes": "Materials and finishes",
       "dimensions": "Dimensions",
-      "files": "Project files",
-      "filesLead": "3D and 2D blocks, 3D model and spec sheet for this piece.",
-      "filesLink": "See the files",
       "technical": "Technical sheet",
       "inProject": "The piece in a project",
       "ambientLabel": "Photos in use",
@@ -500,6 +496,7 @@
       "allFormats": "All types",
       "formatOption": "{name} · {count, plural, one {# piece} other {# pieces}}"
     },
+    "viewLabel": "View {title} in the browser",
     "linkLabel": "Download {title} ({format})",
     "formatAndSize": "{format} · {size}",
     "failed": "We could not generate the link at this time. Please try again.",
@@ -534,6 +531,7 @@
       "lead": "Catalogs of our collections and lines, to download.",
       "short": "Catalogs of our collections and lines, in PDF.",
       "empty": "Catalogs will be available here soon.",
+      "view": "View",
       "download": "Download"
     },
     "finishes": {

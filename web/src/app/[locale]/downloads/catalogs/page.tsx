@@ -60,7 +60,10 @@ export default async function CatalogsPage({ params }: CatalogsPageProps) {
                 {file.format}
                 {file.size ? ` · ${formatFileSize(file.size, locale)}` : null}
               </p>
-              <DownloadButton file={file} variant="link" label={t('catalogs.download')} />
+              <div className="catalog-file__actions">
+                <DownloadButton file={file} variant="link" mode="view" label={t('catalogs.view')} />
+                <DownloadButton file={file} variant="link" label={t('catalogs.download')} />
+              </div>
             </li>
           ))}
         </ul>

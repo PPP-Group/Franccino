@@ -14,7 +14,7 @@ it('returns a page with resolved blocks in the requested locale', function () {
 
     $response = $this->getJson('/api/v1/pages/factory?locale=en')->assertOk();
 
-    $response->assertJsonStructure(['data' => ['key', 'title', 'intro', 'content', 'cover', 'seo']])
+    $response->assertJsonStructure(['data' => ['key', 'title', 'intro', 'content', 'cover', 'cover_video', 'seo']])
         ->assertJsonPath('data.key', 'factory')
         ->assertJsonPath('data.title', 'The factory')
         ->assertJsonPath('data.intro', 'Introduction')

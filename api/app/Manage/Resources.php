@@ -375,6 +375,7 @@ final class Resources
                 ],
                 'media' => [
                     'cover' => ['kind' => 'image', 'single' => true, 'description' => 'Capa (banner).'],
+                    'cover_video' => ['kind' => 'video', 'single' => true, 'description' => 'Vídeo curto em loop no banner, sem som (MP4); a capa fica por baixo.'],
                     'og_image' => ['kind' => 'image', 'single' => true, 'description' => 'Imagem para redes sociais.'],
                 ],
             ],

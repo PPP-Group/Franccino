@@ -212,41 +212,6 @@ body:has(.hero--full) #conteudo {
   transform: scaleX(1);
 }
 
-/*
-  Casa, Giardini e Coleções: o nome é o link da lista completa (retorno do tech lead, 06/11/2026) e a seta ao lado é
-  um botão à parte, que abre o painel pelo teclado, pelo toque e pelo leitor de tela. No mouse, o painel abre ao
-  passar por cima (HeaderNav). A seta é estreita no desktop para não afastar os itens; a altura de 44 px é a da barra.
-*/
-.nav-area__toggle {
-  display: inline-grid;
-  place-items: center;
-  width: var(--space-5);
-  min-height: 44px;
-  margin-left: calc(-1 * var(--space-1));
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--header-fg-muted);
-  cursor: pointer;
-  transition: color var(--t-base) var(--ease-out);
-}
-
-.nav-area__toggle:hover,
-.nav-area.is-open .nav-area__toggle {
-  color: var(--header-fg);
-}
-
-/* Painel de categorias em colunas (ajustes do cliente, 06/10/2026, "estilo Saccaro"). */
-.nav-area__toggle .icon {
-  width: 14px;
-  height: 14px;
-  transition: transform var(--t-fast) var(--ease-out);
-}
-
-.nav-area.is-open .nav-area__toggle .icon {
-  transform: rotate(180deg);
-}
-
 .nav-panel {
   /* As categorias do painel em texto normal, sem a caixa alta do menu. */
   font-size: var(--fs-ui);
@@ -580,13 +545,6 @@ body:has(.hero--full) #conteudo {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     width: 100%;
-  }
-
-  .nav-area__toggle {
-    width: 48px;
-    min-height: 48px;
-    margin-left: 0;
-    color: var(--ink);
   }
 
   .nav-area .nav-panel {
@@ -1274,6 +1232,8 @@ body:has(.hero--full) #conteudo {
   min-height: 44px;
   padding: 0 var(--space-2);
   margin-left: auto;
+  /* Fora do canto onde fica o botão do WhatsApp (52 px + respiro), que passa por cima do rodapé (01/12/2026). */
+  margin-right: calc(52px + var(--space-4));
   border: 0;
   background: none;
   color: inherit;

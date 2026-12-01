@@ -52,6 +52,7 @@ export default async function FactoryPage({ params }: Props) {
       {/* Abre com a foto da fachada (capa da página no painel), como pedido nos ajustes de 06/10/2026. */}
       <PageBanner
         image={page?.cover ?? null}
+        video={page?.cover_video ?? null}
         points={page?.cover ? points[page.cover.id] : null}
         title={page?.title ?? t('title')}
         lead={page?.intro}

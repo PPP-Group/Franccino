@@ -373,7 +373,7 @@ Chaves semeadas: `home`, `indoor`, `outdoor`, `products`, `launches`, `collectio
 | is_published               | bool              |                                                                                         |
 | seo_title, seo_description | json tr           |                                                                                         |
 
-Mídia: `cover` (1), `og_image` (1).
+Mídia: `cover` (1), `cover_video` (1, opcional, MP4 curto em loop no banner da página, 2026-12-01), `og_image` (1).
 
 `content` é uma lista **não traduzível** de blocos; os textos dentro de cada bloco é que são `{pt, en}`.
 Assim a estrutura e as imagens são únicas e os dois idiomas são editados lado a lado.

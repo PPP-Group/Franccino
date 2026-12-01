@@ -2052,6 +2052,25 @@
   Página da peça: tudo em branco (revisão da Franccino, 18/11/2026: as peças em quadrados brancos sobre o areia não
   ficavam bem); as seções se separam por um fio.
 */
+/* Começa no branco e alterna (página da peça, 01/12/2026, depois da ficha técnica em areia). */
+.tone-stack--from-paper > :nth-child(odd) {
+  background: var(--paper);
+}
+
+.tone-stack--from-paper > :nth-child(even) {
+  background: var(--sand);
+}
+
+/* Nas seções em areia, o fundo branco das fotos das peças some no areia (como no carrossel da home). */
+.tone-stack--from-paper > :nth-child(even) .plate__media,
+.tone-stack--from-paper > :nth-child(even) .plate__media img {
+  background: transparent;
+}
+
+.tone-stack--from-paper > :nth-child(even) .plate__media img {
+  mix-blend-mode: multiply;
+}
+
 .tone-stack--paper > :nth-child(odd),
 .tone-stack--paper > :nth-child(even) {
   background: var(--paper);
@@ -2657,4 +2676,34 @@
 
 .finish-groups--accordion .finish-grid {
   padding-bottom: var(--space-6);
+}
+
+/* Coleções do designer em cartões, na coluna da bio (01/12/2026): dois por linha; um no celular. */
+.designer-collections {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.designer-collections .section-title {
+  font-size: var(--fs-h3);
+}
+
+.designer-collections__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 35rem) {
+  .designer-collections__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Visualizar e Baixar lado a lado no cartão do catálogo (01/12/2026). */
+.catalog-file__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
 }

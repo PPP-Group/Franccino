@@ -98,7 +98,10 @@ export function ProductConfigurator({
     }
     synced.current = key;
     // A foto do palco da peça voa até a lista no cabeçalho; rolada para fora da tela, o voo sai do botão.
-    flyToQuote(document.querySelector<HTMLImageElement>('.gallery__stage img'), event.currentTarget);
+    flyToQuote(
+      document.querySelector<HTMLImageElement>('.gallery__stage img.stage-photo'),
+      event.currentTarget,
+    );
     setFeedback({ kind: 'added', text: t('added', { quantity, name: product.name, finishes: summary }) });
   }
 

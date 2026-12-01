@@ -2068,3 +2068,34 @@ temporária da sessão, nada de mídia no repositório.
   Estúdio Franccino, publicados, com títulos em pt e en (ex.: "Mini Catálogo Franccino", "Apresentação da marca –
   Corporativo (PT)"). O `GET /downloads/catalogs` devolve os 7; eles também aparecem nos downloads da página do Estúdio.
 - **Esperando a Franccino:** o "Banner_1600x473 (1).png" da página Produtos, que não está no zip nem no Drive.
+
+## 48. 01/12/2026: lista de ajustes do Pedro Ivo (PR #170)
+
+Branch `claude/ajustes-01-12`, saída da `develop`.
+
+- **Menu:** Coleções abre só no clique, como Produtos (`HeaderNav`, `nav-area--click`).
+- **Coleções:** o quadro de Lançamentos usa a arte de cartão de uma coleção (a da Tempo), na proporção 25:16, sem corte.
+- **Caminho de páginas:** pequeno, logo acima do título, em todas as páginas menos a da peça (`TrailCrumbs` em
+  `PageHead`, `PageBanner` e `CatalogListing`); inclui Catálogos e designers.
+- **Página da peça:** esteira de fotos de ponta a ponta em loop, com o véu nas vizinhas e o deslize
+  (`ProductStage`, `.gallery__stage.strip`); só "Sobre a peça" ao lado (sem repetir o acordeão); bloco de ambiente com
+  a foto de projeto ou coleção onde a peça aparece (`ambient_photos`, com pontos clicáveis), uma frase do texto
+  (`lib/product/pull-quote.ts`) e um mosaico; ficha técnica com o desenho da fábrica, as amostras que abrem em tela
+  cheia e os arquivos; designer com a assinatura e as peças juntas; fundos alternados (`tone-stack--from-paper`).
+- **Designer:** as coleções em cartões logo abaixo da descrição.
+- **Listas:** a barra Grade/Downloads não se mexe (paginação em linha própria); "Ver mais" por botão, sem limite e sem
+  trocar de página.
+- **Catálogos:** "Visualizar" abre o PDF numa aba (`GET /downloads/{file}/view`, link assinado com `inline`; `docs/api.md`).
+- **Topo:** botão flutuante acima do WhatsApp (aparece depois de rolar, some no rodapé); volta ao topo suave em todo
+  lugar; o WhatsApp muda de cor sobre o rodapé (`ScrollTop`).
+- **Páginas:** vídeo curto em loop no banner (`cover_video`, painel, API de gestão e conector), usado pela Fábrica; a
+  página Produtos usa o banner cadastrado em Páginas.
+
+### 48.1 Pendente
+
+- Conteúdo de 30/11 (banner da home só com o vídeo Clara Arte, capas de Área interna, externa e Fábrica com o filme,
+  texto novo da Fábrica, tirar as fotos soltas): arquivos prontos, falta enviar pela API de gestão. Precisa de uma
+  chave (Painel › Sistema › API e conectores) e de um `GOOGLE_DRIVE_TOKEN` novo nas configurações do ambiente.
+- Banner da página Produtos: só no OneDrive (pede login); pedir no Google Drive.
+- Peças novas com foto (reunião de 27/11): a planilha não está no Drive compartilhado.
+- Capa de costas do Sofá Royale e pontos errados nas fotos (lista do Matheus); foto de Lançamentos (Matheus).

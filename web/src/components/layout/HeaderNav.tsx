@@ -1,14 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import {
-  type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { type KeyboardEvent as ReactKeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { RowPeek, type RowPeekItem } from '@/components/catalog/RowPeek';
 import { Icon } from '@/components/ui/Icon';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -20,10 +13,6 @@ import { QuoteListLink } from './QuoteListLink';
 
 // Mesmo corte do menu recolhido em `styles/chrome.css` (`@media (max-width: 1180px)`).
 const COLLAPSED_NAV_QUERY = '(max-width: 1180px)';
-// Tempo para o mouse sair do item e chegar ao painel (ou voltar) sem o painel fechar no caminho.
-const CLOSE_DELAY_MS = 250;
-// Intenção de hover: o mouse que só atravessa o menu não abre painel nenhum.
-const OPEN_DELAY_MS = 120;
 
 function isMenuKey(key: string): key is NavMenuKey {
   return key === 'products' || key === 'indoor' || key === 'outdoor' || key === 'collections';
@@ -53,10 +42,6 @@ function productsPeeks(menus: NavMenus, tabs: NavTabImages): RowPeekItem[] {
     if (image) items.push({ id: AREA_PEEK_IDS[area], images: [image] });
   }
   return items;
-}
-
-function isDesktop() {
-  return !window.matchMedia(COLLAPSED_NAV_QUERY).matches;
 }
 
 function categoryHref(area: AreaMenuKey, category: string) {
@@ -243,46 +228,7 @@ export function HeaderNav({
     };
   }, [open]);
 
-  // Passar o mouse abre o painel só no desktop e só com mouse (no toque, a seta abre), depois de um instante parado
-  // (intenção de hover); com outro painel já aberto, troca na hora. Sair fecha depois de um instante, para o caminho
-  // do item até o painel (ou de volta) não fechar nada.
-  function pointerOpen(key: NavMenuKey, event: ReactPointerEvent) {
-    if (event.pointerType !== 'mouse' || !isDesktop()) {
-      return;
-    }
-    cancelClose();
-    cancelOpen();
-    if (panel === key) {
-      return;
-    }
-    if (panel) {
-      pinned.current = false;
-      setPanel(key);
-      return;
-    }
-    openTimer.current = window.setTimeout(() => {
-      openTimer.current = null;
-      pinned.current = false;
-      setPanel(key);
-    }, OPEN_DELAY_MS);
-  }
-
-  function pointerLeave(event: ReactPointerEvent) {
-    if (event.pointerType !== 'mouse' || !isDesktop()) {
-      return;
-    }
-    cancelOpen();
-    if (pinned.current) {
-      return;
-    }
-    cancelClose();
-    closeTimer.current = window.setTimeout(() => {
-      closeTimer.current = null;
-      setPanel(null);
-    }, CLOSE_DELAY_MS);
-  }
-
-  // Seta ao lado do nome: abre e fixa; no painel já aberto pelo mouse, fixa; no painel fixo, fecha.
+  // Clique no nome: abre o painel; no painel aberto, fecha.
   function clickTrigger(key: NavMenuKey) {
     cancelClose();
     cancelOpen();
@@ -418,35 +364,23 @@ export function HeaderNav({
             );
           }
           return (
+            // Coleções também abre só no clique, como Produtos (pedido de 01/12/2026: o hover não abre os painéis).
+            // O nome é um botão; "Ver todas as coleções" fica dentro do painel.
             <div
               key={area}
-              className={expanded ? 'nav-area is-open' : 'nav-area'}
-              onPointerEnter={(event) => pointerOpen(area, event)}
-              onPointerLeave={pointerLeave}
+              className={expanded ? 'nav-area nav-area--click is-open' : 'nav-area nav-area--click'}
             >
-              <Link
-                className="nav-area__trigger"
-                href={item.href}
-                data-active={area === active ? 'true' : undefined}
-                aria-current={area === active ? 'page' : undefined}
-                onKeyDown={(event) => keyDownTrigger(area, event)}
-                onClick={() => {
-                  closePanel();
-                  setOpen(false);
-                }}
-              >
-                {nav(area)}
-              </Link>
               <button
                 type="button"
-                className="nav-area__toggle"
+                className="nav-area__trigger"
                 data-panel-trigger={area}
+                data-active={area === active ? 'true' : undefined}
                 aria-expanded={expanded}
                 aria-controls={panelId}
-                aria-label={t('submenu', { area: nav(area) })}
                 onKeyDown={(event) => keyDownTrigger(area, event)}
                 onClick={() => clickTrigger(area)}
               >
+                {nav(area)}
                 <Icon name="chevron" />
               </button>
               <div id={panelId} className="nav-panel" hidden={!expanded}>
