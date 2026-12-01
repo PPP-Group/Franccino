@@ -1,9 +1,11 @@
 <?php
 
+use App\Console\Commands\Backup;
 use App\Models\ActivityLog;
 use App\Models\ConsentRecord;
 use App\Models\DownloadLog;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -82,5 +84,46 @@ it('schedules the pruning, the failed jobs cleanup and the backups', function ()
     expect($list)->toContain('model:prune')
         ->toContain('queue:prune-failed')
         ->toContain('franccino:backup')
-        ->toContain('limpar-exportacoes');
+        ->toContain('limpar-exportacoes')
+        ->toContain('limpar-cache-vencido')
+        ->toContain('backup-atrasado');
+});
+
+it('checks the copy like a restore and refuses a broken one', function () {
+    useSqliteFileForBackup();
+
+    $this->artisan('franccino:backup')->assertSuccessful();
+    $copy = File::glob(storage_path('app/backups/database-*.sqlite'))[0];
+    $source = config('database.connections.sqlite.database');
+    expect(Backup::verify($copy, $source))->toBeNull()
+        ->and(File::exists(storage_path('app/backups/.last-verified')))->toBeTrue();
+
+    File::put($copy, 'não é um banco');
+    expect(Backup::verify($copy, $source))->not->toBeNull();
+});
+
+it('warns when the last checked backup is older than 27 hours', function () {
+    useSqliteFileForBackup();
+    File::ensureDirectoryExists(storage_path('app/backups'));
+
+    expect(Backup::lateSince())->toBeNull();
+
+    File::put(storage_path('app/backups/.last-verified'), (string) now()->subHours(28)->getTimestamp());
+    expect(Backup::lateSince())->toBeString();
+
+    File::put(storage_path('app/backups/.last-verified'), (string) now()->subHours(2)->getTimestamp());
+    expect(Backup::lateSince())->toBeNull();
+});
+
+it('removes the expired rows of the database cache and keeps the valid ones', function () {
+    config(['cache.default' => 'database']);
+    DB::table('cache')->insert([
+        ['key' => 'velha', 'value' => 's:1:"x";', 'expiration' => now()->subDay()->getTimestamp()],
+        ['key' => 'valida', 'value' => 's:1:"x";', 'expiration' => now()->addDay()->getTimestamp()],
+    ]);
+
+    $this->travelTo(now()->setTime(3, 25));
+    Artisan::call('schedule:run');
+
+    expect(DB::table('cache')->pluck('key')->all())->toContain('valida')->not->toContain('velha');
 });

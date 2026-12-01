@@ -196,6 +196,11 @@ it('adds a photo from base64 and turns a gallery photo into the cover', function
     $this->postJson("/api/manage/v1/products/{$product->id}/media", [
         'collection' => 'gallery', 'url' => 'https://127.0.0.1/a.png',
     ], manage($secret))->assertStatus(422);
+
+    // A extensão certa não basta: o conteúdo tem de ser uma imagem.
+    $this->postJson("/api/manage/v1/products/{$product->id}/media", [
+        'collection' => 'gallery', 'data' => base64_encode('<?php echo 1;'), 'filename' => 'disfarce.png',
+    ], manage($secret))->assertStatus(422)->assertJsonPath('detail', fn (string $detail) => str_contains($detail, 'conteúdo'));
 });
 
 it('reads and changes the settings with the version and the panel rules', function () {

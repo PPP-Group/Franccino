@@ -1,5 +1,6 @@
 <?php
 
+use App\Console\Commands\Backup;
 use App\Jobs\RevalidateFrontend;
 use App\Models\Banner;
 use App\Models\Launch;
@@ -18,6 +19,17 @@ use Illuminate\Support\Facades\Schedule;
 // Logs com dados pessoais além do prazo de franccino.retention (LGPD).
 Schedule::command('model:prune')->dailyAt('03:10')->onOneServer()->withoutOverlapping();
 
+// Cache no banco: o Laravel só apaga a linha vencida quando a mesma chave é lida de novo. As chaves do limite por IP
+// (uma por visitante) ficavam para sempre; a tabela crescia com o número de visitantes (docs/seguranca-e-desempenho.md).
+Schedule::call(function () {
+    if (config('cache.default') !== 'database') {
+        return;
+    }
+    $now = now()->getTimestamp();
+    DB::table(config('cache.stores.database.table', 'cache'))->where('expiration', '<', $now)->delete();
+    DB::table(config('cache.stores.database.lock_table', 'cache_locks'))->where('expiration', '<', $now)->delete();
+})->name('limpar-cache-vencido')->dailyAt('03:25')->onOneServer();
+
 // Jobs que falharam há mais de 30 dias (o painel avisa na hora em que falham).
 Schedule::command('queue:prune-failed --hours=720')->dailyAt('03:20')->onOneServer();
 
@@ -32,6 +44,16 @@ Schedule::call(function () {
 // Backup do preview (SQLite): banco todo dia, banco e arquivos aos domingos.
 Schedule::command('franccino:backup')->dailyAt('02:40')->onOneServer()->withoutOverlapping();
 Schedule::command('franccino:backup --with-files')->weeklyOn(0, '02:50')->onOneServer()->withoutOverlapping();
+
+// Backup que ninguém vê falhar não conta: sem um backup conferido há 27 horas, o sino do painel avisa.
+Schedule::call(function () {
+    $late = Backup::lateSince();
+    if ($late !== null) {
+        PanelAlerts::send('backup-late', __('guides.dashboard.alerts.backup_late_title'), __('guides.dashboard.alerts.backup_late_body', [
+            'when' => $late,
+        ]));
+    }
+})->name('backup-atrasado')->hourlyAt(15)->onOneServer();
 
 // Banner de campanha: quando um período começa ou acaba, o site troca o banner da home sozinho (revisão de 12/11/2026).
 // Roda de 5 em 5 minutos e só avisa o site quando algum início ou fim caiu nesse intervalo.
