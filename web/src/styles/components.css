@@ -594,6 +594,158 @@
 }
 
 /*
+  Player dos vídeos do site (VideoPlayer, retorno de 01/12/2026): os controles no desenho da marca, numa faixa escura
+  embaixo, finos, em papel sobre o vídeo. Somem com o vídeo tocando e o mouse parado.
+*/
+.player {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.player__big {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.player__big .icon {
+  width: clamp(64px, 8vw, 96px);
+  height: clamp(64px, 8vw, 96px);
+  padding: var(--space-5);
+  border: 1px solid var(--paper);
+  transition:
+    background var(--t-base) var(--ease-out),
+    color var(--t-base) var(--ease-out);
+}
+
+.player__big:hover .icon,
+.player__big:focus-visible .icon {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.player__bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-3) var(--space-2);
+  background: linear-gradient(to top, var(--hero-shade), var(--hero-shade-clear));
+  transition: opacity var(--t-base) var(--ease-out);
+}
+
+.player.is-idle .player__bar {
+  opacity: 0;
+}
+
+.player.is-idle {
+  cursor: none;
+}
+
+.player__bar button,
+.player__bar a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.player__bar .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.player__bar button:hover,
+.player__bar a:hover,
+.player__bar button:focus-visible,
+.player__bar a:focus-visible {
+  background: color-mix(in srgb, var(--paper) 16%, transparent);
+}
+
+.player__time {
+  flex: none;
+  min-width: 3.25em;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* Barra de tempo: linha fina em papel; a parte já vista, cheia. */
+.player__seek {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+.player__seek::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--paper) var(--progress),
+    color-mix(in srgb, var(--paper) 35%, transparent) var(--progress)
+  );
+}
+
+.player__seek::-moz-range-track {
+  height: 2px;
+  background: color-mix(in srgb, var(--paper) 35%, transparent);
+}
+
+.player__seek::-moz-range-progress {
+  height: 2px;
+  background: var(--paper);
+}
+
+.player__seek::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border: 0;
+  background: var(--paper);
+  appearance: none;
+}
+
+.player__seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  background: var(--paper);
+}
+
+@media (max-width: 35rem) {
+  .player__time:last-of-type,
+  .player__bar a {
+    display: none;
+  }
+}
+
+/*
   Esqueleto de carregamento: blocos no lugar do conteúdo que ainda vai chegar, no lugar de um "Carregando…" escrito
   (o texto fica só para o leitor de tela). Parado aqui; a faixa que passa por cima é a microinteração 12f de motion.css.
 */

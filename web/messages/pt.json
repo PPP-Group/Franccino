@@ -812,7 +812,15 @@
     "videos": "Vídeos",
     "links": "Links",
     "play": "Assistir ao vídeo: {title}",
-    "video": "Vídeo"
+    "video": "Vídeo",
+    "pause": "Pausar",
+    "resume": "Tocar",
+    "mute": "Tirar o som",
+    "unmute": "Ligar o som",
+    "fullscreen": "Tela cheia",
+    "exitFullscreen": "Sair da tela cheia",
+    "download": "Baixar o vídeo",
+    "seek": "Posição do vídeo"
   },
   "blocks": {
     "timeline": "Linha do tempo",
