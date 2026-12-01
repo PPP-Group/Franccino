@@ -1232,6 +1232,8 @@ body:has(.hero--full) #conteudo {
   min-height: 44px;
   padding: 0 var(--space-2);
   margin-left: auto;
+  /* Fora do canto onde fica o botão do WhatsApp (52 px + respiro), que passa por cima do rodapé (01/12/2026). */
+  margin-right: calc(52px + var(--space-4));
   border: 0;
   background: none;
   color: inherit;
