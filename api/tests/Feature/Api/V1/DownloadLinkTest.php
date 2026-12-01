@@ -84,3 +84,35 @@ it('asks for the details before the link (no token or an unknown one)', function
 
     expect(DownloadLog::count())->toBe(0);
 });
+
+it('opens a pdf in the browser with `inline`, by a signed link (catálogos, 01/12/2026)', function () {
+    useScratchDownloadsDisk();
+    $file = ProductFile::factory()->for(publishedProduct())->create([
+        'path' => 'product-files/catalogo.pdf',
+        'original_name' => 'Catalogo Franccino.pdf',
+        'is_published' => true,
+    ]);
+    Storage::disk('downloads')->put($file->path, '%PDF-1.4 conteudo');
+
+    $url = $this->postJson("/api/v1/downloads/{$file->id}/link", ['lead_token' => downloadLeadToken(), 'inline' => true])
+        ->assertCreated()
+        ->json('data.url');
+
+    expect($url)->toContain("/api/v1/downloads/{$file->id}/view")->toContain('signature=');
+    $this->get($url)->assertOk()
+        ->assertHeader('Content-Type', 'application/pdf')
+        ->assertHeader('Content-Disposition', 'inline; filename="Catalogo Franccino.pdf"');
+    $this->get("/api/v1/downloads/{$file->id}/view")->assertForbidden();
+});
+
+it('keeps the download link for a file that is not a pdf, even with `inline`', function () {
+    useScratchDownloadsDisk();
+    $file = ProductFile::factory()->for(publishedProduct())->create(['path' => 'product-files/bloco.skp', 'original_name' => 'bloco.skp', 'mime_type' => 'application/octet-stream', 'is_published' => true]);
+    Storage::disk('downloads')->put($file->path, 'bloco');
+
+    $url = $this->postJson("/api/v1/downloads/{$file->id}/link", ['lead_token' => downloadLeadToken(), 'inline' => true])
+        ->assertCreated()
+        ->json('data.url');
+
+    expect($url)->not->toContain('/view');
+});

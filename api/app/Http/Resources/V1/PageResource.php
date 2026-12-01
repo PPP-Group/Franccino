@@ -32,6 +32,7 @@ class PageResource extends JsonResource
             'intro' => Localized::value($page, 'intro'),
             'content' => LocalizedBlocks::resolve($page->content ?? [], $locale),
             'cover' => ImagePresenter::present($page->getFirstMedia('cover'), $title),
+            'cover_video' => $page->getFirstMedia('cover_video')?->getUrl(),
             // Só a peça publicada (o controller carrega a relação já filtrada).
             'featured_product' => $page->featuredProduct
                 ? (new ProductCardResource($page->featuredProduct))->toArray($request)

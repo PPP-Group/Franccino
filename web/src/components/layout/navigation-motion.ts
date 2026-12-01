@@ -394,7 +394,7 @@ function leadNavigation(url: URL): boolean {
   if (!source || !navigateWithTypes || url.hash || reducedMotion()) return false;
   if (!isLeadTarget(source.paths, url)) return false;
   const name = heroName && samePath(heroName.path, location.pathname) ? heroName.name : source.morph;
-  const stage = document.querySelector<HTMLImageElement>('.gallery__stage img');
+  const stage = document.querySelector<HTMLImageElement>('.gallery__stage img.stage-photo');
   const lead: LeadProduct = { card: source.card, morph: name };
   document.documentElement.setAttribute('data-reveal-instant', '');
   setPendingMorph({ name, path: url.pathname, src: stage?.currentSrc || null, hero: null, lead });

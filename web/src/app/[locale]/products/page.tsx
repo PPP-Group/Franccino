@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { getPage } from '@/lib/api/content';
+import { morphName } from '@/lib/ui/morph';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CatalogListing } from '@/components/catalog/CatalogListing';
 import type { SearchParams } from '@/components/catalog/area-pages';
@@ -31,9 +33,11 @@ export default async function ProductsPage({ params, searchParams }: Props) {
   const search = await searchParams;
   const listing = parseListingParams(search);
   const view = parseCatalogView(search.view);
-  const [t, common] = await Promise.all([
+  const [t, common, page] = await Promise.all([
     getTranslations({ locale, namespace: 'catalog' }),
     getTranslations({ locale, namespace: 'common' }),
+    // A capa de Páginas › Produtos vira o banner da lista (pedido da Franccino, 30/11/2026).
+    getPage(locale, 'products'),
   ]);
   const key = view === 'table' ? 'technical' : 'products';
   return (
@@ -48,6 +52,7 @@ export default async function ProductsPage({ params, searchParams }: Props) {
       hrefFor={productsListingHref(listing, view)}
       formAction={getPathname({ href: '/products', locale })}
       facetsParams={{ q: listing.q }}
+      banner={page?.cover ? { image: page.cover, morph: morphName('page', 'products') } : undefined}
     />
   );
 }

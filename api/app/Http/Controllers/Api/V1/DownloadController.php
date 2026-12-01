@@ -17,6 +17,8 @@ use App\Support\ImagePresenter;
 use App\Support\Localized;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class DownloadController extends Controller
 {
@@ -153,5 +155,22 @@ class DownloadController extends Controller
         }
 
         return response()->json(['data' => $action->handle($file, $request, $lead)], 201);
+    }
+
+    /**
+     * `GET /downloads/{file}/view` (signed, from `link` with `inline`): the PDF opened in the browser, to read before
+     * downloading (catálogos, 01/12/2026). Only PDFs of a published file and owner.
+     */
+    public function view(ProductFile $file): StreamedResponse
+    {
+        abort_unless($file->is_published && $file->owner()?->is_published, 404);
+        abort_unless(CreateDownloadLink::isPdf($file), 404);
+
+        $name = str_replace(['"', '\\'], '', (string) ($file->original_name ?: basename($file->path)));
+
+        return Storage::disk($file->disk)->response($file->path, $name, [
+            'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'private, no-store',
+        ], 'inline');
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Collection;
 use App\Models\Product;
 use App\Models\Project;
 use App\Models\Scene;
@@ -199,4 +200,18 @@ it('lists the room photos where the piece has a point, project photos first (27/
         ->and($photos[0]['project'])->toBe(['name' => 'Clara Arte Resort', 'slug' => 'clara-arte'])
         ->and($photos[1]['project'])->toBeNull()
         ->and($photos[0]['image']['src'])->toBeString();
+});
+
+it('completes the room photos with the galleries of the piece collections (01/12/2026)', function () {
+    Storage::fake('media');
+    $product = publishedProduct();
+    $collection = Collection::factory()->create(['is_published' => true]);
+    $collection->products()->attach($product->id);
+    $collection->addMedia(UploadedFile::fake()->image('ambiente-1.jpg', 1600, 900))->toMediaCollection('gallery');
+    $collection->addMedia(UploadedFile::fake()->image('ambiente-2.jpg', 1600, 900))->toMediaCollection('gallery');
+
+    $photos = $this->getJson('/api/v1/products/cadeira-aura')->assertOk()->json('data.ambient_photos');
+
+    expect($photos)->toHaveCount(2)
+        ->and($photos[0]['project'])->toBeNull();
 });

@@ -51,6 +51,10 @@ Route::prefix('v1')->name('api.v1.')->middleware(['no-store', 'content.locale'])
     Route::post('downloads/{file}/link', [V1\DownloadController::class, 'link'])
         ->middleware('throttle:api-downloads')
         ->name('downloads.link');
+    // PDF aberto no navegador, pelo link assinado que `link` devolve com `inline` (01/12/2026).
+    Route::get('downloads/{file}/view', [V1\DownloadController::class, 'view'])
+        ->middleware(['signed', 'throttle:api-downloads'])
+        ->name('downloads.view');
     Route::post('collections/{slug}/download', V1\CollectionDownloadController::class)
         ->middleware('throttle:api-downloads')
         ->name('collections.download');

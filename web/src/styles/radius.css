@@ -45,6 +45,7 @@ textarea,
 .back-to-top,
 .skip-link,
 .wa__toggle,
+.scroll-top,
 .wa__options a,
 .collection-tile__more,
 .faq__icon,
@@ -69,8 +70,10 @@ a:focus-visible {
 .designer-strip img,
 .designer-strip__pieces img,
 .gallery__stage,
+.designer-collections .collection-tile,
 .pdp-swatches img,
-.pdp-ambient__pair img,
+.pdp-ambient__hero,
+.pdp-ambient__tile,
 .thumbs button,
 .gallery-peek__thumbs button,
 .gallery-strip img,
@@ -177,8 +180,10 @@ a:focus-visible {
    próprio `overflow` e não entram aqui. */
 .hover-zoom,
 .gallery__stage,
+.designer-collections .collection-tile,
 .pdp-swatches img,
-.pdp-ambient__pair img,
+.pdp-ambient__hero,
+.pdp-ambient__tile,
 .video__frame,
 .scene__card,
 .stepper,
@@ -241,7 +246,8 @@ input[type='radio']::before,
 .gallery-dialog,
 .splash__panel,
 .editorial--gallery,
-.editorial--timeline {
+.editorial--timeline,
+.gallery__stage.strip {
   border-radius: 0;
 }
 

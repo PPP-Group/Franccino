@@ -930,8 +930,9 @@ a.colors__item:focus-visible {
 }
 
 /*
-  Esteira: a foto da vez no centro, em fundo branco, e as vizinhas cortadas pelas bordas do conteúdo. Não fica presa ao
-  rolar (a coluna do lado não existe mais), e as miniaturas dão lugar ao contador.
+  Esteira de ponta a ponta (01/12/2026, como os carrosséis do site): a faixa sai da coluna e vai de uma borda à outra
+  da tela. As fotos ficam lado a lado, a da vez no centro, maior e limpa; as outras menores, com o véu branco do
+  carrossel (`invert` + `brightness` + `invert`, como em carousel.css). A troca desliza a faixa inteira.
 */
 .gallery--strip {
   position: static;
@@ -939,60 +940,84 @@ a.colors__item:focus-visible {
   justify-items: center;
 }
 
-.gallery--strip .gallery__stage {
-  width: 100%;
+.gallery__stage.strip {
+  --slide-w: min(52vw, 60rem);
+  --slide-gap: clamp(var(--space-4), 3vw, var(--space-7));
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
   aspect-ratio: auto;
-  height: clamp(18rem, 58svh, 40rem);
+  height: clamp(20rem, 60svh, 42rem);
   max-height: none;
+  min-height: 0;
+  display: block;
+  container-type: normal;
+  background: var(--paper);
 }
 
-.gallery--strip .gallery__stage > img {
-  inset: 0 22%;
-}
-
-.gallery--strip .gallery__stage[style*='--stage-ratio'] > img {
-  width: min(56cqw, 100cqh * var(--stage-ratio), var(--stage-img-max, 56cqw));
-}
-
-.gallery__peek {
+.strip__track {
   position: absolute;
-  top: 12%;
-  bottom: 12%;
-  width: 26%;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  inset: 0 auto 0 0;
+  width: max-content;
+  display: flex;
+  gap: var(--slide-gap);
+  height: 100%;
+  transform: translateX(
+    calc(50vw - var(--slide-w) / 2 - var(--strip-index, 0) * (var(--slide-w) + var(--slide-gap)))
+  );
+  transition: transform 700ms var(--ease-out);
+}
+
+.strip__slide {
+  flex: 0 0 var(--slide-w);
+  height: 100%;
+  margin: 0;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  opacity: 0.85;
-  transition: opacity var(--t-fast) var(--ease-out);
+  filter: invert(1) brightness(0.45) invert(1);
+  transform: scale(0.82);
+  transition:
+    filter 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
 }
 
-.gallery__peek:hover {
-  opacity: 1;
+.strip__slide.is-active {
+  filter: none;
+  transform: none;
+  cursor: zoom-in;
 }
 
-.gallery__peek.is-prev {
-  left: -10%;
-}
-
-.gallery__peek.is-next {
-  right: -10%;
-}
-
-.gallery__peek img {
+.strip__slide img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.gallery__stage.strip.is-3d .strip__track {
+  visibility: hidden;
 }
 
 .gallery--strip .photo-arrow {
   z-index: 2;
 }
 
+.gallery--strip .photo-arrow.is-prev {
+  left: calc(50vw - var(--slide-w) / 2 - var(--space-7));
+}
+
+.gallery--strip .photo-arrow.is-next {
+  right: calc(50vw - var(--slide-w) / 2 - var(--space-7));
+}
+
+.gallery--strip .stage-zoom {
+  right: calc(50vw - var(--slide-w) / 2);
+}
+
 .gallery__count {
   position: absolute;
-  right: var(--space-4);
+  left: 50%;
   bottom: var(--space-3);
+  transform: translateX(-50%);
   margin: 0;
   font-size: var(--fs-label);
   color: var(--ink-muted);
@@ -1000,6 +1025,18 @@ a.colors__item:focus-visible {
 
 .gallery--strip .stage-toggle {
   position: static;
+}
+
+.strip__track.is-snapping,
+.strip__track.is-snapping .strip__slide {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip__track,
+  .strip__slide {
+    transition: none;
+  }
 }
 
 /* Ficha à esquerda; à direita, as linhas que abrem (Sobre a peça, Materiais e acabamentos, Medidas, Arquivos). */
@@ -1065,65 +1102,36 @@ a.colors__item:focus-visible {
   border-top: 0;
 }
 
-.pdp-details {
+/* "Sobre a peça" ao lado da ficha, com o mesmo rótulo pequeno das seções da página. */
+.pdp-about {
   display: grid;
-  border-top: 1px solid var(--ink);
+  gap: var(--space-4);
+  align-content: start;
 }
 
-.pdp-detail {
-  border-bottom: 1px solid var(--line);
-}
-
-.pdp-detail summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 52px;
+.pdp-label {
+  margin: 0;
   font-size: var(--fs-label);
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  cursor: pointer;
-  list-style: none;
 }
 
-.pdp-detail summary::-webkit-details-marker {
-  display: none;
-}
-
-.pdp-detail summary::after {
-  content: '+';
-  font-size: var(--fs-lead);
-  font-weight: var(--weight-light);
-  letter-spacing: 0;
-}
-
-.pdp-detail[open] summary::after {
-  content: '−';
-}
-
-.pdp-detail__body {
-  display: grid;
-  gap: var(--space-3);
-  padding-bottom: var(--space-5);
-  font-size: var(--fs-ui);
-  color: var(--ink-muted);
-}
-
-.pdp-detail__body p {
-  margin: 0;
-}
-
-/* A peça num projeto: a foto de borda a borda, com o nome do projeto embaixo, à esquerda. */
+/*
+  A peça em ambiente (01/12/2026): a foto grande na proporção dela, sem recorte nem zoom (a Cadeira Toé aparecia
+  cortada e ampliada numa faixa de altura fixa), com os pontos clicáveis; uma frase do texto; e mais fotos em mosaico.
+*/
 .pdp-ambient {
   display: grid;
-  gap: var(--space-5);
+  gap: clamp(var(--space-7), 6vw, var(--space-9));
   padding-bottom: var(--section-y-tight);
 }
 
 .pdp-ambient__hero {
   position: relative;
-  margin: 0;
-  height: clamp(22rem, 72svh, 48rem);
+  margin: 0 auto;
+  width: min(100%, calc(85svh * var(--ratio, 1.5)));
+  aspect-ratio: var(--ratio, 3 / 2);
 }
 
 .pdp-ambient__hero img {
@@ -1134,8 +1142,8 @@ a.colors__item:focus-visible {
 
 .pdp-ambient__hero figcaption {
   position: absolute;
-  left: var(--gutter, var(--space-5));
-  bottom: var(--space-6);
+  left: var(--space-5);
+  bottom: var(--space-5);
   display: grid;
   gap: var(--space-1);
   color: var(--paper);
@@ -1156,16 +1164,66 @@ a.colors__item:focus-visible {
   text-decoration: none;
 }
 
-.pdp-ambient__pair {
+.pdp-quote {
+  margin: 0 auto;
+  max-width: 46rem;
+  text-align: center;
+}
+
+.pdp-quote p {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-h2);
+  font-weight: var(--weight-light);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+
+.pdp-quote footer {
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.pdp-ambient__mosaic {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
-.pdp-ambient__pair img {
-  width: 100%;
+.pdp-ambient__tile {
+  position: relative;
+  margin: 0;
   aspect-ratio: 4 / 3;
+}
+
+/* Com um número ímpar de fotos, a última ocupa a linha inteira. */
+.pdp-ambient__tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 7;
+}
+
+.pdp-ambient__tile img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+/* O designer e as peças dele numa seção só, sem fio entre eles (01/12/2026). */
+.pdp-designer {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--section-y-tight);
+}
+
+.pdp-designer .pdp-label {
+  margin-bottom: var(--space-5);
+}
+
+.pdp-swatches .finish-card__swatch,
+.pdp-swatches button {
+  width: 72px;
+  height: 72px;
 }
 
 /* Ficha técnica em três colunas, em fundo areia: medidas com o desenho, materiais com as amostras e os arquivos. */
@@ -1229,6 +1287,10 @@ a.colors__item:focus-visible {
 }
 
 @media (max-width: 61.25rem) {
+  .gallery__stage.strip {
+    --slide-w: 64vw;
+  }
+
   .pdp-info,
   .pdp-technical__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1236,32 +1298,26 @@ a.colors__item:focus-visible {
 }
 
 @media (max-width: 35rem) {
-  .gallery--strip .gallery__stage {
-    height: clamp(16rem, 48svh, 26rem);
+  .gallery__stage.strip {
+    --slide-w: 82vw;
+    --slide-gap: var(--space-3);
+    height: clamp(16rem, 52svh, 28rem);
   }
 
-  .gallery--strip .gallery__stage > img {
-    inset: 0 12%;
+  .gallery--strip .photo-arrow.is-prev {
+    left: var(--space-2);
   }
 
-  .gallery--strip .gallery__stage[style*='--stage-ratio'] > img {
-    width: min(76cqw, 100cqh * var(--stage-ratio), var(--stage-img-max, 76cqw));
+  .gallery--strip .photo-arrow.is-next {
+    right: var(--space-2);
   }
 
-  .gallery__peek {
-    width: 22%;
-  }
-
-  .gallery__peek.is-prev {
-    left: -14%;
-  }
-
-  .gallery__peek.is-next {
-    right: -14%;
-  }
-
-  .pdp-ambient__pair {
+  .pdp-ambient__mosaic {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdp-ambient__tile:last-child:nth-child(odd) {
+    aspect-ratio: 4 / 3;
   }
 }
 

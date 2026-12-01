@@ -168,15 +168,19 @@ export async function registerDownloadLead(
   return { ok: true, token: json.data.token };
 }
 
-/** `POST /downloads/{file}/link` com o token do cadastro; sem cadastro válido, a API responde `422`. */
+/**
+ * `POST /downloads/{file}/link` com o token do cadastro; sem cadastro válido, a API responde `422`. `inline`: num PDF,
+ * o link abre o arquivo no navegador em vez de baixar.
+ */
 export async function requestDownloadLink(
   fileId: number,
   leadToken: string | null = null,
+  options: { inline?: boolean } = {},
 ): Promise<{ url: string; expires_at: string }> {
   const response = await fetch(apiUrl(`/downloads/${fileId}/link`), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ lead_token: leadToken }),
+    body: JSON.stringify({ lead_token: leadToken, ...(options.inline ? { inline: true } : {}) }),
   });
 
   if (!response.ok) {

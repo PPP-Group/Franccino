@@ -13,8 +13,8 @@ import { MediaLinks } from '@/components/media/MediaLinks';
 import { RecentlyViewed } from '@/components/recent/RecentlyViewed';
 import { Icon } from '@/components/ui/Icon';
 import type { Locale } from '@/i18n/config';
-import { Link } from '@/i18n/navigation';
-import { getDesigner, getDesigners } from '@/lib/api/content';
+import { getCollections, getDesigner, getDesigners } from '@/lib/api/content';
+import { CollectionTile } from '@/components/content/CollectionTile';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { MorphImage } from '@/components/media/MorphImage';
 import { morphName } from '@/lib/ui/morph';
@@ -54,11 +54,17 @@ export default async function DesignerPage({ params }: Props) {
   if (!designer) {
     notFound();
   }
-  const [t, common, designers] = await Promise.all([
+  const [t, common, designers, allCollections] = await Promise.all([
     getTranslations({ locale, namespace: 'designers' }),
     getTranslations({ locale, namespace: 'common' }),
     getDesigners(locale),
+    getCollections(locale),
   ]);
+  // As coleções do designer em cartões, logo abaixo da bio, ao lado do retrato (01/12/2026: antes, só o nome num
+  // botão pequeno).
+  const collectionCards = designer.collections
+    .map((ref) => allCollections.find((collection) => collection.id === ref.id))
+    .filter((collection): collection is NonNullable<typeof collection> => Boolean(collection));
   // Continuidade (rodada 3): o fim da página leva aos próximos designers, sem voltar à lista.
   const others = neighbours(designers, (item) => item.id === designer.id, OTHER_DESIGNERS);
   const links = [
@@ -115,18 +121,17 @@ export default async function DesignerPage({ params }: Props) {
                 ))}
               </ul>
             ) : null}
-            {designer.collections.length > 0 ? (
-              <nav className="chips" aria-label={t('collections')}>
-                {designer.collections.map((collection) => (
-                  <Link
-                    key={collection.id}
-                    className="chip"
-                    href={{ pathname: '/collections/[slug]', params: { slug: collection.slug } }}
-                  >
-                    {collection.name}
-                  </Link>
-                ))}
-              </nav>
+            {collectionCards.length > 0 ? (
+              <section className="designer-collections" aria-labelledby="designer-collections">
+                <h2 id="designer-collections" className="section-title">
+                  {t('collections')}
+                </h2>
+                <div className="designer-collections__grid">
+                  {collectionCards.map((collection) => (
+                    <CollectionTile key={collection.id} collection={collection} />
+                  ))}
+                </div>
+              </section>
             ) : null}
           </div>
         </div>

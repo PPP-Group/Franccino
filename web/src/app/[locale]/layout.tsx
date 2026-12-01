@@ -15,6 +15,7 @@ import { RevealObserver } from '@/components/ui/RevealObserver';
 import { ToastRegion } from '@/components/ui/ToastRegion';
 import { ConsentBanner } from '@/components/consent/ConsentBanner';
 import { WhatsappButton } from '@/components/contact/WhatsappButton';
+import { ScrollTop } from '@/components/layout/ScrollTop';
 import { htmlLang, locales } from '@/i18n/config';
 import { routing } from '@/i18n/routing';
 import { getArea, getFinishes } from '@/lib/api/catalog';
@@ -97,6 +98,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <PageTransition>{children}</PageTransition>
           </div>
           <SiteFooter settings={settings} />
+          <ScrollTop />
           <WhatsappButton
             cities={whatsappCities(storeList?.stores ?? [])}
             fallback={settings.quotes_whatsapp}

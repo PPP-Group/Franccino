@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { Breadcrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
+import { TrailCrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 
 type PageHeadProps = {
   title: string;
@@ -37,12 +37,12 @@ export function PageHead({
       : 'catalog-head';
   return (
     <>
-      <Breadcrumbs
-        label={common('breadcrumb')}
-        items={[{ label: common('home'), href: '/' }, ...trail, { label: title }]}
-      />
       <div className={className}>
         <div className="catalog-head__copy">
+          <TrailCrumbs
+            label={common('breadcrumb')}
+            items={[{ label: common('home'), href: '/' }, ...trail]}
+          />
           <h1>{title}</h1>
           {lead ? <p className="lead">{lead}</p> : null}
           {children}
