@@ -58,6 +58,11 @@ class PageForm
                                     ->label(__('Cover'))
                                     ->collection('cover')
                                     ->image(),
+                                SpatieMediaLibraryFileUpload::make('cover_video')
+                                    ->label(__('Cover looping video (MP4)'))
+                                    ->collection('cover_video')
+                                    ->acceptedFileTypes(['video/mp4'])
+                                    ->maxSize(config('franccino.uploads.banner_video_max_kb')),
                                 SpatieMediaLibraryFileUpload::make('og_image')
                                     ->label(__('OG image'))
                                     ->collection('og_image')

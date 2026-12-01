@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { PageHead } from '@/components/layout/PageHead';
 import { MorphImage } from '@/components/media/MorphImage';
 import { PhotoPoints } from '@/components/media/PhotoPoints';
+import { HeroVideo } from '@/components/home/HeroVideo';
 import { TrailCrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import type { Image, ImagePoints } from '@/lib/api/types';
 import { aspectRatio, isWideArt } from '@/lib/images/cover';
@@ -23,6 +24,8 @@ type PageBannerProps = {
   morph?: string;
   /** Pontos clicáveis sobre a foto (retorno de 13/11/2026). */
   points?: ImagePoints | null;
+  /** MP4 curto em loop sobre a foto (`cover_video` da página). */
+  video?: string | null;
 };
 
 /**
@@ -72,6 +75,7 @@ export function PageBanner({
   aside = null,
   morph,
   points = null,
+  video = null,
 }: PageBannerProps) {
   const common = useTranslations('common');
   if (!image) {
@@ -101,6 +105,8 @@ export function PageBanner({
         className="page-banner__img"
         hero
       />
+      {/* Vídeo curto em loop por cima da capa (01/12/2026, o filme da Fábrica), como no banner da home. */}
+      {video ? <HeroVideo src={video} /> : null}
       <PhotoPoints points={points} image={image} />
       <div className="wrap page-banner__copy">
         <TrailCrumbs

@@ -363,6 +363,8 @@ export type PageContent = {
   intro: string | null;
   content: Block[];
   cover: Image | null;
+  /** Vídeo curto em loop no banner, sobre a capa (01/12/2026); opcional enquanto a API publicada não manda. */
+  cover_video?: string | null;
   /** Peça em destaque ao lado do título, escolhida no painel (só publicada). Ausente na API antiga. */
   featured_product?: ProductCard | null;
   seo: Seo;

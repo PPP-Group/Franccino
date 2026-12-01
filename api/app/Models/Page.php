@@ -46,5 +46,9 @@ class Page extends Model implements HasMedia
     {
         $this->addMediaCollection('cover')->singleFile();
         $this->addMediaCollection('og_image')->singleFile();
+        // Short muted loop over the cover in the page banner (the factory film, 01/12/2026); the cover stays the poster.
+        $this->addMediaCollection('cover_video')
+            ->singleFile()
+            ->acceptsMimeTypes(['video/mp4']);
     }
 }
