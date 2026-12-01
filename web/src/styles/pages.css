@@ -2658,3 +2658,28 @@
 .finish-groups--accordion .finish-grid {
   padding-bottom: var(--space-6);
 }
+
+/* Coleções do designer em cartões (01/12/2026), três por linha; dois no tablet e um no celular. */
+.designer-collections {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-7) 0;
+}
+
+.designer-collections__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 61.25rem) {
+  .designer-collections__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 35rem) {
+  .designer-collections__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
