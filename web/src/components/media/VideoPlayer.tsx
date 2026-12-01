@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Icon } from '@/components/ui/Icon';
@@ -29,12 +30,33 @@ export function VideoPlayer({ src, title, poster }: { src: string; title: string
       element.play().catch(() => setPaused(true));
     }
     const onFull = () => setFull(document.fullscreenElement === box.current);
+    // Um vídeo por vez (retorno de 01/12/2026): quando outro começa a tocar, este pausa.
+    const onOther = (event: Event) => {
+      const other = event.target as HTMLElement | null;
+      // Só outro player do site; os vídeos mudos em loop dos banners não contam.
+      if (other !== element && other?.closest?.('.player') && element && !element.paused) {
+        element.pause();
+      }
+    };
     document.addEventListener('fullscreenchange', onFull);
+    document.addEventListener('play', onOther, true);
     return () => {
       document.removeEventListener('fullscreenchange', onFull);
+      document.removeEventListener('play', onOther, true);
       window.clearTimeout(hideTimer.current);
+      // Saiu da página (a página anterior pode ficar guardada pelo roteador, sem desmontar o vídeo): o som para.
+      element?.pause();
     };
   }, []);
+
+  // Troca de página: o roteador pode manter a página anterior montada e escondida; o vídeo dela pausa.
+  const pathname = usePathname();
+  const startPath = useRef(pathname);
+  useEffect(() => {
+    if (pathname !== startPath.current) {
+      video.current?.pause();
+    }
+  }, [pathname]);
 
   function wake() {
     setIdle(false);
