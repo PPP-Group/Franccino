@@ -60,6 +60,8 @@ export function HeroSection({ banner, brandNames, designerCount, index = 0 }: He
         <ApiImage image={photo} sizes={heroSizes(photo)} priority={first} className="hero__img" />
       </picture>
       {banner.video ? <HeroVideo src={banner.video} /> : null}
+      {/* Vidro fosco por trás do menu transparente (home.css); fica no banner porque o cabeçalho não desfoca o fundo. */}
+      {first ? <span className="hero__glass" aria-hidden="true" /> : null}
       {/*
         Só a foto (ou o vídeo), sem texto por cima ("Alterações site", Franccino, 18/11/2026): o banner de campanha já
         vem com o texto na arte. O título fica para o leitor de tela e para o Google.

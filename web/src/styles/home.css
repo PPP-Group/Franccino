@@ -55,6 +55,21 @@
   color: var(--paper);
 }
 
+/*
+  Vidro fosco por trás do menu transparente (retorno de 01/12/2026): o vídeo ou a foto desfocados na altura do
+  cabeçalho, sumindo aos poucos logo abaixo, sem borda marcada. Fica no banner, e não no cabeçalho, porque o cabeçalho
+  tem nome próprio na troca de página (view-transition-name) e por isso o navegador não desfoca o que está atrás dele.
+*/
+.hero__glass {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--header) + var(--space-7));
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  mask-image: linear-gradient(to bottom, var(--ink) var(--header), transparent);
+}
+
 /* Parado no lugar: o resto da home sobe por cima dele. */
 .home__lead > .hero--photo,
 .home__lead > .hero-carousel {
