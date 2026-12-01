@@ -87,7 +87,7 @@
     "listFull": "The list has reached its limit of 50 items. Please send this request before starting a new one.",
     "inList": "On the list",
     "inListNamed": "{name} is on the wishlist.",
-    "addShort": "Add to wishlist",
+    "addShort": "Add to list",
     "pendingFinish": "finish to be defined",
     "viewListCount": "View list ({count})",
     "decrease": "Decrease",
@@ -239,7 +239,7 @@
     "buyLabel": "Quote",
     "pendingHint": "Finish to be defined: {groups}. Select it now or define it later with our team.",
     "quantity": "Quantity",
-    "addToList": "Add to wishlist",
+    "addToList": "Add to list",
     "updateList": "Update the list",
     "inList": "On the list",
     "whatsapp": "WhatsApp",
@@ -998,7 +998,7 @@
     }
   },
   "gallery": {
-    "more": "See {count, plural, one {# more image} other {# more images}}",
+    "more": "See more",
     "less": "Close",
     "open": "See {count, plural, one {the image} other {all # images}}",
     "openAt": "Open image {index}",

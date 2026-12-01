@@ -407,12 +407,49 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Só a sacolinha, quadrada (30/11/2026: a faixa preta com texto tinha "cara de checkout"). */
+/*
+  Quantidade e "Adicionar à lista" sem contorno, só texto e ícones clicáveis (revisão v3 da Franccino, 01/12/2026: o
+  botão cheio e a caixa da quantidade pareciam loja).
+*/
+.buy .stepper {
+  border: 0;
+  height: 44px;
+  grid-template-columns: 36px minmax(32px, auto) 36px;
+}
+
 .buy__add {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--t-base) var(--ease-out);
+}
+
+.buy__add:hover,
+.buy__add:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.buy__add.is-added {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+.buy__add .icon {
+  width: 20px;
+  height: 20px;
 }
 
 /* O ícone troca (lista → visto); o pulo do visto é a microinteração 12d de motion.css. */
@@ -992,15 +1029,19 @@ a.colors__item:focus-visible {
   display: grid;
   place-items: center;
   cursor: pointer;
-  filter: invert(1) brightness(0.45) invert(1);
+  /*
+    As vizinhas ficam claras por transparência sobre o fundo branco. O véu antigo (filtro invert + brightness) passava
+    por cinza no meio da troca e piscava um quadrado escuro (retorno de 01/12/2026).
+  */
+  opacity: 0.38;
   transform: scale(0.82);
   transition:
-    filter 700ms var(--ease-out),
+    opacity 700ms var(--ease-out),
     transform 700ms var(--ease-out);
 }
 
 .strip__slide.is-active {
-  filter: none;
+  opacity: 1;
   transform: none;
   cursor: zoom-in;
 }
@@ -1040,6 +1081,20 @@ a.colors__item:focus-visible {
 
 .gallery--strip .stage-zoom {
   right: calc(50vw - var(--slide-w) / 2);
+}
+
+/*
+  A foto em tela cheia fica dentro da galeria, mas fora da esteira: sem a largura do slide, as duas setas caíam juntas à
+  esquerda e só a da frente aparecia (retorno de 01/12/2026). Na tela cheia, uma de cada lado.
+*/
+.gallery--strip .photo-viewer .photo-arrow.is-prev {
+  left: var(--space-4);
+  right: auto;
+}
+
+.gallery--strip .photo-viewer .photo-arrow.is-next {
+  right: var(--space-4);
+  left: auto;
 }
 
 .gallery__count {

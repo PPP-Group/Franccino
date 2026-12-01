@@ -1,7 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
-import type { Settings } from '@/lib/api/types';
 import type { NavMenus, NavTabImages } from './area-menu';
-import { HeaderSocial } from './HeaderSocial';
 import { Logo } from './Logo';
 import { HeaderNav } from './HeaderNav';
 
@@ -9,15 +7,7 @@ import { HeaderNav } from './HeaderNav';
  * Cabeçalho do site. Sobre um banner de tela cheia (`.hero--full`), começa transparente e fica branco ao passar o
  * mouse, com menu ou busca abertos, ou depois de rolar a página (chrome.css, `data-scrolled` vem do `BootScript`).
  */
-export function SiteHeader({
-  menus,
-  tabImages,
-  settings,
-}: {
-  menus: NavMenus;
-  tabImages: NavTabImages;
-  settings: Settings;
-}) {
+export function SiteHeader({ menus, tabImages }: { menus: NavMenus; tabImages: NavTabImages }) {
   const t = useTranslations('header');
   const locale = useLocale();
   return (
@@ -31,12 +21,8 @@ export function SiteHeader({
         <a className="wordmark" href={`/${locale}`} aria-label={t('homeLabel')} data-no-motion="">
           <Logo />
         </a>
-        <HeaderNav
-          menus={menus}
-          tabImages={tabImages}
-          social={<HeaderSocial settings={settings} />}
-          socialInMenu={<HeaderSocial settings={settings} className="header-social header-social--menu" />}
-        />
+        {/* Sem redes sociais no cabeçalho (01/12/2026): ficam só no rodapé. */}
+        <HeaderNav menus={menus} tabImages={tabImages} />
       </div>
     </header>
   );

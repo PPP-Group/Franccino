@@ -705,3 +705,9 @@ a.pagination__step:hover span {
 .toolbar__pager .pagination--top {
   margin: var(--space-3) 0 0;
 }
+
+/* Contagem de peças pequena e discreta (revisão v3, 01/12/2026: fica, mas sem destaque). */
+.toolbar__count {
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+}

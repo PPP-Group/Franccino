@@ -49,7 +49,7 @@ export function CatalogToolbar(props: CatalogToolbarProps) {
     <>
       <div className="toolbar toolbar--catalog">
         <div className="toolbar__start">
-          <p className="meta num">{props.count}</p>
+          <p className="meta num toolbar__count">{props.count}</p>
         </div>
         <div className="toolbar__end">
           {filters.length > 0 ? (
