@@ -2100,7 +2100,7 @@ Branch `claude/ajustes-01-12`, saída da `develop`.
 - Peças novas com foto (reunião de 27/11): a planilha não está no Drive compartilhado.
 - Capa de costas do Sofá Royale e pontos errados nas fotos (lista do Matheus); foto de Lançamentos (Matheus).
 
-## 38. 01/12/2026: segurança e desempenho, lote 1 (decisões do VTX Tap aplicadas aqui)
+## 49. 01/12/2026: segurança e desempenho, lote 1 (decisões do VTX Tap aplicadas aqui)
 
 O Pedro trouxe as decisões de segurança e desempenho do VTX Tap; o estado de cada item, traduzido para esta stack, está
 em `docs/seguranca-e-desempenho.md`. O lote 1:
