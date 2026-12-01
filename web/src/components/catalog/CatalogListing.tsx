@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { PageBanner } from '@/components/layout/PageBanner';
+import { PageBanner, PageCoverArt } from '@/components/layout/PageBanner';
 import { RecentlyViewed } from '@/components/recent/RecentlyViewed';
 import { TrailCrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import { Icon } from '@/components/ui/Icon';
@@ -176,6 +176,9 @@ export async function CatalogListing(props: CatalogListingProps) {
     : null;
 
   const banner = props.banner?.image && !isWideArt(props.banner.image) ? props.banner : null;
+  // Arte larga (faixa com texto na própria arte, como o banner 1600 × 473 da página Produtos, 01/12/2026): entra
+  // inteira, sem recorte, em cima do cabeçalho de texto.
+  const wideArt = props.banner?.image && isWideArt(props.banner.image) ? props.banner : null;
   // Pontos clicáveis sobre a foto do topo (retorno de 13/11/2026).
   const bannerPoints = banner?.image
     ? (await getImagePointsFor(locale, [banner.image]))[banner.image.id]
@@ -187,6 +190,7 @@ export async function CatalogListing(props: CatalogListingProps) {
     <main>
       {/* A chave segue a vista do endereço: a navegação de volta (ou um link com outra vista) recomeça dela. */}
       <CatalogViewProvider key={view} initial={view}>
+        {wideArt?.image ? <PageCoverArt image={wideArt.image} morph={wideArt.morph} /> : null}
         {banner?.image ? (
           <PageBanner
             image={banner.image}
