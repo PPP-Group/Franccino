@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Import;
 use App\Enums\BannerPlacement;
 use App\Enums\ProductFileType;
 use App\Http\Controllers\Controller;
+use App\Models\Area;
 use App\Models\Banner;
 use App\Models\Client;
 use App\Models\Collection;
@@ -48,7 +49,10 @@ class ImportController extends Controller
         'client' => ['model' => Client::class, 'key' => 'id', 'collections' => ['logo']],
         'scene' => ['model' => Scene::class, 'key' => 'id', 'collections' => ['image']],
         // Banners da home pela posição na ordem do carrossel (1, 2, 3...): a API pública não mostra o id.
-        'banner' => ['model' => Banner::class, 'key' => 'position', 'collections' => ['image', 'image_mobile']],
+        'banner' => ['model' => Banner::class, 'key' => 'position', 'collections' => ['image', 'image_mobile', 'video']],
+        // Area and page covers (key = `indoor`/`outdoor`; page key, e.g. `factory`), with the page's looping film.
+        'area' => ['model' => Area::class, 'key' => 'key', 'collections' => ['cover']],
+        'page_media' => ['model' => Page::class, 'key' => 'key', 'collections' => ['cover', 'cover_video']],
         // Acabamento pelo código (o da cartela da fábrica, ou o que `POST /import/finishes` gravou).
         'finish' => ['model' => Finish::class, 'key' => 'code', 'collections' => ['swatch']],
     ];
@@ -73,7 +77,7 @@ class ImportController extends Controller
         // `video` takes the page film (MP4, up to the page video limit), `model_3d` the product's GLB (the 3D viewer,
         // private disk); every other collection takes a photo.
         $file = match ($request->input('collection')) {
-            'video' => ['required', 'file', 'mimetypes:video/mp4', 'max:'.config('franccino.uploads.video_max_kb')],
+            'video', 'cover_video' => ['required', 'file', 'mimetypes:video/mp4', 'max:'.config('franccino.uploads.video_max_kb')],
             'model_3d' => ['required', 'file', 'extensions:glb', 'max:'.config('franccino.uploads.model_3d_max_kb')],
             default => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:30720'],
         };
@@ -415,6 +419,50 @@ class ImportController extends Controller
     }
 
     /** The home hero banner at a position of the carousel (1-based), published or not, in the panel order. */
+    /** Publishes or unpublishes the home banner at a position (1 to n, the order of the panel). */
+    public function bannerPublish(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'key' => ['required', 'integer', 'min:1'],
+            'published' => ['required', 'boolean'],
+        ]);
+        $banner = $this->bannerAt((int) $data['key']);
+        $banner->update(['is_published' => (bool) $data['published']]);
+
+        return response()->json(['data' => ['id' => $banner->id, 'published' => $banner->is_published]]);
+    }
+
+    /**
+     * Edits one block of a fixed page by its position in the page (0 to n-1, as `GET /pages/{key}` lists them):
+     * `text` replaces the body of a Text block (HTML, pt and optional en), `remove` takes the block out.
+     */
+    public function pageBlock(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'key' => ['required', 'string', 'max:60'],
+            'index' => ['required', 'integer', 'min:0'],
+            'action' => ['required', Rule::in(['text', 'remove'])],
+            'type' => ['required', 'string', 'max:40'],
+            'body_pt' => ['required_if:action,text', 'nullable', 'string', 'max:20000'],
+            'body_en' => ['nullable', 'string', 'max:20000'],
+        ]);
+        $page = Page::query()->where('key', $data['key'])->firstOrFail();
+        $content = array_values((array) ($page->content ?? []));
+        $index = (int) $data['index'];
+        // `type` must match the block at that position, so a list that changed in between is not edited by mistake.
+        abort_unless(($content[$index]['type'] ?? null) === $data['type'], 409, 'O bloco nessa posição não é desse tipo.');
+
+        if ($data['action'] === 'remove') {
+            array_splice($content, $index, 1);
+        } else {
+            abort_unless($data['type'] === 'rich_text', 422, 'Só o bloco de texto aceita `text`.');
+            $content[$index]['data']['body'] = array_filter(['pt' => $data['body_pt'], 'en' => $data['body_en'] ?? null]);
+        }
+        $page->update(['content' => $content]);
+
+        return response()->json(['data' => ['blocks' => count($content)]]);
+    }
+
     private function bannerAt(int $position): Banner
     {
         abort_if($position < 1, 404);
