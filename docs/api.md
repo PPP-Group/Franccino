@@ -458,6 +458,14 @@ até `franccino.uploads.video_max_kb`; as outras coleções, foto até 30 MB. Em
 Em `product`, `collection=model_3d` grava o GLB do visualizador 3D (disco privado, até
 `franccino.uploads.model_3d_max_kb`), no lugar do anterior.
 
+**Banners, capas e blocos de página (2026-12-01).** `banner` aceita também `video` (o MP4 curto em loop). `area`
+(`cover`; `key` = `indoor` ou `outdoor`) troca a capa da área, e `page_media` (`cover`, `cover_video`; `key` = chave da
+página) troca a capa ou o filme curto do banner de uma página. `POST /api/import/banners/publish` (JSON: `key` =
+posição, `published`) publica ou despublica o banner da home naquela posição. `POST /api/import/pages/block` (JSON:
+`key`, `index` = posição do bloco como em `GET /pages/{key}`, `type` = o tipo do bloco nessa posição, `action` = `text`
+ou `remove`, `body_pt` e `body_en?` em HTML) troca o texto de um bloco Texto ou tira o bloco; `type` diferente do bloco
+naquela posição: 409.
+
 **Fotos em WebP (2026-11-18).** Toda foto JPG, PNG ou BMP que entra (painel, importação, API de gestão e conector) é
 gravada em WebP, qualidade 90, de pé pela orientação da câmera e com no máximo 4096 px no lado maior; o PNG mantém a
 transparência. O nome do arquivo passa a terminar em `.webp`; o nome, o tipo e o tamanho enviados ficam na propriedade

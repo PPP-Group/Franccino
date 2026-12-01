@@ -359,3 +359,52 @@ it('creates finish groups and finishes by code, links them to pieces and takes t
     ], $auth)->assertCreated();
     expect($finish->fresh()->getFirstMedia('swatch'))->not->toBeNull();
 });
+
+it('takes the banner video, area and page covers, and publishes or hides a banner', function () {
+    config(['franccino.import.token' => 'abc123']);
+    $auth = ['Authorization' => 'Bearer abc123'];
+    $banner = Banner::factory()->create(['is_published' => true]);
+    $page = Page::factory()->create(['key' => 'factory']);
+    $indoor = area('indoor');
+
+    $this->post('/api/import/media', [
+        'target' => 'banner', 'key' => 1, 'collection' => 'video',
+        'file' => UploadedFile::fake()->createWithContent('clara.mp4', "\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom".str_repeat("\x00", 2048))->mimeType('video/mp4'),
+    ], $auth)->assertCreated();
+    expect($banner->fresh()->getMedia('video'))->toHaveCount(1);
+
+    $this->post('/api/import/media', [
+        'target' => 'area', 'key' => 'indoor', 'collection' => 'cover',
+        'file' => UploadedFile::fake()->image('interna.jpg', 800, 500),
+    ], $auth)->assertCreated();
+    expect($indoor->fresh()->getMedia('cover'))->toHaveCount(1);
+
+    $this->post('/api/import/media', [
+        'target' => 'page_media', 'key' => 'factory', 'collection' => 'cover_video',
+        'file' => UploadedFile::fake()->createWithContent('fabrica.mp4', "\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom".str_repeat("\x00", 2048))->mimeType('video/mp4'),
+    ], $auth)->assertCreated();
+    expect($page->fresh()->getMedia('cover_video'))->toHaveCount(1);
+
+    $this->postJson('/api/import/banners/publish', ['key' => 1, 'published' => false], $auth)->assertOk();
+    expect($banner->fresh()->is_published)->toBeFalse();
+});
+
+it('replaces the text of a page block and removes a block', function () {
+    config(['franccino.import.token' => 'abc123']);
+    $auth = ['Authorization' => 'Bearer abc123'];
+    $page = Page::factory()->create(['key' => 'factory', 'content' => [
+        ['type' => 'rich_text', 'data' => ['body' => ['pt' => '<p>Antigo</p>']]],
+        ['type' => 'gallery', 'data' => ['images' => []]],
+    ]]);
+
+    $this->postJson('/api/import/pages/block', ['key' => 'factory', 'index' => 1, 'type' => 'rich_text', 'action' => 'remove'], $auth)
+        ->assertStatus(409);
+
+    $this->postJson('/api/import/pages/block', [
+        'key' => 'factory', 'index' => 0, 'type' => 'rich_text', 'action' => 'text', 'body_pt' => '<p>Novo</p>',
+    ], $auth)->assertOk();
+    $this->postJson('/api/import/pages/block', ['key' => 'factory', 'index' => 1, 'type' => 'gallery', 'action' => 'remove'], $auth)
+        ->assertOk()->assertJsonPath('data.blocks', 1);
+
+    expect($page->fresh()->content)->toBe([['type' => 'rich_text', 'data' => ['body' => ['pt' => '<p>Novo</p>']]]]);
+});

@@ -67,6 +67,8 @@ Route::prefix('v1')->name('api.v1.')->middleware(['no-store', 'content.locale'])
 Route::prefix('import')->name('api.import.')->middleware(['no-store', 'import.token', 'throttle:api-import'])->group(function () {
     Route::post('media', [ImportController::class, 'media'])->name('media');
     Route::post('media/remove', [ImportController::class, 'removeMedia'])->name('media.remove');
+    Route::post('banners/publish', [ImportController::class, 'bannerPublish'])->name('banners.publish');
+    Route::post('pages/block', [ImportController::class, 'pageBlock'])->name('pages.block');
     Route::post('files', [ImportController::class, 'files'])->name('files');
     Route::post('finishes', [ImportController::class, 'finishes'])->name('finishes');
     Route::post('image-points', [ImportController::class, 'imagePoints'])->name('image-points');
