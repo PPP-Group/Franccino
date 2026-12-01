@@ -57,6 +57,13 @@
     var(--hero-shade-clear)
   );
   opacity: calc(1 - var(--header-solid));
+  /*
+    Vidro bem suave por trás do menu (retorno de 01/12/2026): um desfoque leve do vídeo ou da foto, que some aos poucos
+    para baixo, junto com a sombra, sem borda marcada. Dá contraste ao texto branco sem virar faixa.
+  */
+  -webkit-backdrop-filter: blur(6px) saturate(1.05);
+  backdrop-filter: blur(6px) saturate(1.05);
+  mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent);
 }
 
 /*
