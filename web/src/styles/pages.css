@@ -964,6 +964,11 @@
   padding-top: var(--space-7);
 }
 
+/* Listas do catálogo: o caminho e a linha (Franccino Casa) logo abaixo do banner, sem faixa branca (01/12/2026). */
+.page-banner + .wrap:has(> .catalog-head--after-banner:first-child) {
+  padding-top: var(--space-5);
+}
+
 /* Celular: menos vão entre o banner e o caminho (retorno de 17/11/2026: até os filtros eram ~300 px de espaço). */
 @media (max-width: 35rem) {
   .page-banner + .wrap {

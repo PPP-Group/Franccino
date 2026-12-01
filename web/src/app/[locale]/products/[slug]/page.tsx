@@ -154,10 +154,23 @@ export default async function ProductPage({ params }: Props) {
 
   const ambient = product.ambient_photos ?? [];
   const [heroAmbient, ...moreAmbient] = ambient;
-  const ambientPoints = await getImagePointsFor(
+  const allAmbientPoints = await getImagePointsFor(
     locale,
     ambient.map((photo) => photo.image),
   );
+  // Na página da própria peça, o ponto dela levaria para a mesma página (retorno de 01/12/2026): ficam só os pontos
+  // das outras peças da foto.
+  const ambientPoints = Object.fromEntries(
+    Object.entries(allAmbientPoints).map(([id, points]) => [
+      id,
+      points
+        ? {
+            ...points,
+            hotspots: points.hotspots.filter((spot) => spot.product.id !== product.id),
+          }
+        : points,
+    ]),
+  ) as typeof allAmbientPoints;
   const quote = pullQuote(product.description, product.name);
   const swatches = product.finishes.flatMap((group) => group.items).filter((item) => item.swatch);
   const hasFiles = product.files.length > 0;
@@ -267,8 +280,14 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {heroAmbient ? (
-        <section className="pdp-ambient" aria-label={t('pdp.inProject')}>
+        <section className="pdp-ambient" aria-labelledby="pdp-ambient-title">
           <div className="wrap">
+            <div className="pdp-ambient__head">
+              <h2 id="pdp-ambient-title" className="section-title">
+                {t('pdp.inSpace')}
+              </h2>
+              <p className="meta">{t('pdp.inSpaceIntro', { name: product.name })}</p>
+            </div>
             <figure
               className="pdp-ambient__hero"
               style={

@@ -342,7 +342,9 @@
       "technical": "Ficha técnica",
       "inProject": "A peça em projeto",
       "ambientLabel": "Fotos de uso",
-      "moreBy": "Mais peças de {name}"
+      "moreBy": "Mais peças de {name}",
+      "inSpace": "A peça em ambiente",
+      "inSpaceIntro": "Fotos de projetos e ambientes em que a {name} aparece. Os pontos mostram as outras peças da foto."
     }
   },
   "catalog": {
