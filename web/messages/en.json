@@ -812,7 +812,15 @@
     "videos": "Videos",
     "links": "Links",
     "play": "Play video: {title}",
-    "video": "Video"
+    "video": "Video",
+    "pause": "Pause",
+    "resume": "Play",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "download": "Download the video",
+    "seek": "Video position"
   },
   "blocks": {
     "timeline": "Timeline",
