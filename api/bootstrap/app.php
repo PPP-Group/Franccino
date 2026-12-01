@@ -5,6 +5,7 @@ use App\Http\Middleware\RequireImportToken;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetContentLocale;
 use App\Support\PanelAlerts;
+use App\Support\TrustedProxies;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -28,8 +29,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Atrás do proxy do EasyPanel/Cloudflare (HTTPS termina antes do PHP): sem isso o painel gera links http://.
         // Em produção, TRUSTED_PROXIES lista os IPs dos proxies (os da Cloudflare e o do balanceador), para o IP do
         // visitante (limite de requisições, ip_hash) não poder ser forjado no X-Forwarded-For.
-        $proxies = (string) env('TRUSTED_PROXIES', '*');
-        $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        // `*` não confia em qualquer um: o Laravel transforma `*` em 0.0.0.0/0, e aí o IP do visitante virava o primeiro
+        // item do X-Forwarded-For, que o próprio visitante escreve (o limite por IP era burlável no preview,
+        // 01/12/2026; docs/seguranca-e-desempenho.md). Valem sempre as redes internas (o Traefik e o Docker), mais os
+        // proxies listados (os da Cloudflare em produção); o IP do visitante é o último endereço de fora da lista.
+        $middleware->trustProxies(at: TrustedProxies::from((string) env('TRUSTED_PROXIES', '*')));
         $middleware->append(SecurityHeaders::class);
 
         $middleware->alias([

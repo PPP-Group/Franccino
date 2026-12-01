@@ -207,8 +207,16 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(300)->by($request->ip());
         });
 
-        RateLimiter::for('api-forms', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        // Formulários públicos (contato, newsletter, cadastro de download, lista): 5 por minuto e um teto por dia por IP,
+        // contra quem manda devagar o dia inteiro. Cada contato manda e-mail (docs/seguranca-e-desempenho.md, "Limites").
+        RateLimiter::for('api-forms', fn (Request $request) => [
+            Limit::perMinute(5)->by('min:'.$request->ip()),
+            Limit::perDay(60)->by('day:'.$request->ip()),
+        ]);
 
-        RateLimiter::for('api-downloads', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
+        RateLimiter::for('api-downloads', fn (Request $request) => [
+            Limit::perMinute(30)->by('min:'.$request->ip()),
+            Limit::perDay(600)->by('day:'.$request->ip()),
+        ]);
     }
 }

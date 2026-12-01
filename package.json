@@ -15,7 +15,8 @@
     "test:api": "cd api && php artisan test",
     "test:web": "pnpm --filter web test",
     "format": "prettier --write \"*.{json,md,yml,yaml}\" \"docs/**/*.md\" \".github/**/*.{yml,yaml,md}\"",
-    "check:redirects": "node scripts/check-redirects.mjs"
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:security": "node scripts/security-gate.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
