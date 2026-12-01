@@ -2121,3 +2121,28 @@ em `docs/seguranca-e-desempenho.md`. O lote 1:
 - **Modelo de PR** com as revisões de segurança e de desempenho; **plano de incidentes** (`docs/plano-de-incidentes.md`).
 - Pendente com o dono: encarregado de dados, backup fora do servidor em produção, 2FA e proteção de branch nas contas,
   código recente para ações sensíveis no painel. Lote 2: medidas de desempenho e o orçamento no CI.
+
+## 49. 01/12/2026 (tarde): revisão v3 da Franccino ("Revisão Website v3")
+
+Branch `feat/revisao-v3`, saída da `develop`.
+
+- **Cabeçalho:** sem redes sociais (ficam só no rodapé, pedido do Pedro Ivo). No computador, duas linhas: busca, PT/EN e
+  sacola em cima, à direita; os títulos embaixo, encostados à direita (`--header` 100 px a partir de 1181 px). Resolve o
+  menu passando da tela e cortando o PT/EN e a lista. A sacola leva a contagem presa a ela (sem o texto "Lista de
+  desejos"). Vidro fosco ao rolar (papel 80% com `backdrop-filter`); o nome `site-header` da troca de página só vale
+  durante o movimento (`:active-view-transition`), senão o navegador não desfoca atrás do cabeçalho.
+- **Produtos:** abre ao passar o mouse; o clique leva a todos os produtos. No menu recolhido, o toque abre a lista (com
+  "Ver todos os produtos").
+- **Página da peça:** quantidade e "Adicionar à lista" (novo texto) sem contorno, texto e sacola. Esteira de fotos: as
+  vizinhas clareiam por transparência (o filtro antigo passava por cinza e piscava um quadrado escuro).
+- **Lista de desejos:** quantidade menor, sem contorno, fundo cinza claro.
+- **Fotos retas:** designers (lista, home, coleção, página, faixa da peça) e Corporativo (faixas e mosaico da home).
+- **Fábrica:** linha do tempo com marcador em cada linha, uma coluna por ano, setas sem contorno; "Ver mais" sem a
+  quantidade; títulos das galerias no tamanho de título de seção; "Início de colaborações com designers" vira "Novas
+  colaborações com designers" (migration `2026_12_01_110000`, pt e en).
+- **Rodapé:** Pinterest, Facebook e LinkedIn (settings migration `2026_12_01_100000`, só onde o campo está vazio) e o
+  Casoca só com a marca (o arco).
+- **Listas:** a contagem de peças fica, menor (12 px).
+- **Pendente:** foto da Área interna (o link do OneDrive pede login); Casoca só no rodapé ou também em outro lugar (a
+  Franccino ainda vai decidir; hoje fica só no rodapé). Levantamento das peças que faltam (Drive e site antigo) em
+  andamento numa sessão separada.

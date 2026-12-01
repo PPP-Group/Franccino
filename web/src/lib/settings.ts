@@ -30,12 +30,6 @@ const SOCIAL_FIELDS: [SocialPlatform, keyof Settings][] = [
   ['youtube', 'youtube_url'],
 ];
 
-/**
- * As redes que aparecem ao lado do menu, no topo ("Alterações site", Franccino, 18/11/2026). O Casoca saiu do topo e
- * ficou só no rodapé (Franccino, 30/11/2026): é outro site, e o topo não deve levar a pessoa para fora.
- */
-export const HEADER_SOCIAL: SocialPlatform[] = ['instagram', 'pinterest'];
-
 /** Redes sociais com URL cadastrada, na ordem acima. */
 export function socialLinks(settings: Settings): { platform: SocialPlatform; url: string }[] {
   return SOCIAL_FIELDS.flatMap(([platform, field]) => {
