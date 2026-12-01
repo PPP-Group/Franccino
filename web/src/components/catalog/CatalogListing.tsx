@@ -141,7 +141,8 @@ export async function CatalogListing(props: CatalogListingProps) {
       name: 'room',
       label: t('filters.room'),
       allLabel: t('filters.allRooms'),
-      options: roomOptions,
+      // Com um ambiente só (hoje só "Quarto" está marcado nas peças) o filtro não filtra nada: some até haver dois.
+      options: roomOptions.length > 1 || params.room ? roomOptions : [],
       active: params.room,
     },
     {
@@ -195,18 +196,20 @@ export async function CatalogListing(props: CatalogListingProps) {
           <PageBanner
             image={banner.image}
             title={props.title}
-            trail={props.crumbs.slice(1, -1)}
             morph={banner.morph}
             points={bannerPoints}
+            showTrail={false}
           />
         ) : null}
         <div className="wrap catalog" data-page-anchor="">
           {banner ? (
-            props.intro ? (
-              <div className="catalog-head">
-                <div className="catalog-head__copy">{props.intro}</div>
+            // O banner fica só com o nome da página; o caminho vem logo abaixo, junto do texto (retorno de 01/12/2026).
+            <div className="catalog-head catalog-head--after-banner">
+              <div className="catalog-head__copy">
+                <TrailCrumbs label={common('breadcrumb')} items={props.crumbs.slice(0, -1)} />
+                {props.intro}
               </div>
-            ) : null
+            </div>
           ) : (
             <div className="catalog-head">
               <div className="catalog-head__copy">

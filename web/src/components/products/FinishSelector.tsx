@@ -20,6 +20,8 @@ export function FinishSelector({ groups, selection, onSelect, note }: FinishSele
   const t = useTranslations('product.finishes');
   const baseId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
+  // O clique na amostra escolhe e abre a amostra em tela cheia (retorno de 01/12/2026); a seta do teclado só escolhe.
+  const [zoom, setZoom] = useState<{ id: number; count: number } | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const swatchRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -57,6 +59,7 @@ export function FinishSelector({ groups, selection, onSelect, note }: FinishSele
       return;
     }
     event.preventDefault();
+    setZoom(null);
     onSelect(group.group, item.id);
     swatchRefs.current[next]?.focus();
   }
@@ -106,7 +109,12 @@ export function FinishSelector({ groups, selection, onSelect, note }: FinishSele
               aria-checked={item.id === selectedId}
               aria-label={item.code ? t('swatchLabel', { name: item.name, code: item.code }) : item.name}
               tabIndex={index === focusIndex ? 0 : -1}
-              onClick={() => onSelect(group.group, item.id)}
+              onClick={() => {
+                onSelect(group.group, item.id);
+                if (item.swatch) {
+                  setZoom((previous) => ({ id: item.id, count: (previous?.count ?? 0) + 1 }));
+                }
+              }}
               onKeyDown={(event) => handleSwatchKey(event, index)}
             >
               {item.swatch ? (
@@ -140,10 +148,13 @@ export function FinishSelector({ groups, selection, onSelect, note }: FinishSele
             description={null}
             swatch={selectedItem.swatch}
             variant="link"
+            openRequest={zoom?.id === selectedItem.id ? zoom.count : 0}
             // A foto cresce da amostra escolhida e volta para ela, como na página Acabamentos.
-            origin={() =>
-              swatchRefs.current[focusIndex]?.querySelector('img') ?? swatchRefs.current[focusIndex] ?? null
-            }
+            origin={() => {
+              const index = group.items.findIndex((item) => item.id === selectedItem.id);
+              const swatch = swatchRefs.current[index] ?? swatchRefs.current[focusIndex];
+              return swatch?.querySelector('img') ?? swatch ?? null;
+            }}
           />
         ) : null}
       </div>

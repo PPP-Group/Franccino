@@ -116,7 +116,7 @@ type ProductDetail = ProductCard & {
   // POST /products/{slug}/model-3d/link, pedido quando o visitante abre o 3D.
   top_view: Image | null; // vista de cima (planta) para a sala para montar; sem ela, a sala usa a capa (12/11/2026)
   technical_drawing: Image | null; // desenho técnico com as medidas (PNG/WebP do 2D da fábrica); sem ele, só as medidas em texto (27/11/2026)
-  ambient_photos: { image: Image; project: { name: string | null; slug: string | null } | null }[]; // fotos de ambiente em que a peça tem um ponto clicável, com o projeto publicado da foto; as com projeto primeiro; depois as galerias das coleções e dos projetos publicados da peça; até 5 (27/11 e 01/12/2026)
+  ambient_photos: { image: Image; project: { name: string | null; slug: string | null } | null }[]; // fotos de ambiente em que a peça tem um ponto clicável, com o projeto publicado da foto; as com projeto primeiro; só fotos em que a peça aparece; até 5 (27/11 e 01/12/2026)
   rooms: string[]; // ambientes da peça: balcony (varanda e jardim), dining, living, bedroom, office (12/11/2026)
   variants: { id: number; slug: string; name: string; image: Image | null }[]; // outras versões publicadas da peça
   model_3d: { size: number | null } | null;

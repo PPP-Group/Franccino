@@ -26,6 +26,8 @@ type PageBannerProps = {
   points?: ImagePoints | null;
   /** MP4 curto em loop sobre a foto (`cover_video` da página). */
   video?: string | null;
+  /** Sem o caminho sobre a foto: a página o mostra logo abaixo do banner (listas do catálogo, 01/12/2026). */
+  showTrail?: boolean;
 };
 
 /**
@@ -76,6 +78,7 @@ export function PageBanner({
   morph,
   points = null,
   video = null,
+  showTrail = true,
 }: PageBannerProps) {
   const common = useTranslations('common');
   if (!image) {
@@ -109,11 +112,13 @@ export function PageBanner({
       {video ? <HeroVideo src={video} /> : null}
       <PhotoPoints points={points} image={image} />
       <div className="wrap page-banner__copy">
-        <TrailCrumbs
-          label={common('breadcrumb')}
-          items={[{ label: common('home'), href: '/' }, ...trail]}
-          className="crumbs--on-photo"
-        />
+        {showTrail ? (
+          <TrailCrumbs
+            label={common('breadcrumb')}
+            items={[{ label: common('home'), href: '/' }, ...trail]}
+            className="crumbs--on-photo"
+          />
+        ) : null}
         <h1 className="page-banner__title">{title}</h1>
         {lead ? <p className="page-banner__lead">{lead}</p> : null}
       </div>

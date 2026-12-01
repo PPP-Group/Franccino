@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { waitForImage } from '@/lib/ui/wait-for-image';
 import { ApiImage } from '@/components/media/ApiImage';
@@ -18,6 +18,8 @@ type FinishZoomProps = {
    * acabamento escolhido, na página da peça, onde a amostra pequena já é o botão de escolha.
    */
   variant?: 'swatch' | 'link';
+  /** Muda (maior que 0) para abrir a janela por fora, sem o botão. */
+  openRequest?: number;
   /**
    * No `link`, a amostra de onde a foto cresce e para onde ela volta (a amostra escolhida no seletor da página da
    * peça). Sem ela, a janela abre sem o movimento.
@@ -36,7 +38,15 @@ const PANEL = 'finish-zoom-panel';
  * de cima e aparecia de uma vez; o "tamanho real" ampliava a foto e a deixava borrada, e saiu). A imagem grande só é
  * pedida ao abrir.
  */
-export function FinishZoom({ name, code, description, swatch, variant = 'swatch', origin }: FinishZoomProps) {
+export function FinishZoom({
+  name,
+  code,
+  description,
+  swatch,
+  variant = 'swatch',
+  origin,
+  openRequest = 0,
+}: FinishZoomProps) {
   const t = useTranslations('finishes.zoom');
   const common = useTranslations('common');
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -87,6 +97,17 @@ export function FinishZoom({ name, code, description, swatch, variant = 'swatch'
       dialogRef.current?.showModal();
     }, true);
   }
+
+  // Pedido de abrir vindo de fora (o clique na amostra do seletor da página da peça, retorno de 01/12/2026).
+  const showRef = useRef(show);
+  useEffect(() => {
+    showRef.current = show;
+  });
+  useEffect(() => {
+    if (openRequest > 0) {
+      showRef.current();
+    }
+  }, [openRequest]);
 
   function hide() {
     morph(() => dialogRef.current?.close(), false);

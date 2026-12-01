@@ -297,6 +297,11 @@
   padding-block: clamp(var(--space-6), 4vw, var(--space-8)) var(--space-6);
 }
 
+.catalog-head.catalog-head--after-banner {
+  /* Logo abaixo do banner: o vão fica só o da página (pages.css), sem a faixa branca (retorno de 01/12/2026). */
+  padding-top: 0;
+}
+
 .catalog-head__copy {
   display: grid;
   gap: var(--space-4);
