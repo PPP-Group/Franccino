@@ -202,7 +202,7 @@ it('lists the room photos where the piece has a point, project photos first (27/
         ->and($photos[0]['image']['src'])->toBeString();
 });
 
-it('completes the room photos with the galleries of the piece collections (01/12/2026)', function () {
+it('does not fill the room photos with the galleries of the piece collections (01/12/2026)', function () {
     Storage::fake('media');
     $product = publishedProduct();
     $collection = Collection::factory()->create(['is_published' => true]);
@@ -212,6 +212,5 @@ it('completes the room photos with the galleries of the piece collections (01/12
 
     $photos = $this->getJson('/api/v1/products/cadeira-aura')->assertOk()->json('data.ambient_photos');
 
-    expect($photos)->toHaveCount(2)
-        ->and($photos[0]['project'])->toBeNull();
+    expect($photos)->toBe([]);
 });

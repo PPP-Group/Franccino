@@ -22,10 +22,22 @@ export function HeroVideo({ src }: { src: string }) {
     if (!video || reducedMotion || connection?.saveData) {
       return;
     }
+    // O React não escreve `muted` no HTML do servidor nem o aplica ao hidratar: sem isso o navegador trata o vídeo
+    // como "com som" e recusa tocar sozinho em parte das visitas (retorno de 01/12/2026: ficava só a capa).
+    video.muted = true;
+    video.defaultMuted = true;
     let visible = false;
+    let retried = false;
     const sync = () => {
       if (visible && !document.hidden) {
-        video.play().catch(() => setPlaying(false));
+        video.play().catch(() => {
+          setPlaying(false);
+          // Uma recusa no meio do carregamento (AbortError) tenta de novo quando o vídeo já pode tocar.
+          if (!retried) {
+            retried = true;
+            video.addEventListener('canplay', sync, { once: true });
+          }
+        });
       } else {
         video.pause();
       }
@@ -55,7 +67,7 @@ export function HeroVideo({ src }: { src: string }) {
       muted
       loop
       playsInline
-      preload="none"
+      preload="metadata"
       aria-hidden="true"
       tabIndex={-1}
       onPlaying={() => setPlaying(true)}

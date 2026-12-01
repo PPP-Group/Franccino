@@ -55,6 +55,43 @@
   color: var(--paper);
 }
 
+/*
+  Vidro fosco por trás do menu transparente (retorno de 01/12/2026): o vídeo ou a foto desfocados na altura do
+  cabeçalho, sumindo aos poucos logo abaixo, sem borda marcada. Fica no banner, e não no cabeçalho, porque o cabeçalho
+  tem nome próprio na troca de página (view-transition-name) e por isso o navegador não desfoca o que está atrás dele.
+*/
+.hero__glass {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--header) * 2.5);
+  pointer-events: none;
+  /* Bem leve (retorno de 01/12/2026: o primeiro ficou forte) e sumindo devagar, sem linha onde o vidro começa. */
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(
+    to bottom,
+    var(--ink) 0%,
+    color-mix(in srgb, var(--ink) 85%, transparent) 25%,
+    color-mix(in srgb, var(--ink) 55%, transparent) 45%,
+    color-mix(in srgb, var(--ink) 25%, transparent) 65%,
+    color-mix(in srgb, var(--ink) 8%, transparent) 82%,
+    transparent 100%
+  );
+  transition: opacity var(--t-base) var(--ease-out);
+}
+
+/* Com o menu branco (mouse por cima, menu ou busca abertos, foco do teclado, página rolada), o vidro some. */
+html[data-scrolled] .hero__glass,
+body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero__glass {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  body:has(.site-header:hover) .hero__glass {
+    opacity: 0;
+  }
+}
+
 /* Parado no lugar: o resto da home sobe por cima dele. */
 .home__lead > .hero--photo,
 .home__lead > .hero-carousel {
@@ -162,8 +199,10 @@
   z-index: 1;
   left: 50%;
   bottom: var(--space-6);
-  width: 1px;
+  /* Mais grossa (retorno de 01/12/2026): com 1 px sumia sobre o vídeo. */
+  width: 3px;
   height: var(--space-8);
+  margin-left: -1.5px;
   overflow: hidden;
   background: var(--on-photo-rule);
   animation: hero-in var(--t-slow) var(--ease-out) var(--t-slow) both;
@@ -175,7 +214,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 1px;
+  width: 100%;
   height: var(--space-5);
   background: var(--paper);
   transform: translateY(-100%);
