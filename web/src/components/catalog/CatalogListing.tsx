@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { PageBanner } from '@/components/layout/PageBanner';
 import { RecentlyViewed } from '@/components/recent/RecentlyViewed';
-import { Breadcrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
+import { TrailCrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import { Icon } from '@/components/ui/Icon';
 import type { Locale } from '@/i18n/config';
 import { Link, type AppHref } from '@/i18n/navigation';
@@ -188,10 +188,15 @@ export async function CatalogListing(props: CatalogListingProps) {
       {/* A chave segue a vista do endereço: a navegação de volta (ou um link com outra vista) recomeça dela. */}
       <CatalogViewProvider key={view} initial={view}>
         {banner?.image ? (
-          <PageBanner image={banner.image} title={props.title} morph={banner.morph} points={bannerPoints} />
+          <PageBanner
+            image={banner.image}
+            title={props.title}
+            trail={props.crumbs.slice(1, -1)}
+            morph={banner.morph}
+            points={bannerPoints}
+          />
         ) : null}
         <div className="wrap catalog" data-page-anchor="">
-          <Breadcrumbs label={common('breadcrumb')} items={props.crumbs} />
           {banner ? (
             props.intro ? (
               <div className="catalog-head">
@@ -201,6 +206,7 @@ export async function CatalogListing(props: CatalogListingProps) {
           ) : (
             <div className="catalog-head">
               <div className="catalog-head__copy">
+                <TrailCrumbs label={common('breadcrumb')} items={props.crumbs.slice(0, -1)} />
                 <h1>{props.title}</h1>
                 {props.intro}
               </div>

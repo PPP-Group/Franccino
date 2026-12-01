@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { ApiImage } from '@/components/media/ApiImage';
 import { AddSharedList } from '@/components/quote/AddSharedList';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { TrailCrumbs } from '@/components/ui/Breadcrumbs';
 import type { Locale } from '@/i18n/config';
 import { Link } from '@/i18n/navigation';
 import { getSharedList } from '@/lib/api/content';
@@ -56,12 +56,9 @@ export default async function SharedListPage({ params }: Props) {
   const pieces = list.items.reduce((sum, item) => sum + item.quantity, 0);
   return (
     <main className="wrap page-end">
-      <Breadcrumbs
-        label={common('breadcrumb')}
-        items={[{ label: common('home'), href: '/' }, { label: t('title') }]}
-      />
       <div className="catalog-head catalog-head--tight">
         <div className="catalog-head__copy">
+          <TrailCrumbs label={common('breadcrumb')} items={[{ label: common('home'), href: '/' }]} />
           <h1>{t('title')}</h1>
           <p className="lead">
             {t('lead', {

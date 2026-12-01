@@ -806,3 +806,25 @@
     display: none;
   }
 }
+
+/* Caminho pequeno acima do título grande (01/12/2026): só as páginas de cima, sem linha própria nem vão. */
+.crumbs--trail {
+  padding-block: 0;
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.catalog-head--center .crumbs--trail .crumbs__list {
+  justify-content: center;
+}
+
+.crumbs--on-photo,
+.crumbs--on-photo .crumbs__list li + li::before {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.crumbs--on-photo a {
+  color: inherit;
+}

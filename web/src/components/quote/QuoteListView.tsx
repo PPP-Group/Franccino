@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { TrailCrumbs } from '@/components/ui/Breadcrumbs';
 import { Icon } from '@/components/ui/Icon';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { MorphImage } from '@/components/media/MorphImage';
@@ -228,12 +228,9 @@ export function QuoteListView({ whatsapp }: { whatsapp: string | null }) {
 
   return (
     <div className="wrap">
-      <Breadcrumbs
-        label={common('breadcrumb')}
-        items={[{ label: common('home'), href: '/' }, { label: t('title') }]}
-      />
       <div className="catalog-head catalog-head--tight">
         <div className="catalog-head__copy">
+          <TrailCrumbs label={common('breadcrumb')} items={[{ label: common('home'), href: '/' }]} />
           <h1 ref={titleRef} tabIndex={-1}>
             {t('title')}
           </h1>

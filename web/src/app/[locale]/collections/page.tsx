@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CollectionTile, TILE_RATIO, TILE_SLOTS } from '@/components/content/CollectionTile';
+import { CARD_RATIO, CollectionTile, TILE_RATIO, TILE_SLOTS } from '@/components/content/CollectionTile';
 import { CoverTile } from '@/components/content/CoverTile';
 import { EmptyNotice } from '@/components/content/EmptyNotice';
 import { missingCells } from '@/components/content/layout';
@@ -37,6 +37,10 @@ export default async function CollectionsPage({ params }: Props) {
   // o lançamento mais recente com capa ou, sem ele, a chamada para todas as peças. No celular (1 coluna) também cabe.
   const launch = launches.find((item) => item.cover !== null) ?? null;
   const fill = missingCells(collections.length, 2) > 0;
+  // Com as coleções em arte com o nome (30/11/2026), o bloco do lançamento entra na mesma proporção e com a arte da
+  // primeira coleção da lista, a mais nova (hoje a Tempo, a do lançamento): a capa larga do lançamento, recortada no
+  // bloco, mostrava só a parte de baixo da foto (01/12/2026).
+  const art = collections.find((collection) => collection.card)?.card ?? null;
   return (
     // A grade de coleções vai na largura toda e encosta no rodapé, sem faixa branca (retorno de 09/11/2026).
     <main className={collections.length === 0 ? 'page-end' : undefined}>
@@ -57,9 +61,14 @@ export default async function CollectionsPage({ params }: Props) {
               href="/launches"
               title={launch.title}
               cta={t('fillLaunch')}
-              image={launch.cover}
-              sizes={fixedBoxCoverSizes(launch.cover, TILE_RATIO, TILE_SLOTS)}
+              image={art ?? launch.cover}
+              sizes={
+                art
+                  ? fixedBoxCoverSizes(art, CARD_RATIO, TILE_SLOTS)
+                  : fixedBoxCoverSizes(launch.cover, TILE_RATIO, TILE_SLOTS)
+              }
               labelled
+              art={Boolean(art)}
             />
           ) : null}
           {fill && !launch ? (

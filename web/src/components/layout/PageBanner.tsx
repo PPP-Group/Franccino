@@ -1,8 +1,9 @@
+import { useTranslations } from 'next-intl';
 import type { CSSProperties, ReactNode } from 'react';
 import { PageHead } from '@/components/layout/PageHead';
 import { MorphImage } from '@/components/media/MorphImage';
 import { PhotoPoints } from '@/components/media/PhotoPoints';
-import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
+import { TrailCrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import type { Image, ImagePoints } from '@/lib/api/types';
 import { aspectRatio, isWideArt } from '@/lib/images/cover';
 import { pageBannerSizes } from '@/lib/images/cover-sizes';
@@ -72,6 +73,7 @@ export function PageBanner({
   morph,
   points = null,
 }: PageBannerProps) {
+  const common = useTranslations('common');
   if (!image) {
     return (
       <div className="wrap">
@@ -101,6 +103,11 @@ export function PageBanner({
       />
       <PhotoPoints points={points} image={image} />
       <div className="wrap page-banner__copy">
+        <TrailCrumbs
+          label={common('breadcrumb')}
+          items={[{ label: common('home'), href: '/' }, ...trail]}
+          className="crumbs--on-photo"
+        />
         <h1 className="page-banner__title">{title}</h1>
         {lead ? <p className="page-banner__lead">{lead}</p> : null}
       </div>
