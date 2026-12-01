@@ -107,7 +107,7 @@ it('opens a pdf in the browser with `inline`, by a signed link (catálogos, 01/1
 
 it('keeps the download link for a file that is not a pdf, even with `inline`', function () {
     useScratchDownloadsDisk();
-    $file = ProductFile::factory()->for(publishedProduct())->create(['path' => 'product-files/bloco.skp', 'is_published' => true]);
+    $file = ProductFile::factory()->for(publishedProduct())->create(['path' => 'product-files/bloco.skp', 'original_name' => 'bloco.skp', 'mime_type' => 'application/octet-stream', 'is_published' => true]);
     Storage::disk('downloads')->put($file->path, 'bloco');
 
     $url = $this->postJson("/api/v1/downloads/{$file->id}/link", ['lead_token' => downloadLeadToken(), 'inline' => true])
