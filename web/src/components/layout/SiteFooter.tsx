@@ -152,7 +152,7 @@ export function SiteFooter({ settings }: { settings: Settings }) {
             {socialLinks(settings).map((link) => (
               <li key={link.platform}>
                 {link.platform === 'casoca' ? (
-                  // Casoca: só a marca deles, sem o nome escrito (revisão v3 da Franccino, 01/12/2026).
+                  // Casoca: a marca deles e o nome ao lado (01/12/2026).
                   <a
                     className="footer-icon-link footer-icon-link--mark"
                     href={link.url}
@@ -160,9 +160,8 @@ export function SiteFooter({ settings }: { settings: Settings }) {
                     target="_blank"
                   >
                     <CasocaMark />
-                    <span className="visually-hidden">
-                      {t('social.casoca')} {common('opensInNewWindow')}
-                    </span>
+                    {t('social.casoca')}
+                    <span className="visually-hidden">{common('opensInNewWindow')}</span>
                   </a>
                 ) : (
                   <a className="footer-icon-link" href={link.url} rel="noopener noreferrer" target="_blank">

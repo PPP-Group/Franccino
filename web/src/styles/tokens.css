@@ -127,10 +127,3 @@
   --shadow-plate: 0 18px 40px -28px rgba(23, 23, 23, 0.35);
   --shadow-lift: 0 24px 48px -24px rgba(23, 23, 23, 0.32);
 }
-
-/* Cabeçalho em duas linhas no computador (ferramentas em cima, títulos embaixo; chrome.css). */
-@media (min-width: 1181px) {
-  :root {
-    --header: 100px;
-  }
-}
