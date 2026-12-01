@@ -116,6 +116,24 @@
   text-align: center;
 }
 
+/* Linha curta de carregamento do 3D; o traço que anda fica em motion.css. */
+.stage-3d__loader {
+  position: relative;
+  display: block;
+  width: 7.5rem;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.stage-3d__loader::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: var(--ink);
+}
+
 .gallery__stage.is-3d .stage-3d {
   display: grid;
 }
@@ -987,7 +1005,18 @@ a.colors__item:focus-visible {
   cursor: zoom-in;
 }
 
+.strip__slide {
+  position: relative;
+}
+
+/*
+  A foto ocupa o quadro do slide inteiro e cabe nele (em pé ou deitada). Sem a posição absoluta, a proporção que o
+  ApiImage escreve na foto (aspect-ratio) vencia a altura de 100% e a foto em pé passava da faixa, cortada (Cadeira Toé,
+  retorno de 01/12/2026).
+*/
 .strip__slide img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;

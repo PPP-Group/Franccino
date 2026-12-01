@@ -10,7 +10,7 @@
   - `--radius-inner` (2 px): o que fica dentro de uma caixa arredondada com folga de até 4 px (raio interno = raio
     externo menos a folga): opções da lista, botões do alternador, caixa de seleção de 18 px.
   - `--radius-round` (círculo): só os marcadores, que não são caixas: pontos das fotos, pinos do mapa, bolinhas da
-    linha do tempo e da área, botão de rádio.
+    linha do tempo e da área, botão de rádio, e as pontas da linha de rolar do banner da home.
   - Reto (0): só o que encosta na borda da tela (banner, faixas, rodapé, mosaicos de ponta a ponta, barra de
     cookies) e as linhas que separam conteúdo. Uma caixa cortada pela borda da tela não tem canto para arredondar.
 
@@ -217,7 +217,9 @@ input[type='radio']::before,
 .area-dot,
 .timeline__dot,
 .timeline__dot::after,
-.store-map__pin::after {
+.store-map__pin::after,
+.hero__scroll,
+.hero__scroll::after {
   border-radius: var(--radius-round);
 }
 
