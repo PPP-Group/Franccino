@@ -60,7 +60,8 @@ export default async function DesignerPage({ params }: Props) {
     getDesigners(locale),
     getCollections(locale),
   ]);
-  // As coleções do designer em cartões, com a arte ou a capa de cada uma (01/12/2026: só o nome num botão pequeno).
+  // As coleções do designer em cartões, logo abaixo da bio, ao lado do retrato (01/12/2026: antes, só o nome num
+  // botão pequeno).
   const collectionCards = designer.collections
     .map((ref) => allCollections.find((collection) => collection.id === ref.id))
     .filter((collection): collection is NonNullable<typeof collection> => Boolean(collection));
@@ -120,20 +121,20 @@ export default async function DesignerPage({ params }: Props) {
                 ))}
               </ul>
             ) : null}
+            {collectionCards.length > 0 ? (
+              <section className="designer-collections" aria-labelledby="designer-collections">
+                <h2 id="designer-collections" className="section-title">
+                  {t('collections')}
+                </h2>
+                <div className="designer-collections__grid">
+                  {collectionCards.map((collection) => (
+                    <CollectionTile key={collection.id} collection={collection} />
+                  ))}
+                </div>
+              </section>
+            ) : null}
           </div>
         </div>
-        {collectionCards.length > 0 ? (
-          <section className="designer-collections block" aria-labelledby="designer-collections">
-            <h2 id="designer-collections" className="section-title">
-              {t('collections')}
-            </h2>
-            <div className="designer-collections__grid">
-              {collectionCards.map((collection) => (
-                <CollectionTile key={collection.id} collection={collection} />
-              ))}
-            </div>
-          </section>
-        ) : null}
         <FileDownloads
           files={designer.files}
           title={t('downloads')}
