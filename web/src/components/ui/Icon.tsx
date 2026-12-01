@@ -106,6 +106,21 @@ const PATHS = {
   ),
   pause: <path d="M9 5v14M15 5v14" />,
   play: <path d="M7 5v14l11-7Z" />,
+  // Som do player de vídeo (Tabler Icons, volume e volume-off, MIT).
+  volume: (
+    <>
+      <path d="M15 8a5 5 0 0 1 0 8M17.7 5a9 9 0 0 1 0 14" />
+      <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" />
+    </>
+  ),
+  muted: (
+    <>
+      <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" />
+      <path d="M16 10l4 4m0 -4l-4 4" />
+    </>
+  ),
+  // Sair da tela cheia (Tabler Icons, arrows-minimize, MIT).
+  shrink: <path d="M5 9h4v-4M3 3l6 6M5 15h4v4M3 21l6 -6M19 9h-4v-4M15 9l6 -6M19 15h-4v4M15 15l6 6" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof PATHS;

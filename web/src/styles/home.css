@@ -115,24 +115,19 @@ body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero
 }
 
 /*
-  Sombra só onde há texto: um halo escuro e suave atrás do título e um véu embaixo (a linha de rolar). O véu do alto,
-  para o cabeçalho transparente, é do próprio cabeçalho (chrome.css). A foto continua clara no resto.
+  Só um véu leve embaixo, para a linha de rolar. O halo escuro do meio saiu junto com o título do banner (retorno de
+  01/12/2026: o banner já não tem texto por cima). O véu do alto, para o cabeçalho transparente, é do próprio cabeçalho
+  (chrome.css).
 */
 .hero--photo::after {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(
-      ellipse 46% 34% at 50% 50%,
-      color-mix(in srgb, var(--hero-shade) 58%, transparent),
-      var(--hero-shade-clear)
-    ),
-    linear-gradient(
-      to bottom,
-      var(--hero-shade-clear) 76%,
-      color-mix(in srgb, var(--hero-shade) 40%, transparent)
-    );
+  background: linear-gradient(
+    to bottom,
+    var(--hero-shade-clear) 76%,
+    color-mix(in srgb, var(--hero-shade) 40%, transparent)
+  );
   pointer-events: none;
 }
 
