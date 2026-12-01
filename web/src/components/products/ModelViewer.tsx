@@ -76,10 +76,12 @@ export function ModelViewer({ slug, alt }: { slug: string; alt: string }) {
         />
       ) : null}
       {status === 'loading' ? (
-        // Faixa de carregamento no lugar do texto (microinteração 12f, motion.css); o texto fica para o leitor de tela.
-        <p className="stage-3d__status skeleton" role="status">
-          <span className="visually-hidden">{t('modelLoading')}</span>
-        </p>
+        // Aviso no meio do palco, com uma linha curta que anda (retorno de 01/12/2026: a faixa de carregamento no palco
+        // inteiro parecia a página com dois tons, sem dizer que o 3D estava vindo).
+        <div className="stage-3d__status" role="status">
+          <span className="stage-3d__loader" aria-hidden="true" />
+          <p className="meta">{t('modelLoading')}</p>
+        </div>
       ) : null}
       {status === 'error' ? (
         <div className="stage-3d__status" role="alert">
