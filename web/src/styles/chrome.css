@@ -224,7 +224,10 @@ body:has(.hero--full) #conteudo {
   top: 100%;
   left: 0;
   right: 0;
-  background: var(--paper);
+  /* O mesmo vidro fosco do cabeçalho ao rolar (01/12/2026): o menu aberto deixa a página desfocada atrás. */
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--line);
 }
 
@@ -378,40 +381,22 @@ body:has(.hero--full) #conteudo {
 }
 
 /*
-  Computador (revisão v3 da Franccino, 01/12/2026): com mais de 9 títulos, o menu passava da tela em alguns navegadores
-  e cortava o PT/EN e a lista. A busca, o idioma e a sacola sobem para uma linha fina em cima, à direita; os títulos
-  ficam na linha de baixo, encostados à direita; a logo ocupa as duas linhas. A altura do cabeçalho (`--header`) cresce
-  junto, em tokens.css.
+  Uma linha só (retorno de 01/12/2026: as duas linhas ficaram ruins). Para os 9 títulos, a busca, o idioma e a sacola
+  caberem sem passar da tela, o vão e o espaçamento das letras diminuem nas telas menores; abaixo de 1240 px, o menu
+  recolhe.
 */
-@media (min-width: 1181px) {
+@media (min-width: 1240px) and (max-width: 1439px) {
   .site-header__bar {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: 44px minmax(0, 1fr);
-    column-gap: var(--space-7);
-    row-gap: 0;
+    gap: var(--space-4);
   }
 
-  .site-header__bar > .wordmark {
-    grid-row: 1 / 3;
+  .nav {
+    gap: clamp(var(--space-2), 1vw, var(--space-4));
+    letter-spacing: 0.06em;
   }
 
-  .site-header__bar > .nav {
-    grid-column: 2;
-    grid-row: 2;
-    justify-content: flex-end;
-  }
-
-  .site-header__bar > .tools {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-    gap: var(--space-2);
-  }
-
-  .site-header__bar > .tools > a,
-  .site-header__bar > .tools > button,
-  .site-header__bar > .tools .header-search > button {
-    min-height: 40px;
+  .tools {
+    gap: var(--space-1);
   }
 }
 
@@ -527,7 +512,7 @@ body:has(.hero--full) #conteudo {
   display: none;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1239px) {
   .nav {
     display: none;
   }
@@ -672,7 +657,7 @@ body:has(.hero--full) #conteudo {
   display: none;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1239px) {
   .tools > .header-social {
     display: none;
   }

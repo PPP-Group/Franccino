@@ -2146,3 +2146,17 @@ Branch `feat/revisao-v3`, saída da `develop`.
 - **Pendente:** foto da Área interna (o link do OneDrive pede login); Casoca só no rodapé ou também em outro lugar (a
   Franccino ainda vai decidir; hoje fica só no rodapé). Levantamento das peças que faltam (Drive e site antigo) em
   andamento numa sessão separada.
+
+## 50. 01/12/2026 (noite): ajustes depois da revisão v3
+
+Branch `fix/revisao-v3-ajustes`, saída da `develop`.
+
+- **Cabeçalho de volta a uma linha** (as duas linhas ficaram ruins): 72 px, espaços menores entre 1240 e 1439 px, e o
+  menu recolhe abaixo de 1240 px (`COLLAPSED_NAV_QUERY`). Conferido de 1240 a 1920 px sem sobreposição.
+- **Coleções abre no hover**, como Produtos; o clique leva à página. O painel aberto tem o vidro fosco do cabeçalho.
+- **Cantos arredondados de volta** nas fotos dos designers e do Corporativo; o traço de rolagem do banner com 2 px de
+  raio.
+- **Rodapé:** "Casoca" escrito ao lado da marca.
+- **Home:** sem a linha fina entre a faixa da Fábrica e o rodapé.
+- **Página da peça com o 3D aberto:** na volta, a esteira reaparece para a foto do centro encolher até o card.
+- **Capa da Área interna:** a foto enviada pelo Pedro Ivo entrou pela importação (o arquivo tem 1600 px).

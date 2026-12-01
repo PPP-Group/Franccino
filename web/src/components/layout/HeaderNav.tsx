@@ -17,8 +17,8 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { activeNavKey, NAV_ITEMS } from './nav';
 import { QuoteListLink } from './QuoteListLink';
 
-// Mesmo corte do menu recolhido em `styles/chrome.css` (`@media (max-width: 1180px)`).
-const COLLAPSED_NAV_QUERY = '(max-width: 1180px)';
+// Mesmo corte do menu recolhido em `styles/chrome.css` (`@media (max-width: 1239px)`).
+const COLLAPSED_NAV_QUERY = '(max-width: 1239px)';
 
 function isMenuKey(key: string): key is NavMenuKey {
   return key === 'products' || key === 'indoor' || key === 'outdoor' || key === 'collections';
@@ -388,25 +388,32 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
             );
           }
           return (
-            // Coleções também abre só no clique, como Produtos (pedido de 01/12/2026: o hover não abre os painéis).
-            // O nome é um botão; "Ver todas as coleções" fica dentro do painel.
+            // Coleções como Produtos (revisão v3, 01/12/2026): abre ao passar o mouse e o clique leva à página das
+            // coleções; no menu recolhido, o toque abre a lista (com "Ver todas as coleções").
             <div
               key={area}
               className={expanded ? 'nav-area nav-area--click is-open' : 'nav-area nav-area--click'}
+              onPointerEnter={(event) => hoverOpen(area, event)}
+              onPointerLeave={hoverLeave}
             >
-              <button
-                type="button"
+              <Link
+                href={item.href}
                 className="nav-area__trigger"
                 data-panel-trigger={area}
                 data-active={area === active ? 'true' : undefined}
                 aria-expanded={expanded}
                 aria-controls={panelId}
                 onKeyDown={(event) => keyDownTrigger(area, event)}
-                onClick={() => clickTrigger(area)}
+                onClick={(event) => {
+                  if (window.matchMedia(COLLAPSED_NAV_QUERY).matches) {
+                    event.preventDefault();
+                    clickTrigger(area);
+                  }
+                }}
               >
                 {nav(area)}
                 <Icon name="chevron" />
-              </button>
+              </Link>
               <div id={panelId} className="nav-panel" hidden={!expanded}>
                 <div className="wrap nav-panel__inner">
                   <Link

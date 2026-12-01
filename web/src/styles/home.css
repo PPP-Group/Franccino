@@ -1227,7 +1227,8 @@ body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero
 .factory-band__link::after {
   content: '';
   position: absolute;
-  inset: 0;
+  /* Passa 2 px da faixa (cortada pelo clip-path dela): sem a linha fina de foto sem véu antes do rodapé (01/12/2026). */
+  inset: 0 0 -2px;
   background: linear-gradient(
     to top,
     var(--hero-shade),
