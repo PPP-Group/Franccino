@@ -103,6 +103,10 @@ class ApiConnections extends Page implements HasTable
                 ->modalHeading('Criar chave da API')
                 ->modalDescription('O segredo aparece uma vez só, logo depois de criar. Dê só as permissões que a integração precisa.')
                 ->modalSubmitActionLabel('Criar')
+                // A janela tem 16 áreas de permissão e passava da altura da tela, com o "Criar" fora de vista
+                // (retorno de 01/12/2026): o rodapé fica preso embaixo e as permissões por área começam fechadas.
+                ->stickyModalHeader()
+                ->stickyModalFooter()
                 ->schema([
                     TextInput::make('name')
                         ->label('Nome')
@@ -123,7 +127,9 @@ class ApiConnections extends Page implements HasTable
                         ->default('')
                         ->native(false)
                         ->helperText('Liberar tudo dá à chave o mesmo alcance de um administrador nas áreas da API.'),
-                    Section::make('Permissões por área')->schema($areaFields)->columns(2)->collapsible(),
+                    Section::make('Permissões por área')
+                        ->description('Só quando o atalho acima estiver em "Escolher área por área".')
+                        ->schema($areaFields)->columns(2)->collapsible()->collapsed(),
                 ])
                 ->action(function (array $data): void {
                     $this->createKey($data);
