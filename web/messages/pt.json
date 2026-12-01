@@ -500,6 +500,7 @@
       "allFormats": "Todos os tipos",
       "formatOption": "{name} · {count, plural, one {# peça} other {# peças}}"
     },
+    "viewLabel": "Visualizar {title} no navegador",
     "linkLabel": "Baixar {title} ({format})",
     "formatAndSize": "{format} · {size}",
     "failed": "Não foi possível gerar o link no momento. Por favor, tente novamente.",
@@ -534,6 +535,7 @@
       "lead": "Os catálogos das coleções e das linhas, para baixar.",
       "short": "Os catálogos das coleções e das linhas, em PDF.",
       "empty": "Os catálogos estarão aqui em breve.",
+      "view": "Visualizar",
       "download": "Baixar"
     },
     "finishes": {

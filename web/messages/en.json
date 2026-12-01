@@ -500,6 +500,7 @@
       "allFormats": "All types",
       "formatOption": "{name} · {count, plural, one {# piece} other {# pieces}}"
     },
+    "viewLabel": "View {title} in the browser",
     "linkLabel": "Download {title} ({format})",
     "formatAndSize": "{format} · {size}",
     "failed": "We could not generate the link at this time. Please try again.",
@@ -534,6 +535,7 @@
       "lead": "Catalogs of our collections and lines, to download.",
       "short": "Catalogs of our collections and lines, in PDF.",
       "empty": "Catalogs will be available here soon.",
+      "view": "View",
       "download": "Download"
     },
     "finishes": {

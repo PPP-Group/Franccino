@@ -403,6 +403,9 @@ inexistente, `404`.
 `{ "lead_token": "<token de POST /download-leads>" }`. Sem token válido: `422` (`errors.lead_token`), e o site abre o
 cadastro. Gera URL temporária (10 minutos) para o arquivo e grava `download_logs` com quem baixou (`download_lead_id`).
 `201 { "data": { "url": "...", "expires_at": "..." } }`. Vale para arquivos de peça, designer ou lançamento.
+Com `"inline": true` num PDF (2026-12-01, para ler o catálogo antes de baixar), a URL é a rota assinada
+`GET /downloads/{file}/view`, que abre o PDF no navegador (`Content-Disposition: inline`); sem assinatura válida, `403`.
+Em arquivo que não é PDF, `inline` é ignorado.
 Arquivo inexistente, não publicado, ou cujo dono (peça, designer ou lançamento) não está publicado: `404`.
 Limite: 30 por minuto por IP.
 

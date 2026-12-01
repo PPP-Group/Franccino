@@ -2683,3 +2683,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Visualizar e Baixar lado a lado no cartão do catálogo (01/12/2026). */
+.catalog-file__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}

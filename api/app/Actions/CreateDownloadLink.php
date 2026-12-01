@@ -9,6 +9,7 @@ use App\Support\ContentLocale;
 use App\Support\IpHasher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 /**
@@ -27,9 +28,13 @@ class CreateDownloadLink
         // On R2 the file downloads with the name it had when it was uploaded, not the internal one. The local disk
         // (preview) ignores the option and keeps the internal name.
         $name = str_replace(['"', '\\'], '', (string) ($file->original_name ?: basename($file->path)));
-        $url = Storage::disk($file->disk)->temporaryUrl($file->path, $expiresAt, [
-            'ResponseContentDisposition' => 'attachment; filename="'.$name.'"',
-        ]);
+        // `inline` (catálogos, 01/12/2026): o PDF abre no navegador para ler antes de baixar, por uma rota assinada
+        // da API (no disco local, o link temporário do Laravel serve o arquivo numa página isolada que não mostra PDF).
+        $url = $request->boolean('inline') && self::isPdf($file)
+            ? URL::temporarySignedRoute('api.v1.downloads.view', $expiresAt, ['file' => $file->id])
+            : Storage::disk($file->disk)->temporaryUrl($file->path, $expiresAt, [
+                'ResponseContentDisposition' => 'attachment; filename="'.$name.'"',
+            ]);
 
         DownloadLog::create([
             'product_file_id' => $file->id,
@@ -45,6 +50,11 @@ class CreateDownloadLink
             'url' => $url,
             'expires_at' => $expiresAt->toIso8601String(),
         ];
+    }
+
+    public static function isPdf(ProductFile $file): bool
+    {
+        return strtolower(pathinfo((string) ($file->original_name ?: $file->path), PATHINFO_EXTENSION)) === 'pdf';
     }
 
     private function truncate(?string $value): ?string

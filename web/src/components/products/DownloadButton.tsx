@@ -17,11 +17,14 @@ export function DownloadButton({
   file,
   variant = 'card',
   label,
+  mode = 'download',
 }: {
   file: DownloadFile;
   /** `program`: botão com o nome do programa (SketchUp, AutoCAD), na seção "Integre ao seu projeto". */
   variant?: 'card' | 'link' | 'program';
   label?: string;
+  /** `view`: abre o PDF no navegador para ler antes de baixar (catálogos, 01/12/2026); o cadastro vale do mesmo jeito. */
+  mode?: 'download' | 'view';
 }) {
   const t = useTranslations('downloads');
   const locale = useLocale() as Locale;
@@ -32,19 +35,26 @@ export function DownloadButton({
   function handleClick() {
     const token = readLeadToken();
     if (token) {
-      void download(token);
+      // A aba nova abre no próprio clique (o navegador bloqueia janela aberta depois de esperar a API).
+      void download(token, mode === 'view' ? window.open('', '_blank') : null);
     } else {
       setAsking(true);
     }
   }
 
-  async function download(token: string) {
+  async function download(token: string, tab: Window | null = null) {
     setState('loading');
     try {
-      const { url } = await requestDownloadLink(file.id, token);
+      const { url } = await requestDownloadLink(file.id, token, { inline: mode === 'view' });
       setState('idle');
+      if (mode === 'view') {
+        if (tab) tab.location.href = url;
+        else window.open(url, '_blank', 'noopener');
+        return;
+      }
       window.location.assign(url);
     } catch (error) {
+      tab?.close();
       if (error instanceof ApiError && error.status === 422) {
         // Cadastro vencido (apagado pela retenção): pede de novo.
         clearLeadToken();
@@ -89,9 +99,13 @@ export function DownloadButton({
           onClick={handleClick}
           disabled={busy}
           aria-busy={busy}
-          aria-label={t('linkLabel', { title: file.title, format: file.format })}
+          aria-label={
+            mode === 'view'
+              ? t('viewLabel', { title: file.title })
+              : t('linkLabel', { title: file.title, format: file.format })
+          }
         >
-          {file.format}
+          {label ?? file.format}
         </button>
         {dialog}
         {message ? (
