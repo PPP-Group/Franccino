@@ -356,6 +356,10 @@ return [
             'exception_body' => 'Em :path: :message (:where). Avise a equipe técnica. O mesmo erro na próxima hora não gera outro aviso.',
             'site_down_title' => 'O site está fora do ar',
             'site_down_body' => ':url não respondeu nas duas últimas checagens (10 minutos). Avise a equipe técnica.',
+            'backup_failed_title' => 'O backup de hoje falhou',
+            'backup_failed_body' => 'A cópia do banco não passou na conferência (:reason). Avise a equipe técnica.',
+            'backup_late_title' => 'O backup está atrasado',
+            'backup_late_body' => 'O último backup conferido foi há mais de 27 horas (:when). Avise a equipe técnica.',
         ],
         'status' => [
             'heading' => 'Saúde do site',

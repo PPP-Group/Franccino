@@ -2099,3 +2099,25 @@ Branch `claude/ajustes-01-12`, saída da `develop`.
 - Banner da página Produtos: só no OneDrive (pede login); pedir no Google Drive.
 - Peças novas com foto (reunião de 27/11): a planilha não está no Drive compartilhado.
 - Capa de costas do Sofá Royale e pontos errados nas fotos (lista do Matheus); foto de Lançamentos (Matheus).
+
+## 38. 01/12/2026: segurança e desempenho, lote 1 (decisões do VTX Tap aplicadas aqui)
+
+O Pedro trouxe as decisões de segurança e desempenho do VTX Tap; o estado de cada item, traduzido para esta stack, está
+em `docs/seguranca-e-desempenho.md`. O lote 1:
+
+- **IP do visitante forjável (achado com prova no preview):** com `TRUSTED_PROXIES=*` o Laravel confiava em 0.0.0.0/0
+  e o IP era o primeiro item do X-Forwarded-For, escrito pelo visitante: cada pedido com um cabeçalho inventado contava
+  como outro visitante e o limite por IP não valia. `App\Support\TrustedProxies`: redes internas sempre, mais os proxies
+  listados; `ClientIpTest`.
+- **Teto por dia** nos formulários públicos (60) e nos downloads (600) por IP, além do limite por minuto.
+- **Índice em toda chave estrangeira:** 32 faltavam no SQLite do preview (categoria, área, designer, linha das peças...).
+  Migração `2026_12_01_100000` e `ForeignKeyIndexTest`.
+- **Cache vencido limpo todo dia** (`limpar-cache-vencido`): as chaves do limite por IP ficavam para sempre na tabela.
+- **Backup conferido como restauração** (`integrity_check`, as mesmas tabelas, cada tabela lida) e alerta no sino se
+  falhar ou se passar de 27 horas sem um backup conferido.
+- **Upload pela API de gestão conferido pelo conteúdo** (primeiros bytes), não só pela extensão.
+- **Portão de segurança** (`scripts/security-gate.mjs`, `pnpm check:security`, CI `security`): segredos e arquivos
+  proibidos nos arquivos e no histórico (nenhum achado), cabeçalhos, CSP e código perigoso.
+- **Modelo de PR** com as revisões de segurança e de desempenho; **plano de incidentes** (`docs/plano-de-incidentes.md`).
+- Pendente com o dono: encarregado de dados, backup fora do servidor em produção, 2FA e proteção de branch nas contas,
+  código recente para ações sensíveis no painel. Lote 2: medidas de desempenho e o orçamento no CI.

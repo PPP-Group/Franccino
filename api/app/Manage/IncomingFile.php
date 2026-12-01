@@ -54,8 +54,32 @@ final class IncomingFile
         if ($limits['extensions'] !== null && ! in_array($file->extension, $limits['extensions'], true)) {
             throw ApiProblem::invalid('O arquivo tem de ser '.self::KINDS[$kind]['label'].' (veio .'.$file->extension.').');
         }
+        if (! self::contentMatches($file->path, $kind)) {
+            throw ApiProblem::invalid('O conteúdo do arquivo não é '.self::KINDS[$kind]['label'].' (a extensão não basta).');
+        }
 
         return $file;
+    }
+
+    /**
+     * O tipo pelo conteúdo, não pela extensão (docs/seguranca-e-desempenho.md, "Upload"): os primeiros bytes de cada
+     * formato. Um texto ou um executável renomeado para .jpg é recusado antes de chegar à biblioteca de mídia.
+     */
+    public static function contentMatches(string $path, string $kind): bool
+    {
+        $head = (string) @file_get_contents($path, false, null, 0, 16);
+        $jpeg = str_starts_with($head, "\xFF\xD8\xFF");
+        $png = str_starts_with($head, "\x89PNG\r\n\x1A\n");
+        $webp = str_starts_with($head, 'RIFF') && substr($head, 8, 4) === 'WEBP';
+
+        return match ($kind) {
+            'image' => $jpeg || $png || $webp,
+            'cutout' => $png || $webp,
+            'video' => substr($head, 4, 4) === 'ftyp',
+            'glb' => str_starts_with($head, 'glTF'),
+            'pdf' => str_starts_with($head, '%PDF-'),
+            default => true,
+        };
     }
 
     /** @return array{extensions: list<string>|null, max_bytes: int} */

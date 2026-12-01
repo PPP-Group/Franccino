@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Support\PanelAlerts;
+use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -41,9 +43,24 @@ class Backup extends Command
 
         // VACUUM INTO writes a consistent copy while the panel and the queue keep using the database. Its own connection
         // to the file: it can't run inside a transaction of the app's connection.
-        $pdo = new PDO('sqlite:'.config('database.connections.'.DB::getDefaultConnection().'.database'));
+        $source = (string) config('database.connections.'.DB::getDefaultConnection().'.database');
+        $pdo = new PDO('sqlite:'.$source);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->prepare('VACUUM INTO ?')->execute([$database]);
+
+        // Backup que nunca foi restaurado não conta (docs/seguranca-e-desempenho.md, "Backup"): a cópia é aberta como
+        // um banco novo, passa pela conferência do SQLite e cada tabela é lida até o fim.
+        $problem = self::verify($database, $source);
+        if ($problem !== null) {
+            File::delete($database);
+            PanelAlerts::send('backup-failed', __('guides.dashboard.alerts.backup_failed_title'), __('guides.dashboard.alerts.backup_failed_body', [
+                'reason' => $problem,
+            ]));
+            $this->error("A cópia não passou na conferência: {$problem}");
+
+            return self::FAILURE;
+        }
+        File::put(self::marker(), (string) now()->getTimestamp());
 
         if (! $this->option('with-files')) {
             $this->prune($dir, 'database-*.sqlite', (int) config('franccino.backups.keep_database'));
@@ -72,6 +89,59 @@ class Backup extends Command
         $this->info("Backup com arquivos: {$zipPath}");
 
         return self::SUCCESS;
+    }
+
+    /**
+     * A cópia abre como banco, passa no `integrity_check`, tem as mesmas tabelas do banco de origem e cada uma é lida até o
+     * fim. Devolve o problema, ou null.
+     */
+    public static function verify(string $path, string $source): ?string
+    {
+        try {
+            $copy = new PDO('sqlite:'.$path);
+            $copy->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $check = (string) $copy->query('PRAGMA integrity_check')->fetchColumn();
+            if ($check !== 'ok') {
+                return 'integrity_check: '.Str::limit($check, 80);
+            }
+            $tables = fn (PDO $pdo) => collect($pdo->query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")->fetchAll(PDO::FETCH_COLUMN))->sort()->values();
+            $original = new PDO('sqlite:'.$source);
+            $expected = $tables($original);
+            $found = $tables($copy);
+            $missing = $expected->diff($found);
+            if ($missing->isNotEmpty()) {
+                return 'faltam as tabelas '.$missing->implode(', ');
+            }
+            foreach ($found as $table) {
+                $copy->query('SELECT COUNT(*) FROM "'.str_replace('"', '""', (string) $table).'"')->fetchColumn();
+            }
+        } catch (\Throwable $exception) {
+            return Str::limit($exception->getMessage(), 120);
+        }
+
+        return null;
+    }
+
+    /** Quando foi o último backup conferido, se já passou de 27 horas; null quando está em dia (ou o banco não é SQLite). */
+    public static function lateSince(): ?string
+    {
+        if (DB::getDriverName() !== 'sqlite') {
+            return null;
+        }
+        $last = File::exists(self::marker()) ? (int) File::get(self::marker()) : null;
+        // Antes da primeira conferência: vale a cópia mais nova que já existe (sem cópia nenhuma, é um banco novo).
+        $last ??= collect(File::glob(storage_path('app/backups').'/database-*.sqlite'))->map(fn (string $path) => File::lastModified($path))->max();
+        if ($last === null) {
+            return null;
+        }
+        $when = CarbonImmutable::createFromTimestamp($last);
+
+        return $when->lt(now()->subHours(27)) ? $when->timezone(config('app.timezone'))->format('d/m/Y H:i') : null;
+    }
+
+    private static function marker(): string
+    {
+        return storage_path('app/backups/.last-verified');
     }
 
     private function prune(string $dir, string $pattern, int $keep): void
