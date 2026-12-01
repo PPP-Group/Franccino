@@ -223,9 +223,7 @@ input[type='radio']::before,
 .store-map__pin::after,
 .list-count,
 .player__seek::-webkit-slider-thumb,
-.player__seek::-moz-range-thumb,
-.hero__scroll,
-.hero__scroll::after {
+.player__seek::-moz-range-thumb {
   border-radius: var(--radius-round);
 }
 
@@ -237,6 +235,9 @@ input[type='radio']::before,
 /* ---------- retos: encostam na borda da tela ---------- */
 .hero,
 .hero__img,
+.factory-band,
+.factory-band__link,
+.factory-band__link::after,
 .page-banner,
 .page-banner-art,
 .page-banner__img,
@@ -257,30 +258,6 @@ input[type='radio']::before,
 .editorial--gallery,
 .editorial--timeline,
 .gallery__stage.strip {
-  border-radius: 0;
-}
-
-/*
-  Fotos dos designers e do Corporativo com quinas retas (revisão v3 da Franccino, 01/12/2026: o arredondado era para
-  botões, linhas e o que se clica; nessas seções a foto fica quadrada). Vale para a moldura e a foto dentro dela.
-*/
-:is(
-  .tile--portrait .tile__media,
-  .designer__photo,
-  .designer-portraits__photo,
-  .designer-strip img,
-  .designer-strip__pieces img,
-  .project-row__media,
-  .mosaic__link
-),
-:is(
-    .tile--portrait .tile__media,
-    .designer__photo,
-    .designer-portraits__photo,
-    .project-row__media,
-    .mosaic__link
-  )
-  :is(picture, img, video) {
   border-radius: 0;
 }
 
@@ -308,4 +285,13 @@ input[type='radio']::before,
 .buy__links,
 section.block {
   border-radius: 0;
+}
+
+/*
+  Linha de rolar do banner da home (2 px): pontas redondas. Com o círculo (50%) o raio vertical virava metade da altura e
+  a linha afinava nas pontas; 2 px de raio numa linha de 2 px dão a ponta de cápsula (retorno de 01/12/2026).
+*/
+.hero__scroll,
+.hero__scroll::after {
+  border-radius: var(--radius-inner);
 }

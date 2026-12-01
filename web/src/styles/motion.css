@@ -531,6 +531,11 @@ html[data-img-fade]:active-view-transition img[data-img]:not([data-loaded]) {
   display: none;
 }
 
+/* Na esteira de fotos, o 3D esconde a faixa inteira: ela volta para a foto do centro encolher (retorno de 01/12/2026). */
+:root[data-morph-leaving] .gallery__stage.strip.is-3d .strip__track {
+  visibility: visible;
+}
+
 /*
   Na volta, a página reaparece como estava: os blocos que aparecem ao rolar (ideia 04) já vêm à vista, sem animar
   (`data-reveal-instant`, posto por dois quadros pelo controle da navegação).
@@ -633,7 +638,7 @@ html[data-img-fade]:active-view-transition img[data-img]:not([data-loaded]) {
   (`allow-discrete` deixa animar o `hidden`). Navegador sem suporte abre e fecha na hora.
 */
 @media (prefers-reduced-motion: no-preference) {
-  @media (min-width: 1181px) {
+  @media (min-width: 1240px) {
     .nav-panel {
       transition:
         opacity var(--t-base) var(--ease-out),
