@@ -35,20 +35,14 @@ export function QuoteListLink() {
   const pulsing = pulse > 0 ? '' : undefined;
   return (
     <Link href="/quote-list" aria-label={t('quoteList', { count })}>
+      {/* Só a sacola, com a contagem presa a ela (revisão v3 da Franccino, 01/12/2026); sem o texto "Lista de desejos". */}
       <span key={`icon-${pulse}`} className="list-icon" data-pulse={pulsing} data-quote-target="">
         <Icon name="bag" />
-      </span>
-      <span className="label-optional" aria-hidden="true">
-        {t('quoteListShort')}
-      </span>
-      <span
-        key={`count-${pulse}`}
-        className="list-count num"
-        data-empty={count === 0}
-        data-pulse={pulsing}
-        aria-hidden="true"
-      >
-        {count}
+        {count > 0 ? (
+          <span key={`count-${pulse}`} className="list-count num" data-pulse={pulsing} aria-hidden="true">
+            {count}
+          </span>
+        ) : null}
       </span>
     </Link>
   );

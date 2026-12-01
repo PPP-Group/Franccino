@@ -1,7 +1,13 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type KeyboardEvent as ReactKeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { RowPeek, type RowPeekItem } from '@/components/catalog/RowPeek';
 import { Icon } from '@/components/ui/Icon';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -57,18 +63,7 @@ function entryHref(menu: NavMenuKey, slug: string) {
   return categoryHref(menu, slug);
 }
 
-export function HeaderNav({
-  menus,
-  tabImages,
-  social = null,
-  socialInMenu = null,
-}: {
-  menus: NavMenus;
-  tabImages: NavTabImages;
-  /** Instagram e Pinterest (HeaderSocial): na barra no computador e no fim do menu aberto no celular. */
-  social?: ReactNode;
-  socialInMenu?: ReactNode;
-}) {
+export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: NavTabImages }) {
   const t = useTranslations('header');
   const nav = useTranslations('nav');
   const pathname = usePathname();
@@ -154,7 +149,7 @@ export function HeaderNav({
         return;
       }
       if (panel) {
-        const trigger = navRef.current?.querySelector<HTMLButtonElement>(`[data-panel-trigger="${panel}"]`);
+        const trigger = navRef.current?.querySelector<HTMLElement>(`[data-panel-trigger="${panel}"]`);
         pinned.current = false;
         setPanel(null);
         trigger?.focus();
@@ -228,6 +223,27 @@ export function HeaderNav({
     };
   }, [open]);
 
+  // Produtos no computador (revisão v3 da Franccino, 01/12/2026): o painel abre ao passar o mouse e fecha um instante
+  // depois de o mouse sair; o clique no nome leva a todos os produtos. No menu recolhido (toque), o toque abre o painel,
+  // que tem "Ver todos os produtos".
+  function hoverOpen(key: NavMenuKey, event: ReactPointerEvent) {
+    if (event.pointerType !== 'mouse' || window.matchMedia(COLLAPSED_NAV_QUERY).matches) {
+      return;
+    }
+    cancelClose();
+    cancelOpen();
+    openTimer.current = window.setTimeout(() => setPanel(key), 120);
+  }
+
+  function hoverLeave(event: ReactPointerEvent) {
+    if (event.pointerType !== 'mouse' || pinned.current) {
+      return;
+    }
+    cancelOpen();
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setPanel(null), 220);
+  }
+
   // Clique no nome: abre o painel; no painel aberto, fecha.
   function clickTrigger(key: NavMenuKey) {
     cancelClose();
@@ -284,20 +300,28 @@ export function HeaderNav({
               <div
                 key={area}
                 className={expanded ? 'nav-area nav-area--click is-open' : 'nav-area nav-area--click'}
+                onPointerEnter={(event) => hoverOpen(area, event)}
+                onPointerLeave={hoverLeave}
               >
-                <button
-                  type="button"
+                <Link
+                  href="/products"
                   className="nav-area__trigger"
                   data-panel-trigger={area}
                   data-active={area === active ? 'true' : undefined}
                   aria-expanded={expanded}
                   aria-controls={panelId}
                   onKeyDown={(event) => keyDownTrigger(area, event)}
-                  onClick={() => clickTrigger(area)}
+                  onClick={(event) => {
+                    // No menu recolhido o toque abre a lista de categorias; no computador o link segue para Produtos.
+                    if (window.matchMedia(COLLAPSED_NAV_QUERY).matches) {
+                      event.preventDefault();
+                      clickTrigger(area);
+                    }
+                  }}
                 >
                   {nav(area)}
                   <Icon name="chevron" />
-                </button>
+                </Link>
                 <div id={panelId} className="nav-panel" hidden={!expanded}>
                   <div className="wrap nav-panel__inner nav-panel__areas">
                     {PRODUCT_AREAS.filter((line) => menus[line].length > 0).map((line) => (
@@ -424,10 +448,8 @@ export function HeaderNav({
         <div className="nav__lang">
           <LanguageSwitcher />
         </div>
-        {socialInMenu}
       </nav>
       <div className="tools">
-        {social}
         <HeaderSearch />
         <LanguageSwitcher />
         <QuoteListLink />

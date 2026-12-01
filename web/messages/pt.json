@@ -87,7 +87,7 @@
     "listFull": "A lista atingiu o limite de 50 itens. Envie esta solicitação antes de iniciar uma nova.",
     "inList": "Na lista",
     "inListNamed": "{name} está na lista de desejos.",
-    "addShort": "Adicionar à lista de desejos",
+    "addShort": "Adicionar à lista",
     "pendingFinish": "acabamento a definir",
     "viewListCount": "Ver lista ({count})",
     "decrease": "Diminuir",
@@ -239,7 +239,7 @@
     "buyLabel": "Orçamento",
     "pendingHint": "Acabamento a definir: {groups}. Selecione agora ou defina posteriormente com nossa equipe.",
     "quantity": "Quantidade",
-    "addToList": "Adicionar à lista de desejos",
+    "addToList": "Adicionar à lista",
     "updateList": "Atualizar a lista",
     "inList": "Na lista",
     "whatsapp": "WhatsApp",
@@ -998,7 +998,7 @@
     }
   },
   "gallery": {
-    "more": "Ver mais {count, plural, one {# imagem} other {# imagens}}",
+    "more": "Ver mais",
     "less": "Fechar",
     "open": "Ver {count, plural, one {a imagem} other {as # imagens}}",
     "openAt": "Abrir a imagem {index}",

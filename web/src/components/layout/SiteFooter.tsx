@@ -151,15 +151,31 @@ export function SiteFooter({ settings }: { settings: Settings }) {
             ))}
             {socialLinks(settings).map((link) => (
               <li key={link.platform}>
-                <a className="footer-icon-link" href={link.url} rel="noopener noreferrer" target="_blank">
-                  {link.platform === 'instagram' ||
-                  link.platform === 'facebook' ||
-                  link.platform === 'pinterest' ? (
-                    <BrandIcon name={link.platform} size={18} />
-                  ) : null}
-                  {t(`social.${link.platform}`)}
-                  <span className="visually-hidden">{common('opensInNewWindow')}</span>
-                </a>
+                {link.platform === 'casoca' ? (
+                  // Casoca: só a marca deles, sem o nome escrito (revisão v3 da Franccino, 01/12/2026).
+                  <a
+                    className="footer-icon-link footer-icon-link--mark"
+                    href={link.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <CasocaMark />
+                    <span className="visually-hidden">
+                      {t('social.casoca')} {common('opensInNewWindow')}
+                    </span>
+                  </a>
+                ) : (
+                  <a className="footer-icon-link" href={link.url} rel="noopener noreferrer" target="_blank">
+                    {link.platform === 'instagram' ||
+                    link.platform === 'facebook' ||
+                    link.platform === 'pinterest' ||
+                    link.platform === 'linkedin' ? (
+                      <BrandIcon name={link.platform} size={18} />
+                    ) : null}
+                    {t(`social.${link.platform}`)}
+                    <span className="visually-hidden">{common('opensInNewWindow')}</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -167,5 +183,21 @@ export function SiteFooter({ settings }: { settings: Settings }) {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** Marca do Casoca (o arco da logomarca deles), em traço, na cor do texto do rodapé. Decorativa: o nome vai escondido. */
+function CasocaMark() {
+  return (
+    <svg
+      className="icon icon--brand"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M6.5 21V11.5a5.5 5.5 0 0 1 11 0V21" fill="none" stroke="currentColor" strokeWidth="2.6" />
+    </svg>
   );
 }

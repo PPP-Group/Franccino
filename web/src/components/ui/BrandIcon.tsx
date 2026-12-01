@@ -1,6 +1,7 @@
 import {
   IconBrandFacebook,
   IconBrandInstagram,
+  IconBrandLinkedin,
   IconBrandPinterest,
   IconBrandWhatsapp,
 } from '@tabler/icons-react';
@@ -10,6 +11,7 @@ const ICONS = {
   instagram: IconBrandInstagram,
   facebook: IconBrandFacebook,
   pinterest: IconBrandPinterest,
+  linkedin: IconBrandLinkedin,
 } as const;
 
 export type BrandName = keyof typeof ICONS;

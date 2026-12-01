@@ -391,7 +391,8 @@ html[data-img-fade]:active-view-transition img[data-img]:not([data-loaded]) {
   O cabeçalho fica por cima de tudo, também durante a foto que cresce (retorno de 12/11/2026: na volta, com a página
   rolada, a foto passava por cima dele). Com nome próprio ele vira uma camada do movimento, parada, acima das fotos.
 */
-.site-header {
+/* Só durante o movimento: com nome fixo, o navegador não desfocava o que passa atrás do cabeçalho (vidro, 01/12/2026). */
+:root:active-view-transition .site-header {
   view-transition-name: site-header;
 }
 

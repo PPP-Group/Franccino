@@ -146,15 +146,15 @@ export function ProductConfigurator({
           <QuantityStepper value={quantity} onChange={setQuantity} label={t('quantity')} />
           <button
             type="button"
-            className={state === 'added' ? 'btn buy__add is-added' : 'btn buy__add'}
-            title={t(ADD_LABEL[state])}
+            className={state === 'added' ? 'buy__add is-added' : 'buy__add'}
             aria-disabled={state === 'added' ? true : undefined}
             onClick={handleAdd}
           >
+            {/* Texto e sacola, sem caixa em volta (revisão v3 da Franccino, 01/12/2026: o botão cheio parecia loja). */}
             <span className="buy__add-icon add-icon" key={state === 'added' ? 'check' : 'bag'}>
               <Icon name={state === 'added' ? 'check' : 'bag'} />
             </span>
-            <span className="visually-hidden">{t(ADD_LABEL[state])}</span>
+            <span>{t(ADD_LABEL[state])}</span>
           </button>
         </div>
         <p className={feedback?.kind === 'full' ? 'feedback feedback--alert' : 'feedback'} role="status">

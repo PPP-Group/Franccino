@@ -2275,12 +2275,12 @@
   pointer-events: auto;
 }
 
-/* O nome da galeria (ex.: "Peças em produção") em cima das fotos. */
+/* O nome da galeria (ex.: "Peças em produção") em cima das fotos, no tamanho de título de seção (revisão v3, 01/12/2026). */
 .block-gallery > figcaption:first-child {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-5);
   color: var(--ink);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-label);
+  font-size: var(--fs-h3);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
