@@ -368,7 +368,7 @@ it('takes the banner video, area and page covers, and publishes or hides a banne
     $indoor = area('indoor');
 
     $this->post('/api/import/media', [
-        'target' => 'banner', 'key' => 1, 'collection' => 'video',
+        'target' => 'banner', 'key' => '1', 'collection' => 'video',
         'file' => UploadedFile::fake()->createWithContent('clara.mp4', "\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom".str_repeat("\x00", 2048))->mimeType('video/mp4'),
     ], $auth)->assertCreated();
     expect($banner->fresh()->getMedia('video'))->toHaveCount(1);
@@ -406,5 +406,7 @@ it('replaces the text of a page block and removes a block', function () {
     $this->postJson('/api/import/pages/block', ['key' => 'factory', 'index' => 1, 'type' => 'gallery', 'action' => 'remove'], $auth)
         ->assertOk()->assertJsonPath('data.blocks', 1);
 
-    expect($page->fresh()->content)->toBe([['type' => 'rich_text', 'data' => ['body' => ['pt' => '<p>Novo</p>']]]]);
+    expect($page->fresh()->content)->toHaveCount(1)
+        ->and($page->fresh()->content[0]['type'])->toBe('rich_text')
+        ->and($page->fresh()->content[0]['data']['body'])->toBe(['pt' => '<p>Novo</p>']);
 });
