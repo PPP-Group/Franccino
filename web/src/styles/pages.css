@@ -2052,6 +2052,25 @@
   Página da peça: tudo em branco (revisão da Franccino, 18/11/2026: as peças em quadrados brancos sobre o areia não
   ficavam bem); as seções se separam por um fio.
 */
+/* Começa no branco e alterna (página da peça, 01/12/2026, depois da ficha técnica em areia). */
+.tone-stack--from-paper > :nth-child(odd) {
+  background: var(--paper);
+}
+
+.tone-stack--from-paper > :nth-child(even) {
+  background: var(--sand);
+}
+
+/* Nas seções em areia, o fundo branco das fotos das peças some no areia (como no carrossel da home). */
+.tone-stack--from-paper > :nth-child(even) .plate__media,
+.tone-stack--from-paper > :nth-child(even) .plate__media img {
+  background: transparent;
+}
+
+.tone-stack--from-paper > :nth-child(even) .plate__media img {
+  mix-blend-mode: multiply;
+}
+
 .tone-stack--paper > :nth-child(odd),
 .tone-stack--paper > :nth-child(even) {
   background: var(--paper);

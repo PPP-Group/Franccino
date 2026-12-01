@@ -163,7 +163,7 @@ class ProductDetailResource extends ProductCardResource
      * Room photos where this product has a clickable point (`scene_hotspots`), with the published project the photo
      * belongs to: the "a peça em projeto" block of the product page (27/11/2026). The photo is the one the points sit
      * on (`photo_media_id`) or the scene's own photo; the project is the scene's or, for a project photo, its owner.
-     * Photos with a project come first; up to 3.
+     * Photos with a project come first; then the galleries of the piece's collections and projects; up to 5.
      *
      * @return list<array{image: array<string, mixed>, project: array{name: string|null, slug: string|null}|null}>
      */
@@ -199,7 +199,49 @@ class ProductDetailResource extends ProductCardResource
 
         usort($photos, fn (array $a, array $b) => ($a['project'] === null) <=> ($b['project'] === null));
 
-        return array_slice($photos, 0, 3);
+        // Sem fotos com ponto suficientes, as fotos de ambiente das coleções e dos projetos da peça completam o bloco
+        // (01/12/2026: a página ficava vazia entre a ficha e a parte técnica).
+        if (count($photos) < self::AMBIENT_PHOTOS) {
+            $photos = [...$photos, ...$this->relatedAmbient($product, $name, array_keys($seen))];
+        }
+
+        return array_slice($photos, 0, self::AMBIENT_PHOTOS);
+    }
+
+    /** Fotos do bloco "a peça em projeto": a primeira em destaque e as outras em mosaico. */
+    private const AMBIENT_PHOTOS = 5;
+
+    /**
+     * Fotos da galeria das coleções publicadas da peça e dos projetos publicados em que ela entra, na ordem do painel,
+     * sem as que já vieram dos pontos.
+     *
+     * @param  list<int>  $skip
+     * @return list<array{image: array<string, mixed>, project: array{name: string|null, slug: string|null}|null}>
+     */
+    private function relatedAmbient(Product $product, string $name, array $skip): array
+    {
+        $photos = [];
+        foreach ($product->collections()->published()->with('media')->get() as $collection) {
+            foreach ($collection->getMedia('gallery') as $media) {
+                if (! in_array($media->id, $skip, true) && ($image = ImagePresenter::present($media, $name)) !== null) {
+                    $photos[] = ['image' => $image, 'project' => null];
+                    $skip[] = $media->id;
+                }
+            }
+        }
+        foreach ($product->projects()->published()->with('media')->get() as $project) {
+            foreach ($project->getMedia('gallery') as $media) {
+                if (! in_array($media->id, $skip, true) && ($image = ImagePresenter::present($media, $name)) !== null) {
+                    $photos[] = [
+                        'image' => $image,
+                        'project' => ['name' => Localized::value($project, 'title'), 'slug' => Localized::value($project, 'slug')],
+                    ];
+                    $skip[] = $media->id;
+                }
+            }
+        }
+
+        return $photos;
     }
 
     /**

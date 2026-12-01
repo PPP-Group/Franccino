@@ -21,8 +21,8 @@ const wants3dFromUrl = () => new URLSearchParams(window.location.search).get('vi
 /** Largura real do palco (`.product`, 7 de 12 colunas; uma coluna abaixo de 61,25rem; até ~810 px no `--max`). */
 /** Miniaturas: 5 por linha ao lado do painel, 4 no celular. */
 const THUMB_SIZES = '(max-width: 35rem) 24vw, (max-width: 61.25rem) 18vw, 160px';
-/** Vizinhas da esteira: um quarto da largura no computador, a ponta no celular. */
-const PEEK_SIZES = '(max-width: 35rem) 40vw, 30vw';
+/** Cada foto da esteira: metade da tela no computador, quase a tela toda no celular (`--slide-w` em product.css). */
+const STRIP_SIZES = '(max-width: 35rem) 82vw, (max-width: 61.25rem) 64vw, 52vw';
 
 /**
  * Maior largura que a foto tem de verdade (a maior conversão, ou o original). O palco não amplia além dela: as fotos
@@ -64,6 +64,13 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
   const wants3d = useSyncExternalStore(subscribeNoop, wants3dFromUrl, () => false);
   const [chosen, setChosen] = useState<Mode | null>(null);
   const [index, setIndex] = useState(0);
+  // Esteira que dá a volta (01/12/2026, como os carrosséis do site): as fotos vão três vezes na faixa e a da vez fica
+  // na cópia do meio; `pos` é o lugar dela na faixa. Andando para fora da cópia do meio, ao fim do deslize a faixa pula,
+  // sem animação, para o mesmo lugar na cópia do meio.
+  const total = images.length;
+  const looping = strip && total > 1;
+  const [pos, setPos] = useState(total);
+  const [snapping, setSnapping] = useState(false);
   // A foto que está saindo fica por cima e some com um fade quando a nova chega (retorno de 09/11/2026: a troca era de
   // uma vez). A foto de baixo é sempre a mesma `MorphImage`, a da transição de abrir e voltar.
   const [leaving, setLeaving] = useState<{ image: Image; fading: boolean } | null>(null);
@@ -88,8 +95,7 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
    */
   function toggleViewer(opening: boolean) {
     const doc = document as Document & { startViewTransition?: StartViewTransition };
-    const stagePhoto = () =>
-      stageRef.current?.querySelector<HTMLImageElement>('img:not(.gallery__leaving)') ?? null;
+    const stagePhoto = () => stageRef.current?.querySelector<HTMLImageElement>('img.stage-photo') ?? null;
     const viewerPhoto = () =>
       document.querySelector<HTMLImageElement>('dialog.photo-viewer[open] .photo-viewer__img');
     const from = opening ? stagePhoto() : viewerPhoto();
@@ -119,22 +125,44 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
   }
 
   function showImage(next: number) {
-    if (next !== index && current) {
+    if (next !== index && current && !strip) {
       setLeaving({ image: current, fading: false });
     }
     setIndex(next);
+    if (looping) setPos(total + next);
   }
 
   function step(direction: 1 | -1) {
-    showImage(stepIndex(index, direction, images.length));
+    if (looping) {
+      setPos((value) => value + direction);
+      setIndex(stepIndex(index, direction, total));
+    } else {
+      showImage(stepIndex(index, direction, total));
+    }
     setChosen('photo');
   }
+
+  function goToSlot(slot: number) {
+    setPos(slot);
+    setIndex(((slot % total) + total) % total);
+    setChosen('photo');
+  }
+
+  function settle() {
+    if (pos >= total && pos < 2 * total) return;
+    setSnapping(true);
+    setPos(total + (((pos % total) + total) % total));
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => setSnapping(false)));
+  }
+
+  const slots = looping ? [...images, ...images, ...images] : images;
+  const activeSlot = looping ? pos : index;
 
   // Espera a foto nova carregar (até 800 ms) e então apaga a de cima; tira a de cima quando o fade termina.
   const leavingId = leaving?.image.id;
   useEffect(() => {
     if (leavingId === undefined) return undefined;
-    const photo = stageRef.current?.querySelector<HTMLImageElement>('img:not(.gallery__leaving)');
+    const photo = stageRef.current?.querySelector<HTMLImageElement>('img.stage-photo');
     const fade = () => setLeaving((value) => (value ? { ...value, fading: true } : value));
     const timer = window.setTimeout(fade, 800);
     const done = window.setTimeout(() => setLeaving(null), 1400);
@@ -168,27 +196,65 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
       {/* Clicar na foto (fora dos botões) abre a foto em tela cheia; o botão do canto faz o mesmo pelo teclado. */}
       <div
         ref={stageRef}
-        className={mode === '3d' ? 'gallery__stage is-3d' : 'gallery__stage is-zoomable'}
-        style={stageStyle}
+        className={['gallery__stage', strip ? 'strip' : '', mode === '3d' ? 'is-3d' : 'is-zoomable']
+          .filter(Boolean)
+          .join(' ')}
+        style={strip ? undefined : stageStyle}
         onClick={(event) => {
           const target = event.target as Element;
-          if (mode === 'photo' && current && target.tagName === 'IMG' && !target.closest('.gallery__peek'))
-            toggleViewer(true);
+          if (mode === 'photo' && current && target.classList.contains('stage-photo')) toggleViewer(true);
         }}
       >
         {current ? (
           // A foto do palco é sempre a da transição (ideia 10): chega como a foto do card clicado e, na volta, encolhe
           // até o card com a foto que estiver à vista, mesmo que a pessoa tenha trocado de foto (retorno de 09/11/2026).
-          <MorphImage
-            name={productMorphName(slug)}
-            image={current}
-            sizes={STAGE_SIZES}
-            priority
-            fit="contain"
-            hero
-          />
+          strip ? null : (
+            <MorphImage
+              name={productMorphName(slug)}
+              image={current}
+              sizes={STAGE_SIZES}
+              priority
+              fit="contain"
+              hero
+              className="stage-photo"
+            />
+          )
         ) : null}
-        {leaving ? (
+        {strip ? (
+          // Esteira de ponta a ponta (01/12/2026): as fotos lado a lado, a da vez no centro e as outras com o véu branco
+          // dos carrosséis do site; a troca desliza a faixa. Só a foto do centro é a da transição entre páginas.
+          <div
+            className={snapping ? 'strip__track is-snapping' : 'strip__track'}
+            style={{ '--strip-index': activeSlot } as CSSProperties}
+            onTransitionEnd={(event) => {
+              if (event.target === event.currentTarget && event.propertyName === 'transform') settle();
+            }}
+          >
+            {slots.map((item, i) => (
+              <figure
+                key={`${i}-${item.id}`}
+                className={i === activeSlot ? 'strip__slide is-active' : 'strip__slide'}
+                aria-hidden={i === activeSlot ? undefined : true}
+                onClick={i === activeSlot ? undefined : () => (looping ? goToSlot(i) : showImage(i))}
+              >
+                {i === activeSlot ? (
+                  <MorphImage
+                    name={productMorphName(slug)}
+                    image={item}
+                    sizes={STRIP_SIZES}
+                    priority
+                    fit="contain"
+                    hero
+                    className="stage-photo"
+                  />
+                ) : (
+                  <ApiImage image={{ ...item, alt: '' }} sizes={STRIP_SIZES} fade={false} />
+                )}
+              </figure>
+            ))}
+          </div>
+        ) : null}
+        {leaving && !strip ? (
           <ApiImage
             key={`leaving-${leaving.image.id}`}
             image={{ ...leaving.image, alt: '' }}
@@ -196,26 +262,6 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
             fade={false}
             className={leaving.fading ? 'gallery__leaving is-fading' : 'gallery__leaving'}
           />
-        ) : null}
-        {strip && mode === 'photo' && images.length > 1 ? (
-          // As vizinhas, cortadas nas laterais: decorativas (as setas fazem o mesmo pelo teclado e pelo leitor de tela).
-          <>
-            {[-1, 1].map((direction) => {
-              const neighbor = images[stepIndex(index, direction as 1 | -1, images.length)];
-              return neighbor ? (
-                <button
-                  key={direction}
-                  type="button"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className={direction < 0 ? 'gallery__peek is-prev' : 'gallery__peek is-next'}
-                  onClick={() => step(direction as 1 | -1)}
-                >
-                  <ApiImage image={{ ...neighbor, alt: '' }} sizes={PEEK_SIZES} fade={false} />
-                </button>
-              ) : null;
-            })}
-          </>
         ) : null}
         {model && mode === '3d' ? (
           <div className="stage-3d">
