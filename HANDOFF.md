@@ -2167,3 +2167,13 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   papel sólido logo abaixo do campo, num degradê de 128 px, para a lista ficar legível.
 - **Linha de rolar do banner:** 2 px com raio de 50% (`radius.css`): as pontas afinam e se arredondam. Com 3 px ficava
   grossa, e com raio de 2 px a ponta parecia quadrada.
+
+### 50.2 02/12/2026: WhatsApp e foto do menu
+
+- **WhatsApp:** aparece junto com o botão "Topo", não ao abrir a página: na home, depois do banner em tela cheia; nas
+  outras páginas, a partir de 240 px rolados (`lib/ui/use-scrolled-past.ts`, usado pelos dois botões).
+- **Escolha da cidade:** com 6 cidades ou mais, a conversa ganha um campo que procura cidade, estado ou loja (sem acento)
+  e botões por estado (`filterWhatsappCities`, `whatsappStates`).
+- **Foto que flutua no menu do topo (e na busca):** ia parar longe do ponteiro, às vezes abaixo do painel. O vidro
+  (`backdrop-filter`) do painel faz o `position: fixed` da prévia contar a partir do painel, não da janela. O `RowPeek`
+  agora mede onde fica o canto da prévia e desconta.

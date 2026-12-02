@@ -39,3 +39,38 @@ export function whatsappCities(stores: Store[]): WhatsappCity[] {
   }
   return [...byCity.values()].sort((a, b) => a.city.localeCompare(b.city, 'pt', { sensitivity: 'base' }));
 }
+
+/** Sem caixa e sem acento ("sao" acha "São Paulo"). */
+function fold(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLocaleLowerCase()
+    .trim();
+}
+
+/** Os estados que têm cidade na lista, em ordem alfabética, para os botões de filtro do WhatsApp. */
+export function whatsappStates(cities: WhatsappCity[]): string[] {
+  return [...new Set(cities.map((city) => city.state).filter(Boolean))].sort((a, b) =>
+    a.localeCompare(b, 'pt'),
+  );
+}
+
+/**
+ * Filtra as cidades do WhatsApp (02/12/2026: com muitas lojas, a pessoa não precisa rolar a lista): pelo estado
+ * escolhido e pelo texto digitado, que procura no nome da cidade, no estado e no nome das lojas, sem acento.
+ */
+export function filterWhatsappCities(
+  cities: WhatsappCity[],
+  query: string,
+  state: string | null,
+): WhatsappCity[] {
+  const q = fold(query);
+  return cities.filter((city) => {
+    if (state && city.state !== state) return false;
+    if (!q) return true;
+    return [city.city, city.state, ...city.stores.map((store) => store.name)].some((text) =>
+      fold(text).includes(q),
+    );
+  });
+}

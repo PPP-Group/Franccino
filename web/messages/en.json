@@ -1014,6 +1014,10 @@
     "otherCity": "Choose another city",
     "elsewhere": "My city is not on the list",
     "messageStore": "Hello, I found Franccino on the website and would like to talk to the {store} store.",
-    "messageCentral": "Hello, I found Franccino on the website and would like some help."
+    "messageCentral": "Hello, I found Franccino on the website and would like some help.",
+    "search": "Search city, state or store",
+    "stateFilter": "Filter by state",
+    "allStates": "All",
+    "noCity": "No city found. Use the option below to talk to Franccino."
   }
 }

@@ -1011,6 +1011,84 @@ html:has(.wa.is-open) .scroll-top {
     color var(--t-base) var(--ease-out);
 }
 
+/*
+  Aparece junto com o "Topo" (02/12/2026): depois do banner da home ou ao rolar nas outras páginas, não ao abrir a
+  página. Aberto, fica à vista mesmo de volta ao topo.
+*/
+.wa {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out);
+}
+
+.wa.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Busca da cidade e estados (02/12/2026): com muitas lojas, a pessoa acha a cidade sem rolar a lista. */
+.wa__filter {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.wa__search {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-field);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-caption);
+}
+
+.wa__search:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.wa__states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.wa__states button {
+  min-width: 44px;
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.wa__states button:hover,
+.wa__states button:focus-visible {
+  border-color: var(--ink);
+}
+
+.wa__states button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.wa__empty {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-caption);
+  color: var(--ink-muted);
+}
+
 html[data-footer-in-view] .wa__toggle {
   background: var(--paper);
   color: var(--ink);
