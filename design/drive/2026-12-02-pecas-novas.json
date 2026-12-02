@@ -1,0 +1,1188 @@
+{
+  "version": "2026-12-02",
+  "source": "Drive \"Site Franccino\", pastas das peças novas da planilha de produtos",
+  "pieces": [
+    {
+      "pasta": "APARADOR ARA",
+      "folder_id": "1Oorc_AxeNpeQ3ABqJsaO9nAtJvS6LRzO",
+      "key": "aparador-ara",
+      "product": {
+        "sku": "31764",
+        "name": {
+          "pt": "Aparador Ara"
+        },
+        "area": "outdoor",
+        "category": "aparadores-e-buffets",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "APARADOR ARIZONA",
+      "folder_id": "1I89YBdD2JS-NQOM2M_ibpK_R7RhQkjap",
+      "key": "aparador-arizona",
+      "product": {
+        "sku": "55",
+        "name": {
+          "pt": "Aparador Arizona"
+        },
+        "area": "outdoor",
+        "category": "aparadores-e-buffets",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "BANCO BELGRADO",
+      "folder_id": "1Rl6DFzOL_37qtVnQnZd490iCGfML2nMI",
+      "key": "banco-belgrado",
+      "product": {
+        "sku": "65",
+        "name": {
+          "pt": "Banco Belgrado"
+        },
+        "area": "indoor",
+        "category": "banquetas-e-bancos",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "BANCO DOMO",
+      "folder_id": "1mtC1ukincL6Yp3UJCT1_6FwO6tSnXvdv",
+      "key": "banco-domo",
+      "product": {
+        "sku": "432",
+        "name": {
+          "pt": "Banco Domo"
+        },
+        "area": "outdoor",
+        "category": "banquetas-e-bancos",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "BANCO PORTO",
+      "folder_id": "1yynYXhcxs-z_7rxeOxj7f_bgyy4rfB-h",
+      "key": "banco-porto",
+      "product": {
+        "sku": "483",
+        "name": {
+          "pt": "Banco Porto"
+        },
+        "area": "outdoor",
+        "category": "banquetas-e-bancos",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "BANDEJA CAPRI",
+      "folder_id": "18BllHI_g8ObdK4qbnr81d_7fMGd9AuRM",
+      "key": "bandeja-capri",
+      "product": {
+        "sku": "222",
+        "name": {
+          "pt": "Bandeja Capri"
+        },
+        "area": "indoor",
+        "category": "banquetas-e-bancos",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "BANQUETA JO",
+      "folder_id": "1fdewv09I1iHxbvNeGG1wh6CYKShgtHb7",
+      "key": "banqueta-jo",
+      "product": {
+        "sku": "1864",
+        "name": {
+          "pt": "Banqueta Jo"
+        },
+        "area": "indoor",
+        "category": "banquetas-e-bancos",
+        "designer": "maria-jose-canedo"
+      }
+    },
+    {
+      "pasta": "BANQUETA TULUM",
+      "folder_id": "1mKxYbGb6jvUm-PYZIMfqTBaFLD0Z8Ryf",
+      "key": "banqueta-tulum",
+      "product": {
+        "sku": "252",
+        "name": {
+          "pt": "Banqueta Tulum"
+        },
+        "area": "outdoor",
+        "category": "banquetas-e-bancos",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "BANQUETA TWIGGY",
+      "folder_id": "1dXYvMCBGvFtY3Wsu8aAWlTEtSQmjR49k",
+      "key": "banqueta-twiggy",
+      "product": {
+        "sku": "207",
+        "name": {
+          "pt": "Banqueta Twiggy"
+        },
+        "area": "indoor",
+        "category": "banquetas-e-bancos",
+        "designer": "zia-costa"
+      }
+    },
+    {
+      "pasta": "BANQUETA ZAGO",
+      "folder_id": "1gdshYm0bEq___9jT_lTRdT_HZLg3KcKp",
+      "key": "banqueta-zago",
+      "product": {
+        "sku": "152",
+        "name": {
+          "pt": "Banqueta Zago"
+        },
+        "area": "outdoor",
+        "category": "banquetas-e-bancos",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "CADEIRA ARA",
+      "folder_id": "1z2kXkcVFAUSJdc1MsG7aeVGuOCeGEfm1",
+      "key": "cadeira-ara",
+      "product": {
+        "sku": "25110",
+        "name": {
+          "pt": "Cadeira Ara"
+        },
+        "area": "outdoor",
+        "category": "cadeiras",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "CADEIRA ATLANTA",
+      "folder_id": "1q0q02WX5zevImP-x6jss3qZFq4NfRDZn",
+      "key": "cadeira-atlanta",
+      "product": {
+        "sku": "134",
+        "name": {
+          "pt": "Cadeira Atlanta"
+        },
+        "area": "outdoor",
+        "category": "cadeiras",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "CADEIRA CALIFORNIA",
+      "folder_id": "1-AeKPvR4GsUqKG8J9034tTdmeT78ssTE",
+      "key": "cadeira-california",
+      "product": {
+        "sku": "249",
+        "name": {
+          "pt": "Cadeira California"
+        },
+        "area": "outdoor",
+        "category": "cadeiras",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "CADEIRA CAMPESTRE",
+      "folder_id": "1rC_tVWjfoTBaw8iKcasOXY6SuxrR_xn5",
+      "key": "cadeira-campestre",
+      "product": {
+        "sku": "1812",
+        "name": {
+          "pt": "Cadeira Campestre"
+        },
+        "area": "indoor",
+        "category": "cadeiras",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "CADEIRA LION",
+      "folder_id": "1v3QyGg4Zx5le48VvEzZYNxWYgQBSZzVp",
+      "key": "cadeira-lion",
+      "product": {
+        "sku": "230",
+        "name": {
+          "pt": "Cadeira Lion"
+        },
+        "area": "outdoor",
+        "category": "cadeiras",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "CADEIRA VALENCIA",
+      "folder_id": "1ldI-qUi8Wo3oNmMf_NkHz89dwpJ9Ah7g",
+      "key": "cadeira-valencia",
+      "product": {
+        "sku": "296",
+        "name": {
+          "pt": "Cadeira Valencia"
+        },
+        "area": "outdoor",
+        "category": "cadeiras",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "CAMA BOSC",
+      "folder_id": "1H9U5h5Sa5tm8ECwrXT58vxQJuL08TA-T",
+      "key": "cama-bosc",
+      "product": {
+        "sku": "30137",
+        "name": {
+          "pt": "Cama Bosc"
+        },
+        "area": "indoor",
+        "category": "camas",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "CAMA CAMPESTRE",
+      "folder_id": "1rwXocyqqXz_5q5X5tN284V9_6A_m9vWM",
+      "key": "cama-campestre",
+      "product": {
+        "sku": "2985",
+        "name": {
+          "pt": "Cama Campestre"
+        },
+        "area": "indoor",
+        "category": "camas",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "CARRINHO BAR PUB",
+      "folder_id": "12W5MBv7eT8W85rC1H765kKTj7wvNe0JX",
+      "key": "carrinho-bar-pub",
+      "product": {
+        "sku": "29221",
+        "name": {
+          "pt": "Carrinho bar Pub"
+        },
+        "area": "indoor",
+        "category": "carrinho",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "CARRINHO BAR VALENCIA",
+      "folder_id": "1prKmV9JUR3uiGa3Ea96TqMKGmJs9BipP",
+      "key": "carrinho-bar-valencia",
+      "product": {
+        "sku": "1848",
+        "name": {
+          "pt": "Carrinho bar Valencia"
+        },
+        "area": "outdoor",
+        "category": "carrinho",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "ESPELHO AMBAR",
+      "folder_id": "1_TGtUm_WTrRbLoiJNOUkI_By9jRCaGQu",
+      "key": "espelho-ambar",
+      "product": {
+        "sku": "31461",
+        "name": {
+          "pt": "Espelho Ambar"
+        },
+        "area": "indoor",
+        "category": "acessorios",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "ESPELHO JASPE",
+      "folder_id": "1omaUx0cMURra_I9AoUqfMYPY3vbU-6nC",
+      "key": "espelho-jaspe",
+      "product": {
+        "sku": "31462",
+        "name": {
+          "pt": "Espelho Jaspe"
+        },
+        "area": "indoor",
+        "category": "acessorios",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "ESTANTE PORTO",
+      "folder_id": "1otn2B2z6oj31FUlapToMdnMN5R1S8dbA",
+      "key": "estante-porto",
+      "product": {
+        "sku": "2865",
+        "name": {
+          "pt": "Estante Porto"
+        },
+        "area": "indoor",
+        "category": "estantes",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "LANTERNA LUX",
+      "folder_id": "1bAfqep09NCmaYZAGgR-XxAewTGpIFo0C",
+      "key": "lanterna-lux",
+      "product": {
+        "sku": "1785",
+        "name": {
+          "pt": "Lanterna Lux"
+        },
+        "area": "indoor",
+        "category": "acessorios",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO ALEX",
+      "folder_id": "1LIZ3bJNPfdR8uWy7FlgHwv9jra4Et016",
+      "key": "mesa-de-centro-alex",
+      "product": {
+        "sku": "1611",
+        "name": {
+          "pt": "Mesa de centro Alex"
+        },
+        "area": "indoor",
+        "category": "mesas-de-centro",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO ARA",
+      "folder_id": "19Sp0SG68d6ZpdSBSSXOi369XeuO6sxbq",
+      "key": "mesa-de-centro-ara",
+      "product": {
+        "sku": "31830",
+        "name": {
+          "pt": "Mesa de centro Ara"
+        },
+        "area": "outdoor",
+        "category": "mesas-de-centro",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO DATINI",
+      "folder_id": "1P8KYsoiHeM6BbVB1CUhWR7OccNXhj2Cv",
+      "key": "mesa-de-centro-datini",
+      "product": {
+        "sku": "2866",
+        "name": {
+          "pt": "Mesa de centro Datini"
+        },
+        "area": "outdoor",
+        "category": "mesas-de-centro",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO FANI",
+      "folder_id": "1PHem3mKrBlRJ_MNP3FXoyIL7JAKh-89D",
+      "key": "mesa-de-centro-fani",
+      "product": {
+        "sku": "1658",
+        "name": {
+          "pt": "Mesa de centro Fani"
+        },
+        "area": "indoor",
+        "category": "mesas-de-centro",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO KANSAS",
+      "folder_id": "15MEODKZyRBXtfIUY2SU34I9kalp953KX",
+      "key": "mesa-de-centro-kansas",
+      "product": {
+        "sku": "444",
+        "name": {
+          "pt": "Mesa de centro Kansas"
+        },
+        "area": "outdoor",
+        "category": "mesas-de-centro",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO LIRA",
+      "folder_id": "1y3G4eDsrb7YLEIVQeesTv0jOcplms5MK",
+      "key": "mesa-de-centro-lira",
+      "product": {
+        "sku": "1676",
+        "name": {
+          "pt": "Mesa de centro Lira"
+        },
+        "area": "indoor",
+        "category": "mesas-de-centro",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO MEXICO CASA",
+      "folder_id": "1w6hcX6LOzV3q4V3De05SiQvHISmITiv1",
+      "key": "mesa-de-centro-mexico",
+      "product": {
+        "sku": "1853",
+        "name": {
+          "pt": "Mesa de centro Mexico"
+        },
+        "area": "indoor",
+        "category": "mesas-de-centro",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO PETRA",
+      "folder_id": "1TATdZx0fRUuyehFY-WEGhTbSsJEZMy2c",
+      "key": "mesa-de-centro-petra",
+      "product": {
+        "sku": "1758",
+        "name": {
+          "pt": "Mesa de centro Petra"
+        },
+        "area": "indoor",
+        "category": "mesas-de-centro",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CENTRO PORTO",
+      "folder_id": "1S54e_gQ6RivsTgzQllxJ01mUhYZcs5i1",
+      "key": "mesa-de-centro-porto",
+      "product": {
+        "sku": "456",
+        "name": {
+          "pt": "Mesa de centro Porto"
+        },
+        "area": "outdoor",
+        "category": "mesas-de-centro",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA CHA TREVISO",
+      "folder_id": "1rE9GBhM_GLNJ_Ur9ep68tHzDmcsdTyaR",
+      "key": "mesa-de-cha-treviso",
+      "product": {
+        "sku": "26400",
+        "name": {
+          "pt": "Mesa de chá Treviso"
+        },
+        "area": "indoor",
+        "category": "mesas-laterais"
+      }
+    },
+    {
+      "pasta": "MESA JANTAR ARA",
+      "folder_id": "1sN79m7l0zpYTAsOvEHkvSOkGDYY1cNNh",
+      "key": "mesa-de-jantar-ara",
+      "product": {
+        "sku": "31839",
+        "name": {
+          "pt": "Mesa de jantar Ara"
+        },
+        "area": "outdoor",
+        "category": "mesas-de-jantar",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "MESA JANTAR KYOTO",
+      "folder_id": "1SvaU8thMDYRc1DLZ2cs1kVTbYf1z1BrB",
+      "key": "mesa-de-jantar-kyoto",
+      "product": {
+        "sku": "71",
+        "name": {
+          "pt": "Mesa de jantar Kyoto"
+        },
+        "area": "indoor",
+        "category": "mesas-de-jantar",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL ARA",
+      "folder_id": "1r2yOdW7RN9T0P4mz12BtDQcenYCBf2iX",
+      "key": "mesa-lateral-ara",
+      "product": {
+        "sku": "31848",
+        "name": {
+          "pt": "Mesa lateral Ara"
+        },
+        "area": "outdoor",
+        "category": "mesas-laterais",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL BELLA",
+      "folder_id": "1qB7YhsS7B14YY5tJBFOiPpO4zw-DWGuD",
+      "key": "mesa-lateral-bella",
+      "product": {
+        "sku": "1762",
+        "name": {
+          "pt": "Mesa lateral Bella"
+        },
+        "area": "indoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL FRIZZO",
+      "folder_id": "1yOA9C529vlkPdZDIwYeDv9JO74DD3ePd",
+      "key": "mesa-lateral-frizzo",
+      "product": {
+        "sku": "479",
+        "name": {
+          "pt": "Mesa lateral Frizzo"
+        },
+        "area": "outdoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL HAIDA",
+      "folder_id": "1lX5DOcGjyU-lciBnvRJt1XFl5mFG1l2V",
+      "key": "mesa-lateral-haida",
+      "product": {
+        "sku": "1803",
+        "name": {
+          "pt": "Mesa lateral Haida"
+        },
+        "area": "indoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL IBIS",
+      "folder_id": "1vRyg30dKs-m1rGaToFgUpEQJY6VzdEw5",
+      "key": "mesa-lateral-ibis",
+      "product": {
+        "sku": "1765",
+        "name": {
+          "pt": "Mesa lateral Ibis"
+        },
+        "area": "indoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL KANSAS",
+      "folder_id": "1ld3-udh0iJlqEKl-vj3PXZ54Sb75GYJ7",
+      "key": "mesa-lateral-kansas",
+      "product": {
+        "sku": "481",
+        "name": {
+          "pt": "Mesa lateral Kansas"
+        },
+        "area": "outdoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL LOLITA MD",
+      "folder_id": "1FnspSTj2hYrtpXmWltRgx6J3oTecReIo",
+      "key": "mesa-lateral-lolita-madeira",
+      "product": {
+        "sku": "1771",
+        "name": {
+          "pt": "Mesa lateral Lolita (madeira)"
+        },
+        "area": "indoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL MADRI",
+      "folder_id": "1zcDXWAOvBlONrar61n51dUpfGhl9sDKW",
+      "key": "mesa-lateral-madri",
+      "product": {
+        "sku": "482",
+        "name": {
+          "pt": "Mesa lateral Madri"
+        },
+        "area": "outdoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL MEXICO GIARDINI",
+      "folder_id": "1p0HVXzmJ-RA93Ng-T6wnLnn33RKbbhTt",
+      "key": "mesa-lateral-mexico",
+      "product": {
+        "sku": "1829",
+        "name": {
+          "pt": "Mesa lateral Mexico"
+        },
+        "area": "outdoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL SABA",
+      "folder_id": "1ou5cVlEZkeRfRCh7fUTBFMaoIHZg0TjS",
+      "key": "mesa-lateral-saba",
+      "product": {
+        "sku": "1773",
+        "name": {
+          "pt": "Mesa lateral Saba"
+        },
+        "area": "indoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL SHANGAI AL",
+      "folder_id": "1xb0n6Zef3xzCPjpZaF_aXQosHkVDFm9D",
+      "key": "mesa-lateral-shangai-aluminio",
+      "product": {
+        "sku": "680",
+        "name": {
+          "pt": "Mesa lateral Shangai (alumínio)"
+        },
+        "area": "outdoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "MESA LATERAL VALE",
+      "folder_id": "13H8ByiRWQju8swNIgJgx_L6e3ZuqkVBB",
+      "key": "mesa-lateral-vale",
+      "product": {
+        "sku": "1794",
+        "name": {
+          "pt": "Mesa lateral Vale"
+        },
+        "area": "indoor",
+        "category": "mesas-laterais",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PENTEADEIRA LOURDES",
+      "folder_id": "1m6qVRGKXvakDHksYOloZA3no421N-H1H",
+      "key": "penteadeira-lourdes",
+      "product": {
+        "sku": "1777",
+        "name": {
+          "pt": "Penteadeira Lourdes"
+        },
+        "area": "indoor",
+        "category": "penteadeiras"
+      }
+    },
+    {
+      "pasta": "POLTRONA ARA",
+      "folder_id": "1rPdFjh3bewD7Ss4OOA_cvDdJlsSs27B_",
+      "key": "poltrona-ara",
+      "product": {
+        "sku": "25140",
+        "name": {
+          "pt": "Poltrona Ara"
+        },
+        "area": "outdoor",
+        "category": "poltronas",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "POLTRONA CALIFORNIA",
+      "folder_id": "1WV8fi9u0JeHqOzeILnHQ3_1fJV048Eeq",
+      "key": "poltrona-california",
+      "product": {
+        "sku": "302",
+        "name": {
+          "pt": "Poltrona California"
+        },
+        "area": "outdoor",
+        "category": "poltronas",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "POLTRONA DARA GIARDINI",
+      "folder_id": "1LEqaJGaZ9HkM64F-tRn4qXQtg21KKFxG",
+      "key": "poltrona-dara",
+      "product": {
+        "sku": "251",
+        "name": {
+          "pt": "Poltrona Dara"
+        },
+        "area": "outdoor",
+        "category": "poltronas",
+        "designer": "daniela-ferro",
+        "collection": "colecao-origem"
+      }
+    },
+    {
+      "pasta": "POLTRONA FLORIDA",
+      "folder_id": "1DtqyE-3t1MdGi_irp-h88SGoAb67er-x",
+      "key": "poltrona-florida",
+      "product": {
+        "sku": "194",
+        "name": {
+          "pt": "Poltrona Florida"
+        },
+        "area": "outdoor",
+        "category": "poltronas",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "POLTRONA GRECIA",
+      "folder_id": "1cYHrmBeF8mLeqa03juFDK19ryp-dElDf",
+      "key": "poltrona-grecia",
+      "product": {
+        "sku": "126",
+        "name": {
+          "pt": "Poltrona Grécia"
+        },
+        "area": "outdoor",
+        "category": "poltronas",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "POLTRONA JELLY",
+      "folder_id": "11x9sza1jca4PmImq5Q41Bx_PQSUxcBgV",
+      "key": "poltrona-jelly",
+      "product": {
+        "sku": "303",
+        "name": {
+          "pt": "Poltrona Jelly"
+        },
+        "area": "indoor",
+        "category": "poltronas",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "POLTRONA PINOT SQUARE",
+      "folder_id": "1Vz7ogeeUANjJs1U6rZTq0ZloD6UTtUG8",
+      "key": "poltrona-pinot-square",
+      "product": {
+        "sku": "32034",
+        "name": {
+          "pt": "Poltrona Pinot Square"
+        },
+        "area": "indoor",
+        "category": "poltronas",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "POLTRONA SALER",
+      "folder_id": "1VLScnhkMFU5BaG6KRDe9AevOO0VRUCSW",
+      "key": "poltrona-saler",
+      "product": {
+        "sku": "25148",
+        "name": {
+          "pt": "Poltrona Saler"
+        },
+        "area": "indoor",
+        "category": "poltronas",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "POLTRONA ZURIQUE",
+      "folder_id": "1z9oDhpBiKpzX8n_K_4YwuqC4TGq_tj-b",
+      "key": "poltrona-zurique",
+      "product": {
+        "sku": "158",
+        "name": {
+          "pt": "Poltrona Zurique"
+        },
+        "area": "outdoor",
+        "category": "poltronas",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF ALBA CASA",
+      "folder_id": "1bIAIS5_qtD9CQ_EMG79KlwnDWhKigZSc",
+      "key": "puff-alba",
+      "product": {
+        "sku": "31059",
+        "name": {
+          "pt": "Puff Alba"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "zanocchi-starke",
+        "collection": "colecao-origem"
+      }
+    },
+    {
+      "pasta": "PUFF BAGGIO",
+      "folder_id": "1t_IIeJQKAphfUHW4uYYeVOL_HqBISy-k",
+      "key": "puff-baggio",
+      "product": {
+        "sku": "31061",
+        "name": {
+          "pt": "Puff Baggio"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF BETTI",
+      "folder_id": "15kOg8IK0d5xy47GpdFwflzjzJ4t3oBuK",
+      "key": "puff-betti",
+      "product": {
+        "sku": "1834",
+        "name": {
+          "pt": "Puff Betti"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF CONSTANTINO",
+      "folder_id": "1Bw9yuSE3wputzdbGjlewq9CLJhg9bHHc",
+      "key": "puff-constantino",
+      "product": {
+        "sku": "31062",
+        "name": {
+          "pt": "Puff Constantino"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "daniela-ferro",
+        "collection": "colecao-origem"
+      }
+    },
+    {
+      "pasta": "PUFF DARA CASA",
+      "folder_id": "1gtRDvBw4A8AkXvrpwbQWf1b-8sPZlkq1",
+      "key": "puff-dara",
+      "product": {
+        "sku": "31063",
+        "name": {
+          "pt": "Puff Dara"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "daniela-ferro",
+        "collection": "colecao-origem"
+      }
+    },
+    {
+      "pasta": "PUFF DERBY",
+      "folder_id": "1UYvcr0iz0iL8ytH_gzsojyjEyt-20-MG",
+      "key": "puff-derby",
+      "product": {
+        "sku": "2874",
+        "name": {
+          "pt": "Puff Derby"
+        },
+        "area": "outdoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF DIAMANTINA",
+      "folder_id": "1HM8IHsjySAfFLDWLiGQKnwiEqqdc_AJ_",
+      "key": "puff-diamantina",
+      "product": {
+        "sku": "2875",
+        "name": {
+          "pt": "Puff Diamantina"
+        },
+        "area": "outdoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF DINE",
+      "folder_id": "1_7nKikVl8uKSa3UI5PCWt_t4HeEfvYI5",
+      "key": "puff-dine",
+      "product": {
+        "sku": "3232",
+        "name": {
+          "pt": "Puff Dine"
+        },
+        "area": "outdoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF FERRARA",
+      "folder_id": "1Edg3YvU3KuBwSGLe4lV5ohVLYHbmMszn",
+      "key": "puff-ferrara",
+      "product": {
+        "sku": "2876",
+        "name": {
+          "pt": "Puff Ferrara"
+        },
+        "area": "outdoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF GRECIA",
+      "folder_id": "1tb1IH3MV7ZrZt3CqgtDJErYkXIcMw2vM",
+      "key": "puff-grecia",
+      "product": {
+        "sku": "2881",
+        "name": {
+          "pt": "Puff Grécia"
+        },
+        "area": "outdoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF JELLY",
+      "folder_id": "1ifyUcJGccgqEu7YQYahLWog-LhMRDcPK",
+      "key": "puff-jelly",
+      "product": {
+        "sku": "1838",
+        "name": {
+          "pt": "Puff Jelly"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF LAGO",
+      "folder_id": "1p0LSq49xjHK0nNRaWijDgty4eltZCoIq",
+      "key": "puff-lago",
+      "product": {
+        "sku": "31065",
+        "name": {
+          "pt": "Puff Lago"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF MARES",
+      "folder_id": "1zrcyRlDoW5T5YrrkLSnHm9cZbl7OHDqF",
+      "key": "puff-mares",
+      "product": {
+        "sku": "24880",
+        "name": {
+          "pt": "Puff Marés"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF MARIA",
+      "folder_id": "1kP-NJDR4YCBhN_tRafvHnp3GWMB9OpQr",
+      "key": "puff-maria",
+      "product": {
+        "sku": "26460",
+        "name": {
+          "pt": "Puff Maria"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF MARINE",
+      "folder_id": "1NNqNeaSG9bP7RdKROqg8M37_25O6QrHe",
+      "key": "puff-marine",
+      "product": {
+        "sku": "31067",
+        "name": {
+          "pt": "Puff Marine"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino",
+        "collection": "colecao-elo"
+      }
+    },
+    {
+      "pasta": "PUFF ROSSI",
+      "folder_id": "1Ny_nwVpq82KrFTMEIHhrqg7Ko2kIUl7n",
+      "key": "puff-rossi",
+      "product": {
+        "sku": "2916",
+        "name": {
+          "pt": "Puff Rossi"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "PUFF TEREZINHA",
+      "folder_id": "13MTWXB8JWQnj4sNqEn3_3r96jplpWhFV",
+      "key": "puff-terezinha",
+      "product": {
+        "sku": "34706",
+        "name": {
+          "pt": "Puff Terezinha"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "zia-costa"
+      }
+    },
+    {
+      "pasta": "PUFF VEGAS",
+      "folder_id": "1zq3jxpyRDXFzKgCZIL4vreah0KDjfRxU",
+      "key": "puff-vegas",
+      "product": {
+        "sku": "31073",
+        "name": {
+          "pt": "Puff Vegas"
+        },
+        "area": "indoor",
+        "category": "puffs",
+        "designer": "estudio-franccino",
+        "collection": "colecao-outset"
+      }
+    },
+    {
+      "pasta": "RECAMIER BARCELONA",
+      "folder_id": "1zN-JH_DHaVuGVyARhFR-BIHRVnXFbS4A",
+      "key": "recamier-barcelona",
+      "product": {
+        "sku": "2917",
+        "name": {
+          "pt": "Recamier Barcelona"
+        },
+        "area": "indoor",
+        "category": "banquetas-e-bancos",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "RECAMIER DIVANO",
+      "folder_id": "1RZUbCd0sRrpuMyBDMoEijuq0H85bI_58",
+      "key": "recamier-divano",
+      "product": {
+        "sku": "2918",
+        "name": {
+          "pt": "Recamier Divano"
+        },
+        "area": "indoor",
+        "category": "banquetas-e-bancos",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "SOFA ARA",
+      "folder_id": "11MykfQR8W2-vubzqdclLhlAiWBkhkv9W",
+      "key": "sofa-ara",
+      "product": {
+        "sku": "29264",
+        "name": {
+          "pt": "Sofá Ara"
+        },
+        "area": "outdoor",
+        "category": "sofas",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "SOFA CONSTANTINO",
+      "folder_id": "1Uf6D99RghBOQU0ELGsmccgohho8h8hPw",
+      "key": "sofa-constantino",
+      "product": {
+        "sku": "1273",
+        "name": {
+          "pt": "Sofá Constantino"
+        },
+        "area": "indoor",
+        "category": "sofas",
+        "designer": "daniela-ferro",
+        "collection": "colecao-origem"
+      }
+    },
+    {
+      "pasta": "SOFA MORGAN",
+      "folder_id": "1EdTFmiisgybN_s3ZTcjBSSgzlrWa2C9z",
+      "key": "sofa-morgan",
+      "product": {
+        "sku": "987",
+        "name": {
+          "pt": "Sofá Morgan"
+        },
+        "area": "indoor",
+        "category": "sofas",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "SOFA PINOT CONTRACT",
+      "folder_id": "1VRuAjQtFLQnDEvrhJNOVyOVTDAHXKPA1",
+      "key": "sofa-pinot-contract",
+      "product": {
+        "sku": "31955",
+        "name": {
+          "pt": "Sofá Pinot Contract"
+        },
+        "area": "indoor",
+        "category": "sofas",
+        "designer": "la-mamba"
+      }
+    },
+    {
+      "pasta": "TRAVESSEIRO DUO",
+      "folder_id": "1USwlRhGPcJs_teQmpXyuEhnduz8ktJ2z",
+      "key": "travesseiro-duo",
+      "product": {
+        "sku": "19135",
+        "name": {
+          "pt": "Travesseiro Duo"
+        },
+        "area": "indoor",
+        "category": "acessorios",
+        "designer": "estudio-franccino"
+      }
+    },
+    {
+      "pasta": "POLTRONA NU",
+      "folder_id": "1YKK2qpkkwNj57uNtv4QOIuEjATogO48c",
+      "key": "poltrona-nu",
+      "product": {
+        "sku": "32430",
+        "name": {
+          "pt": "Poltrona Nu"
+        },
+        "area": "outdoor",
+        "category": "poltronas",
+        "designer": "marina-linhares",
+        "collection": "colecao-gerais"
+      }
+    }
+  ]
+}

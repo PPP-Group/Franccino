@@ -248,8 +248,8 @@ class ImportController extends Controller
     /**
      * `POST /api/import/products` (02/12/2026): cadastra peças que só existem na planilha de produtos da Franccino, pelo
      * código dela (`sku`). Peça nova entra como rascunho (fora do site) até ganhar fotos, a não ser que a lista mande
-     * `published`. Peça que já existe pelo código só ganha o que falta (designer, coleção); nome, área e categoria não
-     * mudam, porque o painel pode ter corrigido. Categoria, designer e coleção vão pelo slug em pt.
+     * `published`. Peça que já existe pelo código só ganha o que falta (designer, coleção) e, com `published`, entra
+     * ou sai do site; nome, área e categoria não mudam, porque o painel pode ter corrigido. Categoria, designer e coleção vão pelo slug em pt.
      */
     public function products(Request $request): JsonResponse
     {
@@ -292,6 +292,10 @@ class ImportController extends Controller
                 $product->area()->associate($area);
                 $product->category()->associate($category);
                 $product->is_published = (bool) ($item['published'] ?? false);
+            }
+            // `published` vale também para a peça que já existe: publica depois que as fotos chegam (02/12/2026).
+            if (! $isNew && array_key_exists('published', $item)) {
+                $product->is_published = (bool) $item['published'];
             }
             if ($designer !== null && $product->designer_id === null) {
                 $product->designer()->associate($designer);
