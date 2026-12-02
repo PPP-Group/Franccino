@@ -480,8 +480,8 @@ por `/api/import/media` com `target=finish`, `key` = código e `collection=swatc
 
 `/api/import/products` (2026-12-02) cadastra peças da planilha de produtos da Franccino pelo código (`sku`). A peça nova
 entra como rascunho (fora do site) até ganhar fotos, a menos que venha `published: true`; o endereço em pt sai do nome
-(com `-2`, `-3`... se já houver). A peça que já existe pelo código só ganha o designer, se não tiver, e a coleção; nome,
-área e categoria ficam como estão. Categoria, designer ou coleção que não existem voltam em `not_found`.
+(com `-2`, `-3`... se já houver). A peça que já existe pelo código só ganha o designer, se não tiver, e a coleção, e com
+`published` entra ou sai do site; nome, área e categoria ficam como estão. Categoria, designer ou coleção que não existem voltam em `not_found`.
 
 `/api/import/image-points` (2026-11-13) troca os pontos de cada foto pelos da lista: `media_id` aponta uma foto do
 site (o `id` da `Image`) e `scene_id`, um ambiente que já existe (ex.: o de um projeto). Lista de pontos vazia tira os
