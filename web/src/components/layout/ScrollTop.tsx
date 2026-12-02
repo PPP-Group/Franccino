@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
+import { useScrolledPast } from '@/lib/ui/use-scrolled-past';
 
 /** Rola até o topo com animação; com menos movimento pedido, vai direto. */
 export function scrollToTop() {
@@ -10,25 +11,15 @@ export function scrollToTop() {
   window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'instant' : 'smooth' });
 }
 
-/** Distância rolada a partir da qual o botão aparece. */
-const SHOW_AFTER = 240;
-
 /**
- * Botão "Topo" flutuante, logo acima do WhatsApp, do mesmo tamanho (pedido de 01/12/2026). Aparece assim que a pessoa
- * começa a rolar e some quando o rodapé entra na tela, onde já há o "Topo" do rodapé. Também marca o `<html>` com
+ * Botão "Topo" flutuante, logo acima do WhatsApp, do mesmo tamanho (pedido de 01/12/2026). Aparece junto com o WhatsApp,
+ * depois do banner da home ou de 240 px rolados nas outras páginas (`useScrolledPast`), e some quando o rodapé entra na tela, onde já há o "Topo" do rodapé. Também marca o `<html>` com
  * `data-footer-in-view`, para o botão do WhatsApp trocar de cor sobre o rodapé escuro.
  */
 export function ScrollTop() {
   const t = useTranslations('footer');
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrolledPast();
   const [footer, setFooter] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > SHOW_AFTER);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const target = document.querySelector('.site-footer');

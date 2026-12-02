@@ -1014,6 +1014,10 @@
     "otherCity": "Escolher outra cidade",
     "elsewhere": "Minha cidade não está na lista",
     "messageStore": "Olá, vim pelo site da Franccino e gostaria de falar com a loja {store}.",
-    "messageCentral": "Olá, vim pelo site da Franccino e gostaria de atendimento."
+    "messageCentral": "Olá, vim pelo site da Franccino e gostaria de atendimento.",
+    "search": "Buscar cidade, estado ou loja",
+    "stateFilter": "Filtrar por estado",
+    "allStates": "Todos",
+    "noCity": "Nenhuma cidade encontrada. Use a opção abaixo para falar com a Franccino."
   }
 }

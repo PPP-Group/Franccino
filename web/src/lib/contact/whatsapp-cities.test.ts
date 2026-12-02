@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Store } from '@/lib/api/types';
-import { storeWhatsapp, whatsappCities } from './whatsapp-cities';
+import { filterWhatsappCities, storeWhatsapp, whatsappCities, whatsappStates } from './whatsapp-cities';
 
 const store = (overrides: Partial<Store>): Store =>
   ({
@@ -40,5 +40,36 @@ describe('whatsappCities', () => {
     ]);
     expect(cities.map((city) => city.city)).toEqual(['Brasília', 'Curitiba']);
     expect(cities[1].stores.map((item) => item.name)).toEqual(['Franccino Curitiba', 'Revenda']);
+  });
+});
+
+describe('filterWhatsappCities', () => {
+  const cities = [
+    { key: 'a', city: 'São Paulo', state: 'SP', stores: [{ id: 1, name: 'Franccino SP', number: '1' }] },
+    {
+      key: 'b',
+      city: 'Ribeirão Preto',
+      state: 'SP',
+      stores: [{ id: 2, name: 'Franccino Ribeirão Preto', number: '2' }],
+    },
+    {
+      key: 'c',
+      city: 'Porto Alegre',
+      state: 'RS',
+      stores: [{ id: 3, name: 'Móveis Modernos', number: '3' }],
+    },
+  ];
+
+  it('lists the states once, in order', () => {
+    expect(whatsappStates(cities)).toEqual(['RS', 'SP']);
+  });
+
+  it('filters by state and by text without accents, in city, state or store name', () => {
+    expect(filterWhatsappCities(cities, '', 'SP').map((c) => c.key)).toEqual(['a', 'b']);
+    expect(filterWhatsappCities(cities, 'ribeirao', null).map((c) => c.key)).toEqual(['b']);
+    expect(filterWhatsappCities(cities, 'moveis', null).map((c) => c.key)).toEqual(['c']);
+    expect(filterWhatsappCities(cities, 'rs', null).map((c) => c.key)).toEqual(['c']);
+    expect(filterWhatsappCities(cities, 'sao', 'RS')).toEqual([]);
+    expect(filterWhatsappCities(cities, '  ', null)).toHaveLength(3);
   });
 });

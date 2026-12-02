@@ -79,9 +79,21 @@ export function RowPeek({
     const current = { x: 0, y: 0 };
     let frame = 0;
     let placed = false;
+    // A prévia é `position: fixed`, mas dentro de um painel com vidro (`backdrop-filter`, menu e busca do cabeçalho,
+    // 01/12/2026) o fixo passa a contar a partir do painel, não da janela, e a foto ia parar longe do ponteiro.
+    // `origin` é onde fica o canto da prévia sem deslocamento; as contas continuam na janela.
+    const origin = { x: 0, y: 0 };
+    const applied = { x: 0, y: 0 };
+    const measureOrigin = () => {
+      const rect = layer.getBoundingClientRect();
+      origin.x = rect.left - applied.x;
+      origin.y = rect.top - applied.y;
+    };
 
     const paint = () => {
-      layer.style.transform = `translate3d(${current.x}px, ${current.y}px, 0)`;
+      applied.x = current.x - origin.x;
+      applied.y = current.y - origin.y;
+      layer.style.transform = `translate3d(${applied.x}px, ${applied.y}px, 0)`;
     };
     const step = () => {
       current.x += (target.x - current.x) * FOLLOW;
@@ -113,6 +125,7 @@ export function RowPeek({
       target.y = next.y;
       // Primeira entrada (ou sem movimento): a prévia nasce no lugar, sem atravessar a tela.
       if (!placed || reduce) {
+        measureOrigin();
         current.x = next.x;
         current.y = next.y;
         placed = true;
