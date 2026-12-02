@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
 import { Fragment, type ReactNode } from 'react';
 import { CollectionsSection } from '@/components/home/CollectionsSection';
 import { DesignersSection } from '@/components/home/DesignersSection';
@@ -14,6 +16,7 @@ import { ProjectsSection } from '@/components/home/ProjectsSection';
 import { ScenesSection } from '@/components/home/ScenesSection';
 import { alternateTones, type Tone } from '@/components/home/tone';
 import type { Locale } from '@/i18n/config';
+import { routing } from '@/i18n/routing';
 import { getAreas, getProducts } from '@/lib/api/catalog';
 import { getCollections, getDesigners, getHome, getPage, getProjects, getScenes } from '@/lib/api/content';
 import { emptyPage } from '@/lib/api/empty';
@@ -33,6 +36,7 @@ type HomeBlock = { key: string; bleed?: boolean; render: (tone: Tone) => ReactNo
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'home.meta' });
   return buildMetadata({
     locale: locale as Locale,
@@ -44,6 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HomePage({ params }: Props) {
   const { locale: raw } = await params;
+  // Primeiro trecho que não é idioma (`/wp-login.php`): 404 antes de pedir a home à API (que responderia 422).
+  if (!hasLocale(routing.locales, raw)) notFound();
   const locale = raw as Locale;
   setRequestLocale(locale);
 
