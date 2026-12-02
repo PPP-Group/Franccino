@@ -205,13 +205,18 @@ a:focus-visible {
 /* ---------- dentro de uma caixa arredondada: raio interno ---------- */
 input[type='checkbox'],
 .select__option,
-.view-toggle button,
-.view-toggle a,
-.stage-toggle a,
-.stage-toggle button,
 .stepper button,
 .wa__options button {
   border-radius: var(--radius-inner);
+}
+
+/* ---------- alternador (Grade/Downloads, Fotos/3D): as metades encostam na borda e no meio ficam retas; os cantos
+   de fora vêm do recorte da caixa, e a metade escolhida preenche o lado inteiro (retorno de 02/12/2026) ---------- */
+.view-toggle button,
+.view-toggle a,
+.stage-toggle a,
+.stage-toggle button {
+  border-radius: 0;
 }
 
 /* ---------- marcadores: círculo ---------- */
