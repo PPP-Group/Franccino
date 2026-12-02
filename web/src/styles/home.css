@@ -194,7 +194,10 @@ body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero
   z-index: 1;
   left: 50%;
   bottom: var(--space-6);
-  /* Mais grossa (retorno de 01/12/2026): com 1 px sumia sobre o vídeo; 3 px ficou pesado. Pontas arredondadas em radius.css. */
+  /*
+    Com 1 px sumia sobre o vídeo e 3 px ficou grosso (01/12/2026). As pontas afinam e se arredondam: raio de 50%
+    (radius.css), que numa linha de 2 × 64 px vira uma ponta alongada.
+  */
   width: 2px;
   height: var(--space-8);
   margin-left: -1px;

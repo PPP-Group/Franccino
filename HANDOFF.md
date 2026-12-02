@@ -2160,3 +2160,10 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
 - **Home:** sem a linha fina entre a faixa da Fábrica e o rodapé.
 - **Página da peça com o 3D aberto:** na volta, a esteira reaparece para a foto do centro encolher até o card.
 - **Capa da Área interna:** a foto enviada pelo Pedro Ivo entrou pela importação (o arquivo tem 1600 px).
+
+### 50.1 02/12/2026: busca com vidro e linha de rolar
+
+- **Busca do cabeçalho:** abre com o mesmo vidro fosco do cabeçalho e dos menus. Com sugestões na tela, o vidro vira
+  papel sólido logo abaixo do campo, num degradê de 128 px, para a lista ficar legível.
+- **Linha de rolar do banner:** 2 px com raio de 50% (`radius.css`): as pontas afinam e se arredondam. Com 3 px ficava
+  grossa, e com raio de 2 px a ponta parecia quadrada.
