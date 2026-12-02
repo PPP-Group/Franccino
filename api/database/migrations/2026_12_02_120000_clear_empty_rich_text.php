@@ -20,10 +20,15 @@ return new class extends Migration
                 continue;
             }
 
-            /** @var Model $prototype */
             $prototype = new $class;
+            if (! method_exists($prototype, 'getTranslatableAttributes')) {
+                continue;
+            }
             $attributes = $prototype->getTranslatableAttributes();
             $class::query()->withoutGlobalScopes()->lazyById()->each(function (Model $model) use ($attributes): void {
+                if (! method_exists($model, 'getTranslations') || ! method_exists($model, 'replaceTranslations')) {
+                    return;
+                }
                 $changed = false;
                 foreach ($attributes as $attribute) {
                     $translations = $model->getTranslations($attribute);
