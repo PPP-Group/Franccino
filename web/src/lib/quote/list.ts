@@ -1,4 +1,3 @@
-import { z } from 'zod';
 import {
   MAX_FINISHES,
   MAX_NOTE_LENGTH,
@@ -73,20 +72,45 @@ export function totalQuantity(items: QuoteItem[]): number {
   return items.reduce((sum, item) => sum + item.quantity, 0);
 }
 
-const itemSchema = z.object({
-  productId: z.number().int().positive(),
-  slug: z.string().min(1),
-  locale: z.enum(['pt', 'en']),
-  name: z.string().min(1),
-  image: z.object({ src: z.string(), alt: z.string() }).nullable(),
-  finishes: z
-    .array(
-      z.object({ id: z.number().int(), group: z.string(), name: z.string(), code: z.string().nullable() }),
-    )
-    .max(MAX_FINISHES),
-  quantity: z.number().int().min(1).max(MAX_QUANTITY),
-  note: z.string().max(MAX_NOTE_LENGTH),
-});
+/*
+ * Sem o zod aqui (02/12/2026): este arquivo vai para o navegador em toda página (o contador da lista fica no
+ * cabeçalho), e o zod pesava 31 KB com gzip em cada uma (docs/seguranca-e-desempenho.md, "Medidas"). A conferência é a
+ * mesma do esquema antigo: tipos, limites e só os campos conhecidos.
+ */
+const isInt = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value);
+const isString = (value: unknown): value is string => typeof value === 'string';
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** A entrada salva, só com os campos conhecidos, ou `null` quando não confere. */
+function toQuoteItem(entry: unknown): QuoteItem | null {
+  if (!isRecord(entry)) return null;
+  const { productId, slug, locale, name, image, finishes, quantity, note } = entry;
+  if (!isInt(productId) || productId <= 0) return null;
+  if (!isString(slug) || slug.length < 1 || !isString(name) || name.length < 1) return null;
+  if (locale !== 'pt' && locale !== 'en') return null;
+  if (image !== null && !(isRecord(image) && isString(image.src) && isString(image.alt))) return null;
+  if (!Array.isArray(finishes) || finishes.length > MAX_FINISHES) return null;
+  const cleanFinishes: QuoteItem['finishes'] = [];
+  for (const finish of finishes) {
+    if (!isRecord(finish) || !isInt(finish.id) || !isString(finish.group) || !isString(finish.name))
+      return null;
+    if (finish.code !== null && !isString(finish.code)) return null;
+    cleanFinishes.push({ id: finish.id, group: finish.group, name: finish.name, code: finish.code });
+  }
+  if (!isInt(quantity) || quantity < 1 || quantity > MAX_QUANTITY) return null;
+  if (!isString(note) || note.length > MAX_NOTE_LENGTH) return null;
+  return {
+    productId,
+    slug,
+    locale,
+    name,
+    image: image === null ? null : { src: image.src as string, alt: image.alt as string },
+    finishes: cleanFinishes,
+    quantity,
+    note,
+  };
+}
 
 /** Lê o que está salvo, descartando entradas inválidas (inclusive o formato do protótipo). */
 export function parseStoredItems(raw: string | null): QuoteItem[] {
@@ -104,9 +128,9 @@ export function parseStoredItems(raw: string | null): QuoteItem[] {
   }
   const items: QuoteItem[] = [];
   for (const entry of data) {
-    const parsed = itemSchema.safeParse(entry);
-    if (parsed.success) {
-      items.push(parsed.data);
+    const item = toQuoteItem(entry);
+    if (item) {
+      items.push(item);
     }
   }
   return items.slice(0, MAX_QUOTE_ITEMS);

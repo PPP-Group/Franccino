@@ -1,0 +1,141 @@
+{
+  "margin": 1.1,
+  "routes": {
+    "/[locale]": {
+      "jsKb": 238,
+      "cssKb": 38
+    },
+    "/[locale]/[...rest]": {
+      "jsKb": 232,
+      "cssKb": 38
+    },
+    "/[locale]/collections": {
+      "jsKb": 232,
+      "cssKb": 38
+    },
+    "/[locale]/collections/[slug]": {
+      "jsKb": 246,
+      "cssKb": 38
+    },
+    "/[locale]/contact": {
+      "jsKb": 239,
+      "cssKb": 38
+    },
+    "/[locale]/cookies": {
+      "jsKb": 236,
+      "cssKb": 38
+    },
+    "/[locale]/designers": {
+      "jsKb": 232,
+      "cssKb": 38
+    },
+    "/[locale]/designers/[slug]": {
+      "jsKb": 244,
+      "cssKb": 38
+    },
+    "/[locale]/downloads": {
+      "jsKb": 232,
+      "cssKb": 38
+    },
+    "/[locale]/downloads/blocks": {
+      "jsKb": 238,
+      "cssKb": 38
+    },
+    "/[locale]/downloads/catalogs": {
+      "jsKb": 234,
+      "cssKb": 38
+    },
+    "/[locale]/factory": {
+      "jsKb": 241,
+      "cssKb": 38
+    },
+    "/[locale]/faq": {
+      "jsKb": 236,
+      "cssKb": 38
+    },
+    "/[locale]/finishes": {
+      "jsKb": 233,
+      "cssKb": 38
+    },
+    "/[locale]/ideas": {
+      "jsKb": 241,
+      "cssKb": 38
+    },
+    "/[locale]/indoor": {
+      "jsKb": 245,
+      "cssKb": 38
+    },
+    "/[locale]/indoor/[category]": {
+      "jsKb": 245,
+      "cssKb": 38
+    },
+    "/[locale]/launches": {
+      "jsKb": 243,
+      "cssKb": 38
+    },
+    "/[locale]/launches/[slug]": {
+      "jsKb": 240,
+      "cssKb": 38
+    },
+    "/[locale]/outdoor": {
+      "jsKb": 245,
+      "cssKb": 38
+    },
+    "/[locale]/outdoor/[category]": {
+      "jsKb": 245,
+      "cssKb": 38
+    },
+    "/[locale]/partner": {
+      "jsKb": 239,
+      "cssKb": 38
+    },
+    "/[locale]/privacy": {
+      "jsKb": 236,
+      "cssKb": 38
+    },
+    "/[locale]/products": {
+      "jsKb": 245,
+      "cssKb": 38
+    },
+    "/[locale]/products/[slug]": {
+      "jsKb": 251,
+      "cssKb": 38
+    },
+    "/[locale]/projects": {
+      "jsKb": 234,
+      "cssKb": 38
+    },
+    "/[locale]/projects/[slug]": {
+      "jsKb": 239,
+      "cssKb": 38
+    },
+    "/[locale]/quote-list": {
+      "jsKb": 241,
+      "cssKb": 38
+    },
+    "/[locale]/room-planner": {
+      "jsKb": 271,
+      "cssKb": 38
+    },
+    "/[locale]/search": {
+      "jsKb": 235,
+      "cssKb": 38
+    },
+    "/[locale]/shared-list/[code]": {
+      "jsKb": 232,
+      "cssKb": 38
+    },
+    "/[locale]/site-map": {
+      "jsKb": 232,
+      "cssKb": 38
+    },
+    "/[locale]/stores": {
+      "jsKb": 238,
+      "cssKb": 38
+    },
+    "/[locale]/terms": {
+      "jsKb": 236,
+      "cssKb": 38
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { VideoFacade } from '@/components/media/VideoFacade';
+import { buildSrcSet } from '@/lib/images/srcset';
 import type { PageVideo as PageVideoData } from '@/lib/api/types';
 
 /**
@@ -18,7 +19,12 @@ export function PageVideo({ video, title, id }: { video: PageVideoData; title: s
         {title}
       </h2>
       <div className="block-video" style={{ ['--video-ratio' as string]: String(ratio) }}>
-        <VideoFacade title={title} src={video.url} poster={poster?.src ?? null} />
+        <VideoFacade
+          title={title}
+          src={video.url}
+          poster={poster?.src ?? null}
+          posterSrcSet={poster ? buildSrcSet(poster) || null : null}
+        />
       </div>
     </section>
   );

@@ -21,6 +21,10 @@
 		?X-Robots-Tag "noindex, nofollow"
 	}
 
+	# As fotos e vídeos vêm de outro domínio que o site: sem isto o navegador esconde o tamanho e o tempo de cada um, e
+	# não dá para medir o peso das páginas (docs/seguranca-e-desempenho.md, "Medidas"). Só tempos, nenhum dado.
+	header /storage/* Timing-Allow-Origin *
+
 	@media_cors {
 		path /storage/*
 		header_regexp Origin "{$MEDIA_CORS_ORIGINS}"

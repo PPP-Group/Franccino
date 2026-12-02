@@ -15,7 +15,7 @@ import {
   subscribeConsent,
   type ConsentCategories,
 } from '@/lib/consent/store';
-import { getPublicEnv } from '@/lib/env';
+import { getPublicEnv } from '@/lib/env-public';
 import { useIsClient } from '@/lib/ui/use-is-client';
 
 const getServerCategories = () => null;
