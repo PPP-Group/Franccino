@@ -284,7 +284,8 @@ class ImportController extends Controller
             $product = Product::withTrashed()->where('sku', $item['sku'])->first();
             $isNew = $product === null;
             if ($isNew) {
-                $product = new Product;
+                // Texto e medidas chegam depois (a planilha não traz); as colunas não aceitam vazio no MySQL.
+                $product = new Product(['description' => ['pt' => ''], 'dimensions' => []]);
                 $product->sku = $item['sku'];
                 $product->setTranslations('name', array_filter($item['name']));
                 $product->setTranslation('slug', 'pt', $this->freeProductSlug($item['name']['pt']));
