@@ -16,7 +16,7 @@ const SEARCH_FROM = 6;
  * você está?", e leva ao WhatsApp da loja daquela cidade (com mais de uma loja, a pessoa escolhe). "Outra cidade" vai
  * para o WhatsApp de orçamentos da Franccino. A mensagem já vem escrita, com o nome da loja.
  *
- * Desde 02/12/2026: aparece junto com o botão "Topo" (depois do banner da home ou ao rolar, `useScrolledPast`), e a
+ * Desde 02/12/2026: aparece junto com o botão "Topo" (a partir de 240 px rolados, `useScrolledPast`), e a
  * lista tem um campo para procurar a cidade e os estados como filtro, para ninguém precisar rolar até achar.
  */
 export function WhatsappButton({ cities, fallback }: { cities: WhatsappCity[]; fallback: string | null }) {

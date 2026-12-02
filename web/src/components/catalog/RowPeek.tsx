@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ApiImage } from '@/components/media/ApiImage';
 import type { Image } from '@/lib/api/types';
 import { PREVIEW_COUNT } from '@/lib/catalog/technical';
 import { naturalBox, naturalPhoto, peekBox, peekPosition } from '@/lib/catalog/row-peek';
 import { PeekPhotos, peekSize } from './PeekPhotos';
 import { REDUCED_MOTION } from '@/lib/ui/use-reduced-motion';
+import { useIsClient } from '@/lib/ui/use-is-client';
 
 /** Só com mouse de verdade: no toque não há "passar por cima", e a prévia cobriria a tabela. */
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
@@ -53,6 +55,12 @@ export function RowPeek({
   natural?: boolean;
 }) {
   const layerRef = useRef<HTMLDivElement | null>(null);
+  // Onde a prévia foi posta na página: as linhas (`container`) são procuradas a partir daqui.
+  const anchorRef = useRef<HTMLSpanElement | null>(null);
+  // A prévia vai para o fim do `<body>` (02/12/2026): dentro do painel da busca, que rola, a última linha tinha as
+  // fotos cortadas; e os painéis com vidro mudam a referência do `position: fixed`.
+  const isClient = useIsClient();
+  const host = isClient ? document.body : null;
   const [activeId, setActiveId] = useState<number | null>(null);
   const [shownId, setShownId] = useState<number | null>(null);
   // Quantas fotos cada linha abre (a caixa muda de largura com elas).
@@ -70,7 +78,7 @@ export function RowPeek({
 
   useEffect(() => {
     const layer = layerRef.current;
-    const body = layer?.parentElement?.querySelector<HTMLElement>(container);
+    const body = anchorRef.current?.parentElement?.querySelector<HTMLElement>(container);
     if (!layer || !body || !window.matchMedia(FINE_POINTER).matches) {
       return;
     }
@@ -151,16 +159,21 @@ export function RowPeek({
       body.removeEventListener('pointerleave', hide);
       window.removeEventListener('scroll', hide);
     };
-  }, [container, beside]);
+  }, [container, beside, host]);
 
   const shown = items.find((item) => item.id === shownId);
   const photos = shown ? shown.images.slice(0, natural ? 1 : PREVIEW_COUNT) : [];
   const photo = natural && photos[0] ? naturalPhoto(photos[0].width, photos[0].height) : null;
   const box = photo ? naturalBox(photos[0].width, photos[0].height) : shown ? peekSize(shown) : peekBox(1);
-  return (
+  const layer = (
     <div
       ref={layerRef}
-      className={['row-peek', className, activeId !== null && shown ? 'is-visible' : '']
+      className={[
+        'row-peek',
+        natural ? 'row-peek--natural' : '',
+        className,
+        activeId !== null && shown ? 'is-visible' : '',
+      ]
         .filter(Boolean)
         .join(' ')}
       style={{ width: box.width, height: box.height }}
@@ -179,5 +192,11 @@ export function RowPeek({
         )
       ) : null}
     </div>
+  );
+  return (
+    <>
+      <span ref={anchorRef} hidden />
+      {host ? createPortal(layer, host) : null}
+    </>
   );
 }
