@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { RowPeek, type RowPeekItem } from '@/components/catalog/RowPeek';
 import { Icon } from '@/components/ui/Icon';
+import { usePathname as useUrlPathname } from 'next/navigation';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { AreaMenuCategory, AreaMenuKey, NavMenuKey, NavMenus, NavTabImages } from './area-menu';
 import { HeaderSearch } from './HeaderSearch';
@@ -124,10 +125,12 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
     navRef.current?.querySelector<HTMLElement>(`#nav-panel-${panel} a`)?.focus();
   }, [panel]);
 
-  // Trocar de página fecha o menu e o painel.
-  const [lastPathname, setLastPathname] = useState(pathname);
-  if (pathname !== lastPathname) {
-    setLastPathname(pathname);
+  // Trocar de página fecha o menu e o painel. Pelo endereço de verdade: o `pathname` acima é o modelo da rota, igual de
+  // uma coleção (ou categoria) para outra (02/12/2026).
+  const url = useUrlPathname();
+  const [lastPathname, setLastPathname] = useState(url);
+  if (url !== lastPathname) {
+    setLastPathname(url);
     setOpen(false);
     setPanel(null);
   }

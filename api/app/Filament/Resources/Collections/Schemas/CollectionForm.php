@@ -47,9 +47,17 @@ class CollectionForm
                     ->label(__('Cover'))
                     ->collection('cover')
                     ->image(),
+                SpatieMediaLibraryFileUpload::make('cover_en')
+                    ->label(__('Cover in English (optional)'))
+                    ->collection('cover_en')
+                    ->image(),
                 SpatieMediaLibraryFileUpload::make('card')
                     ->label(__('Card art (collections page)'))
                     ->collection('card')
+                    ->image(),
+                SpatieMediaLibraryFileUpload::make('card_en')
+                    ->label(__('Card art in English (optional)'))
+                    ->collection('card_en')
                     ->image(),
                 SpatieMediaLibraryFileUpload::make('gallery')
                     ->label(__('Gallery'))

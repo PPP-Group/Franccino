@@ -2,7 +2,7 @@
 
 Documento de passagem de contexto, para continuar o trabalho em outra conta ou sessão. As seções 1 a 11 fecham a
 sessão de 2026-09-30 a 2026-10-04; as seções 12 em diante registram cada sessão seguinte, em ordem. Cada seção
-descreve o estado do dia dela: **o estado atual é o da última seção** (45, de 19/11/2026). Quando uma seção antiga
+descreve o estado do dia dela: **o estado atual é o da última seção** (54, de 02/12/2026). Quando uma seção antiga
 diz que um PR está aberto ou que não há outras branches, vale o que vem depois.
 
 - **Estado técnico detalhado do projeto** (fases P1–P5, ledgers, pendências de contrato):
@@ -2251,3 +2251,58 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   código vem da planilha extraída do site antigo (coluna "Cód. planilha"); peças com mais de um código (versões AL e MD
   da Gana e da Shangai, Mesas laterais Pino, Cone e Lua...) ficam com os códigos separados por " / ". Com e sem braço
   dividem o mesmo código, como na planilha da Franccino. A Mesa de cabeceira Isa ficou com o 60.
+
+## 54. 02/12/2026 (tarde): peças novas em 404 e capas em fundo branco
+
+- **Peças novas em 404 (PR #208):** as 84 peças publicadas hoje respondiam 404 no site. O `dynamicParams = false` do
+  layout `[locale]` (16/11, para barrar robôs) valia para todas as rotas abaixo dele: peça, coleção, designer ou
+  lançamento criados depois do build só abriam no deploy seguinte. Saiu do layout; o idioma inválido continua em 404
+  pela guarda do layout e por uma guarda nova na página inicial. Conferido num build de produção com uma peça só
+  pré-gerada: a nova passou de 404 para 200, e `/wp-login.php` e peça inexistente continuam 404. Na `main` pelo #209.
+- **Capas (lista `/pt/lista/djrx7jj2` do Pedro Ivo e as 84 peças novas):** fundo cinza ou preto, filetes finos nas bordas
+  e capa de lado ou virada para a direita. Para cada peça, a foto escolhida é a diagonal com a frente para a esquerda
+  (nas compridas, a ponta direita mais perto) e, sem ela, a de frente. A foto passou por recorte (rembg, modelo
+  BiRefNet, rodado fora do servidor) e foi posta em fundo branco puro, 4:3, sem sombra, com a mesma margem.
+  - 88 capas enviadas pela importação (`/api/import/media`); em 20 peças a foto escolhida era outra, e a capa antiga
+    foi para a galeria antes (`products_cover_from_gallery`).
+  - Conferidas pela API: as 90 capas (82 novas e 8 antigas da lista) com a borda 100% branca.
+  - Espelho Ambar e Espelho Jaspe ficaram com a capa original (já em fundo branco): o recorte tirava o vidro.
+  - Fotos pequenas (300 a 1000 px) ficam um pouco moles; precisam do original em alta (Puff Jelly, Mesa lateral Bella,
+    Mesa lateral Haida, Poltrona Grécia, entre outras).
+  - Sem foto virada para a esquerda nem de frente, ficaram com a melhor que havia: Banco Porto, Poltrona Jelly, Puff Lago
+    e Puff Terezinha.
+  - Peças com foto sem fundo (`cutout`) feita da capa antiga: refazer quando a capa mudou de ângulo (ex.: Banqueta Lisa).
+- **Ferramenta:** `design/recortes/capa_branca.py` (capa em fundo branco); o `design/recortes/recortar.py` continua
+  servindo para a foto sem fundo do carrossel.
+
+### 54.1 02/12/2026 (noite): segunda rodada das capas, recortes, coleções em inglês e revisão do painel
+
+- **Capas, segunda rodada:** fundo colorido, filetes ou sombra comprida até a borda em Cadeira Toé, Cadeira Sopro, Poltrona
+  Orvalho, Cadeira Austria, Mesa de centro Pedras, Mesa de jantar ARP e Banco ARP; refeitas em fundo branco puro, sem
+  sombra. Sofá Datini e Puff Dara estavam virados para a direita: espelhados. Puff Jelly com borda pixelada: a foto
+  passou por super-resolução (EDSR x4, OpenCV) antes do recorte. Banco Porto voltou ao lado original (o espelho o virava
+  para a direita); Bandeja Capri, Poltrona Jelly, Puff Lago e Puff Terezinha espelhados.
+- **Sofá Royale:** o carrossel mostrava a foto sem fundo da capa antiga (de costas) e a galeria tinha sofás de outros
+  modelos (fotos 2002, 2003, 2267 e 2823 removidas). Banco ARP: as fotos de mesa (2667, 2668) saíram e a capa é a 2665.
+- **Capa que muda em um lugar muda em todos (PR #213):** a foto sem fundo (`cutout`) é feita da capa; quando chega capa
+  nova, ou uma foto da galeria vira capa, a foto sem fundo antiga sai (`ClearsStaleCutout`) e o carrossel usa a capa até
+  chegar outra. A API de gestão avisa. As fotos sem fundo das 73 peças que tinham uma foram refeitas da capa atual.
+- **Busca do cabeçalho (PR #213):** às vezes abria a peça sem animação e a lista de sugestões ficava por cima. O
+  `usePathname` do next-intl devolve o modelo da rota (`/products/[slug]`), igual entre duas peças: a busca não via a
+  troca de página. Agora usa o caminho real (`next/navigation`), também no menu. "Mais peças de {designer}" com o mesmo
+  título das outras esteiras.
+- **Lista de desejos:** botão "Limpar lista", com o segundo toque para confirmar (PR #211).
+- **Coleções em inglês (PR #215):** a coleção tinha uma capa só, e a arte em inglês enviada pelo painel trocou a do
+  português (Traço: o cartão em português foi devolvido pela lista do site antigo). Agora há "Capa em inglês" e "Arte do
+  cartão em inglês" (`cover_en`, `card_en`), opcionais, no painel, na API de gestão e na importação; a API pública usa a
+  versão em inglês em `locale=en`. Depois do deploy: enviar as artes do zip "artes das coleções (02-12) EN" (banner e
+  cartão das 11 coleções) pela importação, `collection=cover_en` e `card_en`.
+- **Alternadores (PR #216):** Grade/Downloads e Fotos/3D retos no meio; a metade escolhida preenche o lado inteiro.
+- **Revisão do painel (PR #218):** texto em inglês vazio (`<p></p>`) escondia o português no `/en`; editor só com o que
+  o site mostra; apagar categoria ou grupo em uso dava erro 500; reordenar e ligar peças não avisava o site; reordenar
+  peças com filtro bagunçava a ordem; arquivos e links novos iam para o topo; a API de gestão apagava os outros textos do
+  aviso de cookies. Ficam para depois: imagem do banner e da página em inglês (mesmo caso da coleção), variações vistas
+  só de um lado no painel, pontos clicáveis que somem ao trocar a foto e arquivos técnicos que ficam no disco quando o
+  dono é apagado.
+- **CI:** a `develop` estava vermelha no job `api` por um teste do #212 (dois designers com o mesmo endereço no MySQL);
+  corrigido no #217.

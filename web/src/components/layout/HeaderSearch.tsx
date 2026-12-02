@@ -17,7 +17,8 @@ import { MorphImage } from '@/components/media/MorphImage';
 import { AreaDot } from '@/components/ui/AreaDot';
 import { Icon } from '@/components/ui/Icon';
 import type { Locale } from '@/i18n/config';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { usePathname } from 'next/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { formatDimension } from '@/lib/format/dimensions';
 import { normalizeSuggestQuery, type Suggestion } from '@/lib/search/suggest';
 import { morphName, morphTypes } from '@/lib/ui/morph';
@@ -57,6 +58,9 @@ export function HeaderSearch() {
     diameter: tDimensions('diameter'),
   };
   const router = useRouter();
+  // O endereço de verdade (`next/navigation`), não o do next-intl: com `pathnames`, aquele devolve o modelo da rota
+  // (`/products/[slug]`), igual de uma peça para outra. Buscando numa página de peça e abrindo outra peça, a lista não
+  // fechava e ficava cobrindo a página nova, sem a foto que cresce (retorno de 02/12/2026).
   const pathname = usePathname();
   const listId = useId();
   const [open, setOpen] = useState(false);

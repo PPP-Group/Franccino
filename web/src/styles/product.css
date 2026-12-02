@@ -1311,10 +1311,6 @@ a.colors__item:focus-visible {
   padding-block: var(--section-y-tight);
 }
 
-.pdp-designer .pdp-label {
-  margin-bottom: var(--space-5);
-}
-
 .pdp-swatches .finish-card__swatch,
 .pdp-swatches button {
   width: 72px;

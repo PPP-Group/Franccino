@@ -41,7 +41,7 @@ class CollectionResource extends CollectionCardResource
                 ->map(fn (Designer $designer) => Refs::designer($designer))
                 ->all(),
             'products' => ProductCardResource::collection($products)->toArray($request),
-            'seo' => Refs::seo($collection, $collection->getFirstMedia('cover'), $name),
+            'seo' => Refs::seo($collection, $collection->localizedMedia('cover'), $name),
             'locale_fallback' => Localized::missing($collection, ['name', 'summary', 'description']),
             'slugs' => collect(Locales::all())
                 ->mapWithKeys(fn (string $locale) => [$locale => $collection->getTranslation('slug', $locale, false) ?: null])
