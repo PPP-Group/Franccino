@@ -2274,3 +2274,35 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   - Peças com foto sem fundo (`cutout`) feita da capa antiga: refazer quando a capa mudou de ângulo (ex.: Banqueta Lisa).
 - **Ferramenta:** `design/recortes/capa_branca.py` (capa em fundo branco); o `design/recortes/recortar.py` continua
   servindo para a foto sem fundo do carrossel.
+
+### 54.1 02/12/2026 (noite): segunda rodada das capas, recortes, coleções em inglês e revisão do painel
+
+- **Capas, segunda rodada:** fundo colorido, filetes ou sombra comprida até a borda em Cadeira Toé, Cadeira Sopro, Poltrona
+  Orvalho, Cadeira Austria, Mesa de centro Pedras, Mesa de jantar ARP e Banco ARP; refeitas em fundo branco puro, sem
+  sombra. Sofá Datini e Puff Dara estavam virados para a direita: espelhados. Puff Jelly com borda pixelada: a foto
+  passou por super-resolução (EDSR x4, OpenCV) antes do recorte. Banco Porto voltou ao lado original (o espelho o virava
+  para a direita); Bandeja Capri, Poltrona Jelly, Puff Lago e Puff Terezinha espelhados.
+- **Sofá Royale:** o carrossel mostrava a foto sem fundo da capa antiga (de costas) e a galeria tinha sofás de outros
+  modelos (fotos 2002, 2003, 2267 e 2823 removidas). Banco ARP: as fotos de mesa (2667, 2668) saíram e a capa é a 2665.
+- **Capa que muda em um lugar muda em todos (PR #213):** a foto sem fundo (`cutout`) é feita da capa; quando chega capa
+  nova, ou uma foto da galeria vira capa, a foto sem fundo antiga sai (`ClearsStaleCutout`) e o carrossel usa a capa até
+  chegar outra. A API de gestão avisa. As fotos sem fundo das 73 peças que tinham uma foram refeitas da capa atual.
+- **Busca do cabeçalho (PR #213):** às vezes abria a peça sem animação e a lista de sugestões ficava por cima. O
+  `usePathname` do next-intl devolve o modelo da rota (`/products/[slug]`), igual entre duas peças: a busca não via a
+  troca de página. Agora usa o caminho real (`next/navigation`), também no menu. "Mais peças de {designer}" com o mesmo
+  título das outras esteiras.
+- **Lista de desejos:** botão "Limpar lista", com o segundo toque para confirmar (PR #211).
+- **Coleções em inglês (PR #215):** a coleção tinha uma capa só, e a arte em inglês enviada pelo painel trocou a do
+  português (Traço: o cartão em português foi devolvido pela lista do site antigo). Agora há "Capa em inglês" e "Arte do
+  cartão em inglês" (`cover_en`, `card_en`), opcionais, no painel, na API de gestão e na importação; a API pública usa a
+  versão em inglês em `locale=en`. Depois do deploy: enviar as artes do zip "artes das coleções (02-12) EN" (banner e
+  cartão das 11 coleções) pela importação, `collection=cover_en` e `card_en`.
+- **Alternadores (PR #216):** Grade/Downloads e Fotos/3D retos no meio; a metade escolhida preenche o lado inteiro.
+- **Revisão do painel (PR #218):** texto em inglês vazio (`<p></p>`) escondia o português no `/en`; editor só com o que
+  o site mostra; apagar categoria ou grupo em uso dava erro 500; reordenar e ligar peças não avisava o site; reordenar
+  peças com filtro bagunçava a ordem; arquivos e links novos iam para o topo; a API de gestão apagava os outros textos do
+  aviso de cookies. Ficam para depois: imagem do banner e da página em inglês (mesmo caso da coleção), variações vistas
+  só de um lado no painel, pontos clicáveis que somem ao trocar a foto e arquivos técnicos que ficam no disco quando o
+  dono é apagado.
+- **CI:** a `develop` estava vermelha no job `api` por um teste do #212 (dois designers com o mesmo endereço no MySQL);
+  corrigido no #217.
