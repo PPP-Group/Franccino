@@ -137,6 +137,10 @@ final class Settings
     {
         foreach ($input as $name => $value) {
             if (array_key_exists($name, self::FIELDS) || in_array($name, ['contact_recipients', 'footer_documents', 'tutorial_videos', 'cookie_banner'], true)) {
+                // O aviso de cookies muda só os textos e idiomas enviados: o resto continua (revisão do painel, 02/12/2026).
+                if ($name === 'cookie_banner' && is_array($value)) {
+                    $value = array_replace_recursive((array) $settings->cookie_banner, $value);
+                }
                 $settings->{$name} = is_string($value) ? trim($value) : $value;
             }
         }

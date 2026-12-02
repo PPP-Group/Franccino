@@ -454,7 +454,8 @@ it('fills the sheet code of existing pieces by address, without overwriting a co
     config(['franccino.import.token' => 'abc123']);
     $auth = ['Authorization' => 'Bearer abc123'];
     $chair = publishedProduct(['sku' => null]);
-    $coded = publishedProduct(['sku' => '999']);
+    // Segunda peça com a mesma área, categoria e designer: `publishedProduct()` de novo repetiria os endereços (único no MySQL).
+    $coded = Product::factory()->for($chair->area)->for($chair->category)->for($chair->designer)->create(['sku' => '999', 'is_published' => true]);
     $slug = fn (Product $p) => $p->getTranslation('slug', 'pt');
 
     $this->postJson('/api/import/products', ['items' => [

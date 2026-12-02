@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\FinishGroups\Tables;
 
+use App\Filament\Support\BlocksDeleteInUse;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -26,11 +27,11 @@ class FinishGroupsTable
             ->reorderable('sort_order')
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                BlocksDeleteInUse::one(DeleteAction::make()),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    BlocksDeleteInUse::many(DeleteBulkAction::make()),
                 ]),
             ]);
     }

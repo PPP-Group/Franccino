@@ -121,7 +121,9 @@ final class Resources
                 ],
                 'media' => [
                     'cover' => ['kind' => 'image', 'single' => true, 'description' => 'Capa.'],
+                    'cover_en' => ['kind' => 'image', 'single' => true, 'description' => 'Capa do site em inglês (opcional; sem ela, vale a capa).'],
                     'card' => ['kind' => 'image', 'single' => true, 'description' => 'Arte do cartão na página Coleções (900 × 576, com o nome da coleção).'],
+                    'card_en' => ['kind' => 'image', 'single' => true, 'description' => 'Arte do cartão do site em inglês (opcional; sem ela, vale a arte do cartão).'],
                     'gallery' => ['kind' => 'image', 'single' => false, 'description' => 'Fotos.'],
                     'video' => ['kind' => 'video', 'single' => true, 'description' => 'Filme (MP4).'],
                     'video_poster' => ['kind' => 'image', 'single' => true, 'description' => 'Capa do filme.'],

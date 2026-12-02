@@ -137,6 +137,37 @@ function useShareLink(items: QuoteItem[], locale: Locale) {
   };
 }
 
+/**
+ * Limpa a lista inteira (pedido de 02/12/2026). Dois toques: o primeiro pede a confirmação, que volta sozinha depois de
+ * alguns segundos, para ninguém apagar a lista por engano.
+ */
+function ClearListButton({ onCleared }: { onCleared: () => void }) {
+  const t = useTranslations('quote');
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const timer = window.setTimeout(() => setArmed(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [armed]);
+
+  function click() {
+    if (!armed) {
+      setArmed(true);
+      return;
+    }
+    quoteActions.clear();
+    showToast({ text: t('cleared') });
+    onCleared();
+  }
+
+  return (
+    <button type="button" className="quote-clear" onClick={click} aria-live="polite">
+      <Icon name="trash" />
+      <span>{armed ? t('clearConfirm') : t('clear')}</span>
+    </button>
+  );
+}
+
 export function QuoteListView({ whatsapp }: { whatsapp: string | null }) {
   const t = useTranslations('quote');
   const common = useTranslations('common');
@@ -236,7 +267,10 @@ export function QuoteListView({ whatsapp }: { whatsapp: string | null }) {
           </h1>
           <p className="lead">{t('intro')}</p>
         </div>
-        <p className="meta num">{t('pieces', { count: totalQuantity(items) })}</p>
+        <div className="quote-head__side">
+          <p className="meta num">{t('pieces', { count: totalQuantity(items) })}</p>
+          <ClearListButton onCleared={() => titleRef.current?.focus()} />
+        </div>
       </div>
       <div className="quote">
         <ul className="quote-items">

@@ -36,6 +36,7 @@ use App\Models\Redirect;
 use App\Models\Scene;
 use App\Models\Store;
 use App\Models\User;
+use App\Observers\ClearsStaleCutout;
 use App\Observers\RecordsActivity;
 use App\Observers\RevalidatesFrontend;
 use App\Policies\AdminOnlyPolicy;
@@ -44,10 +45,14 @@ use App\Policies\FixedRecordPolicy;
 use App\Policies\InboxPolicy;
 use App\Policies\UserPolicy;
 use App\Support\ContentLocale;
+use App\Support\EmptyHtml;
 use App\Support\FrontendRevalidator;
 use App\Support\Locales;
 use Filament\Forms\Components\Field;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Tables\Table;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -149,6 +154,44 @@ class AppServiceProvider extends ServiceProvider
     {
         SpatieMediaLibraryFileUpload::configureUsing(PanelUploads::configure(...));
 
+        // Editor de texto do painel: só o que o site mostra (RichText::sanitize). Tabela, imagem, alinhamento e
+        // sublinhado eram gravados e sumiam no site (revisão do painel, 02/12/2026).
+        RichEditor::configureUsing(fn (RichEditor $editor) => $editor
+            ->toolbarButtons([['h2', 'h3'], ['bold', 'italic', 'link'], ['bulletList', 'orderedList', 'blockquote']])
+            ->fileAttachments(false));
+
+        // Arrastar para reordenar grava direto no banco, sem evento do modelo: avisa o site das listas da tabela e, num
+        // relation manager, também do dono (peças de uma coleção, acabamentos de uma peça).
+        Table::configureUsing(fn (Table $table) => $table->afterReordering(function () use ($table): void {
+            $classes = [$table->getModel()];
+            $livewire = $table->getLivewire();
+            if ($livewire instanceof RelationManager) {
+                $classes[] = $livewire->getOwnerRecord()::class;
+            }
+            foreach ($classes as $class) {
+                app(FrontendRevalidator::class)->queue(...(RevalidatesFrontend::TAGS[$class] ?? []));
+            }
+        }));
+
+        // Caixa de texto vazia no editor vira `<p></p>`: sai do idioma, para o inglês cair no português.
+        Event::listen('eloquent.saving: *', function (string $event, array $payload): void {
+            $model = $payload[0] ?? null;
+            if (! $model instanceof Model || ! method_exists($model, 'getTranslatableAttributes')
+                || ! method_exists($model, 'getTranslations') || ! method_exists($model, 'replaceTranslations')) {
+                return;
+            }
+            foreach ($model->getTranslatableAttributes() as $attribute) {
+                if (! $model->isDirty($attribute)) {
+                    continue;
+                }
+                $translations = $model->getTranslations($attribute);
+                $kept = array_filter($translations, fn (mixed $value): bool => ! EmptyHtml::is($value));
+                if (count($kept) !== count($translations)) {
+                    $model->replaceTranslations($attribute, $kept);
+                }
+            }
+        });
+
         // Dica embaixo de cada campo do painel (lang/pt_BR/panel-help.php). Um helperText escrito no formulário vale
         // por cima desta, porque é aplicado depois.
         Field::configureUsing(
@@ -187,6 +230,7 @@ class AppServiceProvider extends ServiceProvider
             $model::observe(RevalidatesFrontend::class);
         }
         Media::observe(RevalidatesFrontend::class);
+        Media::observe(ClearsStaleCutout::class);
 
         Event::listen(SettingsSaved::class, fn () => $this->app->make(FrontendRevalidator::class)->queue('settings'));
 
