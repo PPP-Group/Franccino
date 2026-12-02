@@ -422,7 +422,11 @@ export default async function ProductPage({ params }: Props) {
             <DesignerStrip designer={designer} pieces={[]} bare />
             {designerPieces.length > 0 ? (
               <div className="wrap" data-reveal>
-                <h3 className="pdp-label">{t('pdp.moreBy', { name: designer.name })}</h3>
+                {/* Mesmo título das outras esteiras ("Mais em…", "Peças que você viu"); antes era o rótulo pequeno das
+                    seções da ficha, com outra fonte (02/12/2026). */}
+                <div className="section-head">
+                  <h2 id="designer-pieces-title">{t('pdp.moreBy', { name: designer.name })}</h2>
+                </div>
                 <ProductRail
                   label={t('pdp.moreBy', { name: designer.name })}
                   products={designerPieces}
