@@ -2,6 +2,7 @@
 
 use App\Enums\ProductFileType;
 use App\Models\Banner;
+use App\Models\Collection;
 use App\Models\Designer;
 use App\Models\Finish;
 use App\Models\Page;
@@ -409,4 +410,37 @@ it('replaces the text of a page block and removes a block', function () {
     expect($page->fresh()->content)->toHaveCount(1)
         ->and($page->fresh()->content[0]['type'])->toBe('rich_text')
         ->and($page->fresh()->content[0]['data']['body'])->toBe(['pt' => '<p>Novo</p>']);
+});
+
+it('registers pieces from the product sheet by code, as drafts, without duplicating them', function () {
+    config(['franccino.import.token' => 'abc123']);
+    $auth = ['Authorization' => 'Bearer abc123'];
+    $chair = publishedProduct();
+    area('outdoor');
+    $collection = Collection::factory()->create(['slug' => ['pt' => 'colecao-origem']]);
+    $payload = ['items' => [
+        ['sku' => '230', 'name' => ['pt' => 'Cadeira Lion'], 'area' => 'outdoor', 'category' => 'cadeiras',
+            'designer' => 'andrea-zanocchi', 'collection' => 'colecao-origem'],
+        ['sku' => '231', 'name' => ['pt' => 'Cadeira Aura'], 'area' => 'indoor', 'category' => 'cadeiras'],
+        ['sku' => '232', 'name' => ['pt' => 'Mesa X'], 'area' => 'indoor', 'category' => 'nao-existe'],
+    ]];
+
+    $this->postJson('/api/import/products', $payload, $auth)->assertOk()
+        ->assertJsonCount(2, 'data.created')
+        ->assertJsonPath('data.created.1.slug', 'cadeira-aura-2')
+        ->assertJsonPath('data.not_found', ['232: categoria nao-existe']);
+
+    $lion = Product::query()->where('sku', '230')->sole();
+    expect($lion->is_published)->toBeFalse()
+        ->and($lion->getTranslation('slug', 'pt'))->toBe('cadeira-lion')
+        ->and($lion->area->key->value)->toBe('outdoor')
+        ->and($lion->category_id)->toBe($chair->category_id)
+        ->and($lion->designer_id)->toBe($chair->designer_id)
+        ->and($lion->collections()->pluck('collections.id')->all())->toBe([$collection->id]);
+
+    // De novo: nada duplica, e a peça que existe só é atualizada.
+    $this->postJson('/api/import/products', $payload, $auth)->assertOk()
+        ->assertJsonCount(0, 'data.created')
+        ->assertJsonCount(2, 'data.updated');
+    expect(Product::query()->where('sku', '230')->count())->toBe(1);
 });

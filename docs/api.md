@@ -431,16 +431,17 @@ Rotas internas da equipe, fora do `/api/v1` (o site não as usa), para subir fot
 pelo repositório (2026-11-07). Só existem com `CONTENT_IMPORT_TOKEN` preenchida na API (sem ela, 404); o token vai em
 `Authorization: Bearer` (errado: 401). Limite: 240 pedidos por minuto. Exemplos em `design/recortes/LEIA-ME.md`.
 
-| Rota                            | Corpo                                                                                                             | Resposta                                               |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `POST /api/import/media`        | multipart: `target`, `key`, `collection`, `file` (jpg, png ou webp, até 30 MB), `source?`                         | 201 `{ data: { id, collection } }`                     |
-| `POST /api/import/media/remove` | JSON: `target`, `key`, `collection`, `ids` (ids das fotos)                                                        | 200 `{ data: { removed, not_found } }`                 |
-| `POST /api/import/files`        | multipart: `target`, `key`, `type`, `title`, `title_en?`, `published?`, `file` (até 200 MB)                       | 201 ou 200 `{ data: { id, replaced, size } }`          |
-| `POST /api/import/finishes`     | JSON: `groups[]` com `name{pt,en}` e `finishes[]` (`code`, `name{pt,en}`, `description?`, `products?` = slugs pt) | 200 `{ data: { finishes, linked, not_found } }`        |
-| `POST /api/import/image-points` | JSON: `items[]` com `media_id` ou `scene_id`, `title?`, `points[]` (`x`, `y`, `product` = slug pt)                | 200 `{ data: { scenes, points, removed, not_found } }` |
-| `POST /api/import/covers`       | JSON no formato de `api/database/data/covers/*.json`                                                              | 202 `{ data: { queued, version } }` (fila)             |
-| `POST /api/import/content`      | JSON no formato de `api/database/data/wordpress/*.json` (só preenche o que está vazio)                            | 202 `{ data: { queued, version } }` (fila)             |
-| `POST /api/import/translations` | JSON no formato de `api/database/data/translations/*.json` (só preenche o que não tem tradução)                   | 202 `{ data: { queued, version } }` (fila)             |
+| Rota                            | Corpo                                                                                                                                | Resposta                                               |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `POST /api/import/media`        | multipart: `target`, `key`, `collection`, `file` (jpg, png ou webp, até 30 MB), `source?`                                            | 201 `{ data: { id, collection } }`                     |
+| `POST /api/import/media/remove` | JSON: `target`, `key`, `collection`, `ids` (ids das fotos)                                                                           | 200 `{ data: { removed, not_found } }`                 |
+| `POST /api/import/files`        | multipart: `target`, `key`, `type`, `title`, `title_en?`, `published?`, `file` (até 200 MB)                                          | 201 ou 200 `{ data: { id, replaced, size } }`          |
+| `POST /api/import/finishes`     | JSON: `groups[]` com `name{pt,en}` e `finishes[]` (`code`, `name{pt,en}`, `description?`, `products?` = slugs pt)                    | 200 `{ data: { finishes, linked, not_found } }`        |
+| `POST /api/import/products`     | JSON: `items[]` com `sku`, `name{pt,en?}`, `area` (`indoor`/`outdoor`), `category`, `designer?`, `collection?` (slugs), `published?` | 200 `{ data: { created, updated, not_found } }`        |
+| `POST /api/import/image-points` | JSON: `items[]` com `media_id` ou `scene_id`, `title?`, `points[]` (`x`, `y`, `product` = slug pt)                                   | 200 `{ data: { scenes, points, removed, not_found } }` |
+| `POST /api/import/covers`       | JSON no formato de `api/database/data/covers/*.json`                                                                                 | 202 `{ data: { queued, version } }` (fila)             |
+| `POST /api/import/content`      | JSON no formato de `api/database/data/wordpress/*.json` (só preenche o que está vazio)                                               | 202 `{ data: { queued, version } }` (fila)             |
+| `POST /api/import/translations` | JSON no formato de `api/database/data/translations/*.json` (só preenche o que não tem tradução)                                      | 202 `{ data: { queued, version } }` (fila)             |
 
 `target` e coleções: `product` (`cover`, `gallery`, `cutout`; `key` = slug pt), `project` (`cover`, `gallery`, `video`, `video_poster`; `key`
 = slug pt), `store` (`image`), `client` (`logo`) e `scene` (`image`), estes com `key` = id, e `banner` (`image`,
@@ -476,6 +477,11 @@ Drive); um id de outro registro ou de outra coleção não é tocado e volta em 
 `/api/import/finishes` (2026-11-13) cria ou atualiza os grupos (pelo nome em português) e os acabamentos (pelo `code`),
 publicados, e liga cada acabamento às peças de `products` sem tirar as ligações que já existem. A foto da amostra vai
 por `/api/import/media` com `target=finish`, `key` = código e `collection=swatch`.
+
+`/api/import/products` (2026-12-02) cadastra peças da planilha de produtos da Franccino pelo código (`sku`). A peça nova
+entra como rascunho (fora do site) até ganhar fotos, a menos que venha `published: true`; o endereço em pt sai do nome
+(com `-2`, `-3`... se já houver). A peça que já existe pelo código só ganha o designer, se não tiver, e a coleção; nome,
+área e categoria ficam como estão. Categoria, designer ou coleção que não existem voltam em `not_found`.
 
 `/api/import/image-points` (2026-11-13) troca os pontos de cada foto pelos da lista: `media_id` aponta uma foto do
 site (o `id` da `Image`) e `scene_id`, um ambiente que já existe (ex.: o de um projeto). Lista de pontos vazia tira os
