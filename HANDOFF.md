@@ -2177,3 +2177,16 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
 - **Foto que flutua no menu do topo (e na busca):** ia parar longe do ponteiro, às vezes abaixo do painel. O vidro
   (`backdrop-filter`) do painel faz o `position: fixed` da prévia contar a partir do painel, não da janela. O `RowPeek`
   agora mede onde fica o canto da prévia e desconta.
+
+### 50.3 02/12/2026: botões na segunda seção, fotos do hover, coleções do designer e menu recolhido
+
+- **Topo e WhatsApp:** aparecem a partir de 240 px rolados em todas as páginas; na home, quando a segunda seção sobe
+  (esperar o fim do banner fazia os dois aparecerem só na terceira). Somem com o menu recolhido aberto.
+- **Fotos que flutuam no hover:** a prévia (`RowPeek`) vai para o fim do `<body>` por portal. Na busca, a última linha
+  tinha as fotos cortadas pelo painel que rola. Nas opções dos filtros e do menu, a foto tinha faixas brancas dos lados:
+  a classe `row-peek--natural` (foto preenchendo o quadro) nunca era posta. Borda das fotos em `--line-strong`, para a
+  foto de fundo branco não sumir na página branca.
+- **Coleções na página do designer (e na página Coleções):** o cartão com a arte "COLEÇÃO X" voltou a fazer a foto
+  crescer até o banner da coleção e voltar (estava desligado porque a arte e o banner são fotos diferentes).
+- **Menu recolhido (celular e zoom grande):** o mesmo vidro da busca, fosco em cima e papel sólido embaixo; o painel de
+  dentro sem um segundo desfoque.

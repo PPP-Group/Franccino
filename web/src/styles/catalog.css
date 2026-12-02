@@ -155,7 +155,8 @@
   place-items: center;
   overflow: hidden;
   background: var(--paper);
-  border: 1px solid var(--line);
+  /* Fio mais firme (02/12/2026): as fotos de peça têm fundo branco e, sobre a página branca, a borda sumia. */
+  border: 1px solid var(--line-strong);
   rotate: var(--peek-rotate, 0deg);
 }
 

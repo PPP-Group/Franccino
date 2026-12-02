@@ -531,7 +531,20 @@ body:has(.hero--full) #conteudo {
     left: 0;
     right: 0;
     padding: var(--space-3) var(--gutter) var(--space-6);
-    background: var(--paper);
+    /*
+      O mesmo vidro da busca (02/12/2026): fosco logo abaixo do cabeçalho e, devagar, papel sólido, para os itens
+      ficarem com o contraste de sempre. Um pouco mais opaco que o cabeçalho (85%), porque aqui o vidro fica atrás de
+      texto. O fundo rola junto com o menu (`local`).
+    */
+    background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--paper) 85%, transparent) 0,
+        color-mix(in srgb, var(--paper) 85%, transparent) var(--space-6),
+        var(--paper) calc(var(--space-6) + var(--space-10))
+      )
+      local;
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
     border-bottom: 1px solid var(--line);
     font-size: var(--fs-lead);
     max-height: calc(100dvh - var(--header));
@@ -576,6 +589,9 @@ body:has(.hero--full) #conteudo {
     position: static;
     border-bottom: 0;
     background: transparent;
+    /* Dentro do menu recolhido, o vidro já é o do menu: sem um segundo desfoque por cima. */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .nav-panel .wrap {

@@ -996,6 +996,13 @@
   color: var(--paper);
 }
 
+/* Menu recolhido aberto (celular ou zoom grande): os dois botões flutuantes saem de cima dos itens do menu. */
+html:has(.nav.is-open) .wa,
+html:has(.nav.is-open) .scroll-top {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* WhatsApp aberto: o painel sobe por cima, e o "Topo" sai do caminho. */
 .wa.is-open ~ .scroll-top,
 html:has(.wa.is-open) .scroll-top {
