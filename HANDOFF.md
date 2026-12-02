@@ -2100,7 +2100,7 @@ Branch `claude/ajustes-01-12`, saída da `develop`.
 - Peças novas com foto (reunião de 27/11): a planilha não está no Drive compartilhado.
 - Capa de costas do Sofá Royale e pontos errados nas fotos (lista do Matheus); foto de Lançamentos (Matheus).
 
-## 49. 01/12/2026: segurança e desempenho, lote 1 (decisões do VTX Tap aplicadas aqui)
+## 51. 01/12/2026: segurança e desempenho, lote 1 (decisões do VTX Tap aplicadas aqui)
 
 O Pedro trouxe as decisões de segurança e desempenho do VTX Tap; o estado de cada item, traduzido para esta stack, está
 em `docs/seguranca-e-desempenho.md`. O lote 1:
@@ -2198,7 +2198,7 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   primeira coleção e "Ver a coleção" (`getCollection` na página da peça, esteira `scope="collection"`). Sem coleção,
   nada aparece.
 
-## 50. 02/12/2026: segurança e desempenho, lote 2 (medidas e orçamento)
+## 52. 02/12/2026: segurança e desempenho, lote 2 (medidas e orçamento)
 
 - **Medidas no preview** (Chrome, build de produção), em `docs/seguranca-e-desempenho.md`, "Medidas": o que mais pesa é
   a distância até o servidor (~45 KB/s, contra ~240 KB/s de um CDN pela mesma conexão); CDN na frente fica com a
