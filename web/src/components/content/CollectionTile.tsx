@@ -27,8 +27,9 @@ export function CollectionTile({
   priority?: boolean;
 }) {
   const common = useTranslations('common');
-  // Com a arte do cartão (o nome escrito na foto, como no site antigo; 30/11/2026), ela entra inteira, sem recorte; a
-  // foto que cresce até o banner fica só com a capa (são fotos diferentes).
+  // Com a arte do cartão (o nome escrito na foto, como no site antigo; 30/11/2026), ela entra inteira, sem recorte. A
+  // foto cresce até o banner da coleção e volta mesmo com a arte (02/12/2026): só a foto de destino anda, partindo da
+  // caixa do cartão.
   const card = collection.card ?? null;
   return (
     <CoverTile
@@ -42,7 +43,7 @@ export function CollectionTile({
           : fixedBoxCoverSizes(collection.cover, TILE_RATIO, TILE_SLOTS)
       }
       priority={priority}
-      morph={card ? undefined : morphName('collection', collection.slug)}
+      morph={morphName('collection', collection.slug)}
       art={Boolean(card)}
     />
   );

@@ -13,7 +13,7 @@ export function scrollToTop() {
 
 /**
  * Botão "Topo" flutuante, logo acima do WhatsApp, do mesmo tamanho (pedido de 01/12/2026). Aparece junto com o WhatsApp,
- * depois do banner da home ou de 240 px rolados nas outras páginas (`useScrolledPast`), e some quando o rodapé entra na tela, onde já há o "Topo" do rodapé. Também marca o `<html>` com
+ * a partir de 240 px rolados (`useScrolledPast`; na home, quando a segunda seção sobe), e some quando o rodapé entra na tela, onde já há o "Topo" do rodapé. Também marca o `<html>` com
  * `data-footer-in-view`, para o botão do WhatsApp trocar de cor sobre o rodapé escuro.
  */
 export function ScrollTop() {
