@@ -2246,3 +2246,8 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
 - **Falta, da Franccino:** descrição, medidas e materiais (PDF "Franccino - pecas novas, dados para o site (02-12)",
   entregue ao Pedro Ivo, fora do repositório); confirmar a Málaga em aço e a Mesa de cabeceira El; retrato e texto de
   Flávio Moreira e Angélica Araújo.
+- **Código da planilha (Referência) em todas as peças:** as 400 peças que vieram do site antigo não tinham código. O
+  `POST /api/import/products` aceita `slug` e `sku` (PR #212) e grava o código só onde está vazio. A correspondência peça →
+  código vem da planilha extraída do site antigo (coluna "Cód. planilha"); peças com mais de um código (versões AL e MD
+  da Gana e da Shangai, Mesas laterais Pino, Cone e Lua...) ficam com os códigos separados por " / ". Com e sem braço
+  dividem o mesmo código, como na planilha da Franccino. A Mesa de cabeceira Isa ficou com o 60.

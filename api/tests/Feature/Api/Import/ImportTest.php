@@ -449,3 +449,25 @@ it('registers pieces from the product sheet by code, as drafts, without duplicat
     $this->postJson('/api/import/products', ['items' => [$payload['items'][0]]], $auth)->assertOk();
     expect($lion->fresh()->is_published)->toBeTrue();
 });
+
+it('fills the sheet code of existing pieces by address, without overwriting a code', function () {
+    config(['franccino.import.token' => 'abc123']);
+    $auth = ['Authorization' => 'Bearer abc123'];
+    $chair = publishedProduct(['sku' => null]);
+    // Segunda peça com a mesma área, categoria e designer: `publishedProduct()` de novo repetiria os endereços (único no MySQL).
+    $coded = Product::factory()->for($chair->area)->for($chair->category)->for($chair->designer)->create(['sku' => '999', 'is_published' => true]);
+    $slug = fn (Product $p) => $p->getTranslation('slug', 'pt');
+
+    $this->postJson('/api/import/products', ['items' => [
+        ['slug' => $slug($chair), 'sku' => '13578'],
+        ['slug' => $slug($coded), 'sku' => '111'],
+        ['slug' => 'nao-existe', 'sku' => '222'],
+    ]], $auth)->assertOk()
+        ->assertJsonCount(0, 'data.created')
+        ->assertJsonPath('data.updated.0.sku', '13578')
+        ->assertJsonCount(1, 'data.updated')
+        ->assertJsonPath('data.not_found.0', '222: peça nao-existe');
+
+    expect($chair->fresh()->sku)->toBe('13578')
+        ->and($coded->fresh()->sku)->toBe('999');
+});
