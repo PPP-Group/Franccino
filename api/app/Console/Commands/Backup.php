@@ -73,17 +73,30 @@ class Backup extends Command
         $zip = new ZipArchive;
         $zip->open($zipPath, ZipArchive::CREATE);
         $zip->addFile($database, 'database.sqlite');
+        $added = 1;
         foreach (['media' => storage_path('app/public/media'), 'downloads' => storage_path('app/private/downloads')] as $name => $root) {
             if (! File::isDirectory($root)) {
                 continue;
             }
             foreach (File::allFiles($root) as $file) {
                 /** @var SplFileInfo $file */
-                $zip->addFile($file->getPathname(), $name.'/'.$file->getRelativePathname());
+                $zip->addFile($file->getPathname(), $name.'/'.str_replace('\\', '/', $file->getRelativePathname()));
+                $added++;
             }
         }
-        $zip->close();
+        $closed = $zip->close();
         File::delete($database);
+
+        $problem = $closed ? self::verifyZip($zipPath, $added) : 'o zip não fechou';
+        if ($problem !== null) {
+            File::delete($zipPath);
+            PanelAlerts::send('backup-failed', __('guides.dashboard.alerts.backup_failed_title'), __('guides.dashboard.alerts.backup_failed_body', [
+                'reason' => $problem,
+            ]));
+            $this->error("O zip não passou na conferência: {$problem}");
+
+            return self::FAILURE;
+        }
 
         $this->prune($dir, 'files-*.zip', (int) config('franccino.backups.keep_files'));
         $this->info("Backup com arquivos: {$zipPath}");
@@ -117,6 +130,50 @@ class Backup extends Command
             }
         } catch (\Throwable $exception) {
             return Str::limit($exception->getMessage(), 120);
+        }
+
+        return null;
+    }
+
+    /**
+     * O zip abre, tem todos os arquivos que entraram e cada um é lido até o fim, com o tamanho e a soma (CRC) que o
+     * zip guarda. Devolve o problema, ou null.
+     */
+    public static function verifyZip(string $path, int $expected): ?string
+    {
+        $zip = new ZipArchive;
+        if ($zip->open($path, ZipArchive::CHECKCONS) !== true) {
+            return 'o zip não abre';
+        }
+        try {
+            if ($zip->numFiles !== $expected) {
+                return "o zip tem {$zip->numFiles} de {$expected} arquivos";
+            }
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                $name = (string) $zip->getNameIndex($i);
+                $stream = $zip->getStreamIndex($i);
+                if ($stream === false) {
+                    return 'não deu para ler '.Str::limit($name, 60);
+                }
+                $sum = hash_init('crc32b');
+                $read = 0;
+                while (! feof($stream)) {
+                    $chunk = @fread($stream, 1048576);
+                    if ($chunk === false) {
+                        break;
+                    }
+                    $read += strlen($chunk);
+                    hash_update($sum, $chunk);
+                }
+                fclose($stream);
+                $stat = $zip->statIndex($i);
+                // A leitura em partes não acusa soma errada sozinha: um byte trocado passava.
+                if ($stat === false || $read !== $stat['size'] || hash_final($sum) !== sprintf('%08x', $stat['crc'] & 0xFFFFFFFF)) {
+                    return 'arquivo estragado: '.Str::limit($name, 60);
+                }
+            }
+        } finally {
+            $zip->close();
         }
 
         return null;

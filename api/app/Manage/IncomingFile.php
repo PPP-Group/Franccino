@@ -67,7 +67,12 @@ final class IncomingFile
      */
     public static function contentMatches(string $path, string $kind): bool
     {
-        $head = (string) @file_get_contents($path, false, null, 0, 16);
+        return self::bytesMatch((string) @file_get_contents($path, false, null, 0, 16), $kind);
+    }
+
+    /** Os primeiros 16 bytes de cada formato; o painel usa a mesma conferência (`App\Rules\FileContent`). */
+    public static function bytesMatch(string $head, string $kind): bool
+    {
         $jpeg = str_starts_with($head, "\xFF\xD8\xFF");
         $png = str_starts_with($head, "\x89PNG\r\n\x1A\n");
         $webp = str_starts_with($head, 'RIFF') && substr($head, 8, 4) === 'WEBP';

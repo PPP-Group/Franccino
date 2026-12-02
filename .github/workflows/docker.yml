@@ -14,6 +14,8 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'scripts/perf-pages.mjs'
+      - 'scripts/load-test.mjs'
+      - 'scripts/ci-demo-images.php'
       - '.github/workflows/docker.yml'
 
 concurrency:
@@ -54,11 +56,35 @@ jobs:
           curl -fsS -u franccino:preview2026 -o /dev/null http://localhost:3000/pt
           curl -fsS -u franccino:preview2026 -o /dev/null http://localhost:3000/en
           curl -fsS -u franccino:preview2026 -o /dev/null http://localhost:3000/pt/produtos
+      # O catálogo de demonstração com fotos geradas aqui (nenhum pedido ao site da Franccino): as medidas valem para
+      # páginas com peças e fotos.
+      - name: Carrega o catálogo de demonstração
+        run: |
+          set -e
+          docker compose -f compose.preview.yaml cp scripts/ci-demo-images.php api:/tmp/ci-demo-images.php
+          docker compose -f compose.preview.yaml exec -T api php artisan tinker --execute="require '/tmp/ci-demo-images.php';"
+          docker compose -f compose.preview.yaml exec -T api php artisan db:seed --class=DemoContentSeeder --force
+          # As fotos são reduzidas pela fila: sem esperar, as páginas sairiam com os originais.
+          left=
+          for i in $(seq 1 150); do
+            left=$(docker compose -f compose.preview.yaml exec -T api php artisan tinker --execute="echo DB::table('jobs')->count();" | tr -dc 0-9)
+            if [ "$left" = "0" ]; then break; fi
+            echo "tarefas na fila: ${left:-?}"
+            sleep 5
+          done
+          test "$left" = "0"
+          curl -fsS -u franccino:preview2026 http://localhost:3000/pt/produtos | grep -q 'href="/pt/produtos/[a-z0-9-]'
       # O tempo das páginas num celular lento, na imagem de produção (docs/seguranca-e-desempenho.md, "Orçamento").
       - name: Mede as páginas
+        id: perf
         env:
           PERF_BASIC_AUTH: franccino:preview2026
         run: node scripts/perf-pages.mjs http://localhost:3000
+      - name: Teste de carga
+        if: success() || steps.perf.conclusion == 'failure'
+        env:
+          PERF_BASIC_AUTH: franccino:preview2026
+        run: node scripts/load-test.mjs http://localhost:3000 http://localhost:8000
       - name: Logs em caso de falha
         if: failure()
         run: docker compose -f compose.preview.yaml logs --tail 200

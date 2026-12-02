@@ -7,6 +7,7 @@ use App\Filament\Support\CommonFields;
 use App\Filament\Support\Translatable;
 use App\Models\Line;
 use App\Models\Product;
+use App\Rules\FileContent;
 use App\Support\Locales;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Repeater;
@@ -241,6 +242,7 @@ class ProductForm
                 ->disk('downloads')
                 ->visibility('private')
                 ->acceptedFileTypes(['model/gltf-binary', 'application/octet-stream'])
+                ->rule(new FileContent('glb'))
                 ->maxSize(config('franccino.uploads.model_3d_max_kb')),
             Toggle::make('is_3d_enabled')
                 ->label(__('3D enabled')),
