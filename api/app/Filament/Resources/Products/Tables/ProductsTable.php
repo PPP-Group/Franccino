@@ -105,7 +105,10 @@ class ProductsTable
                 TrashedFilter::make(),
             ])
             ->defaultSort('sort_order')
-            ->reorderable('sort_order')
+            // Só reordena a lista inteira: com filtro ou busca, a ordem 1..n das linhas à vista batia com a das outras
+            // peças (revisão do painel, 02/12/2026).
+            ->reorderable('sort_order', condition: fn (Table $table): bool => $table->getFilterIndicators() === []
+                && blank(method_exists($table->getLivewire(), 'getTableSearch') ? $table->getLivewire()->getTableSearch() : null))
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),

@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\ProductFile;
 use App\Support\CoverFromGallery;
 use App\Support\ImagePresenter;
+use App\Support\InUse;
 use BackedEnum;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -235,6 +236,10 @@ final class ResourceHandler
     {
         $this->authorize('delete', $record);
         $this->checkVersion($record);
+        $reason = InUse::reason($record);
+        if ($reason !== null) {
+            throw new ApiProblem(409, 'em_uso', 'Em uso', $reason);
+        }
         $record->delete();
 
         return new Result(200, ['data' => ['id' => $record->getKey(), 'deleted' => true]]);

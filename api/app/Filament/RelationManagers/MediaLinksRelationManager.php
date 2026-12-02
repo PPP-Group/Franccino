@@ -87,6 +87,8 @@ class MediaLinksRelationManager extends RelationManager
             ])
             ->headerActions([
                 CreateAction::make()
+                    // Entra no fim da lista, como pela API (antes ficava com 0 e ia para o topo).
+                    ->mutateDataUsing(fn (array $data): array => [...$data, 'sort_order' => (int) $this->getRelationship()->max('sort_order') + 1])
                     ->visible(fn (): bool => ! $this->reachedLimit()),
             ])
             ->description(fn (): ?string => $this->getOwnerRecord() instanceof Product

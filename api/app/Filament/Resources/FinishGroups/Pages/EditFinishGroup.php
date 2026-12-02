@@ -4,6 +4,7 @@ namespace App\Filament\Resources\FinishGroups\Pages;
 
 use App\Filament\Concerns\HydratesTranslations;
 use App\Filament\Resources\FinishGroups\FinishGroupResource;
+use App\Filament\Support\BlocksDeleteInUse;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -16,7 +17,7 @@ class EditFinishGroup extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            BlocksDeleteInUse::one(DeleteAction::make()),
         ];
     }
 }
