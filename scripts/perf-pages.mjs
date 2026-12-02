@@ -20,7 +20,7 @@ const base = (process.argv[2] ?? 'http://localhost:3000').replace(/\/$/, '');
 const write = process.argv.includes('--write');
 const limitsPath = join(fileURLToPath(new URL('..', import.meta.url)), 'web', 'perf-pages.json');
 const RUNS = 3;
-const PAGES = ['/pt', '/pt/produtos', '/pt/colecoes', '/pt/lojas', '/pt/sala-para-montar'];
+const PAGES = ['/pt', '/pt/produtos', '/pt/colecoes', '/pt/lojas', '/pt/contato'];
 const chrome =
   process.env.CHROME_PATH ??
   ['/usr/bin/google-chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find((p) => existsSync(p));
