@@ -256,10 +256,12 @@ class ImportController extends Controller
         $data = $request->validate([
             'items' => ['required', 'array', 'min:1', 'max:200'],
             'items.*.sku' => ['required', 'string', 'max:255'],
-            'items.*.name.pt' => ['required', 'string', 'max:160'],
+            // Com `slug` (pt), só grava o código na peça que já existe; sem ele, a peça vem da planilha inteira.
+            'items.*.slug' => ['nullable', 'string', 'max:160'],
+            'items.*.name.pt' => ['required_without:items.*.slug', 'string', 'max:160'],
             'items.*.name.en' => ['nullable', 'string', 'max:160'],
-            'items.*.area' => ['required', Rule::in(['indoor', 'outdoor'])],
-            'items.*.category' => ['required', 'string', 'max:120'],
+            'items.*.area' => ['required_without:items.*.slug', Rule::in(['indoor', 'outdoor'])],
+            'items.*.category' => ['required_without:items.*.slug', 'string', 'max:120'],
             'items.*.designer' => ['nullable', 'string', 'max:120'],
             'items.*.collection' => ['nullable', 'string', 'max:120'],
             'items.*.published' => ['sometimes', 'boolean'],
@@ -269,6 +271,22 @@ class ImportController extends Controller
         $updated = [];
         $missing = [];
         foreach ($data['items'] as $item) {
+            if (filled($item['slug'] ?? null)) {
+                // Código da planilha nas peças que vieram do site antigo (02/12/2026): só preenche o que está vazio.
+                $product = Product::withTrashed()->where('slug->pt', $item['slug'])->first();
+                if ($product === null) {
+                    $missing[] = $item['sku'].': peça '.$item['slug'];
+
+                    continue;
+                }
+                if (blank($product->sku)) {
+                    $product->sku = $item['sku'];
+                    $product->save();
+                    $updated[] = ['sku' => $item['sku'], 'slug' => $item['slug']];
+                }
+
+                continue;
+            }
             $category = Category::query()->where('slug->pt', $item['category'])->first();
             $area = Area::query()->where('key', $item['area'])->first();
             if ($category === null || $area === null) {
