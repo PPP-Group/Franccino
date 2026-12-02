@@ -2,7 +2,7 @@
 
 Documento de passagem de contexto, para continuar o trabalho em outra conta ou sessão. As seções 1 a 11 fecham a
 sessão de 2026-09-30 a 2026-10-04; as seções 12 em diante registram cada sessão seguinte, em ordem. Cada seção
-descreve o estado do dia dela: **o estado atual é o da última seção** (45, de 19/11/2026). Quando uma seção antiga
+descreve o estado do dia dela: **o estado atual é o da última seção** (54, de 02/12/2026). Quando uma seção antiga
 diz que um PR está aberto ou que não há outras branches, vale o que vem depois.
 
 - **Estado técnico detalhado do projeto** (fases P1–P5, ledgers, pendências de contrato):
@@ -2246,3 +2246,26 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
 - **Falta, da Franccino:** descrição, medidas e materiais (PDF "Franccino - pecas novas, dados para o site (02-12)",
   entregue ao Pedro Ivo, fora do repositório); confirmar a Málaga em aço e a Mesa de cabeceira El; retrato e texto de
   Flávio Moreira e Angélica Araújo.
+
+## 54. 02/12/2026 (tarde): peças novas em 404 e capas em fundo branco
+
+- **Peças novas em 404 (PR #208):** as 84 peças publicadas hoje respondiam 404 no site. O `dynamicParams = false` do
+  layout `[locale]` (16/11, para barrar robôs) valia para todas as rotas abaixo dele: peça, coleção, designer ou
+  lançamento criados depois do build só abriam no deploy seguinte. Saiu do layout; o idioma inválido continua em 404
+  pela guarda do layout e por uma guarda nova na página inicial. Conferido num build de produção com uma peça só
+  pré-gerada: a nova passou de 404 para 200, e `/wp-login.php` e peça inexistente continuam 404. Na `main` pelo #209.
+- **Capas (lista `/pt/lista/djrx7jj2` do Pedro Ivo e as 84 peças novas):** fundo cinza ou preto, filetes finos nas bordas
+  e capa de lado ou virada para a direita. Para cada peça, a foto escolhida é a diagonal com a frente para a esquerda
+  (nas compridas, a ponta direita mais perto) e, sem ela, a de frente. A foto passou por recorte (rembg, modelo
+  BiRefNet, rodado fora do servidor) e foi posta em fundo branco puro, 4:3, sem sombra, com a mesma margem.
+  - 88 capas enviadas pela importação (`/api/import/media`); em 20 peças a foto escolhida era outra, e a capa antiga
+    foi para a galeria antes (`products_cover_from_gallery`).
+  - Conferidas pela API: as 90 capas (82 novas e 8 antigas da lista) com a borda 100% branca.
+  - Espelho Ambar e Espelho Jaspe ficaram com a capa original (já em fundo branco): o recorte tirava o vidro.
+  - Fotos pequenas (300 a 1000 px) ficam um pouco moles; precisam do original em alta (Puff Jelly, Mesa lateral Bella,
+    Mesa lateral Haida, Poltrona Grécia, entre outras).
+  - Sem foto virada para a esquerda nem de frente, ficaram com a melhor que havia: Banco Porto, Poltrona Jelly, Puff Lago
+    e Puff Terezinha.
+  - Peças com foto sem fundo (`cutout`) feita da capa antiga: refazer quando a capa mudou de ângulo (ex.: Banqueta Lisa).
+- **Ferramenta:** `design/recortes/capa_branca.py` (capa em fundo branco); o `design/recortes/recortar.py` continua
+  servindo para a foto sem fundo do carrossel.
