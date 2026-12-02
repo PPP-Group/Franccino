@@ -433,7 +433,7 @@ it('registers pieces from the product sheet by code, as drafts, without duplicat
     $lion = Product::query()->where('sku', '230')->sole();
     expect($lion->is_published)->toBeFalse()
         ->and($lion->getTranslation('slug', 'pt'))->toBe('cadeira-lion')
-        ->and($lion->area->key)->toBe('outdoor')
+        ->and($lion->area->key->value)->toBe('outdoor')
         ->and($lion->category_id)->toBe($chair->category_id)
         ->and($lion->designer_id)->toBe($chair->designer_id)
         ->and($lion->collections()->pluck('collections.id')->all())->toBe([$collection->id]);
