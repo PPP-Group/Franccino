@@ -91,7 +91,7 @@ type ProductCard = {
   category: CategoryRef;
   designer: DesignerRef | null;
   cover: Image | null;
-  cutout: Image | null; // foto sem fundo (PNG/WebP transparente) do carrossel de lançamentos e coleções; null sem ela
+  cutout: Image | null; // foto sem fundo (PNG/WebP transparente) do carrossel de lançamentos e coleções; null sem ela. Feita da capa: quando a capa muda (painel, importação ou API de gestão), a antiga sai sozinha e o carrossel usa a capa
   is_new: boolean; // está num lançamento publicado e entrou nele há menos de um ano (18/11/2026)
   color: string | null; // nome da cor desta peça, quando ela está num grupo de cores (16/11/2026)
   colors: Array<{ id: number; slug: string; name: string; color: string | null; cover: Image | null }>; // a mesma peça nas outras cores publicadas, sem esta; [] fora de grupo

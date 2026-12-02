@@ -206,7 +206,7 @@ final class Catalog
                     'path' => $base.'/{id}/cover',
                     'scope' => $write,
                     'title' => 'Trocar a capa por uma foto da galeria',
-                    'description' => 'A foto da galeria vira a capa; a capa antiga vai para a galeria. Na peça, a capa é a foto na diagonal virada para a esquerda (sem ela, a de frente). Se a peça tiver foto sem fundo (`cutout`), ela foi feita da capa antiga: avise a pessoa.',
+                    'description' => 'A foto da galeria vira a capa; a capa antiga vai para a galeria. Na peça, a capa é a foto na diagonal virada para a esquerda (sem ela, a de frente). A foto sem fundo (`cutout`) feita da capa antiga sai sozinha: o carrossel passa a usar a capa nova até chegar outra.',
                     'input' => self::object($idField + ['media_id' => ['type' => 'integer', 'description' => 'Id da foto da galeria.']], ['id', 'media_id']),
                     'handler' => ['cover_from_gallery', $key],
                     'destructive' => true,

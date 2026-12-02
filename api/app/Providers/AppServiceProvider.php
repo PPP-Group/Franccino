@@ -36,6 +36,7 @@ use App\Models\Redirect;
 use App\Models\Scene;
 use App\Models\Store;
 use App\Models\User;
+use App\Observers\ClearsStaleCutout;
 use App\Observers\RecordsActivity;
 use App\Observers\RevalidatesFrontend;
 use App\Policies\AdminOnlyPolicy;
@@ -187,6 +188,7 @@ class AppServiceProvider extends ServiceProvider
             $model::observe(RevalidatesFrontend::class);
         }
         Media::observe(RevalidatesFrontend::class);
+        Media::observe(ClearsStaleCutout::class);
 
         Event::listen(SettingsSaved::class, fn () => $this->app->make(FrontendRevalidator::class)->queue('settings'));
 
