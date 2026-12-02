@@ -2239,6 +2239,10 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   (quando a planilha diz uma coleção do site). Ficaram de fora a Mesa de jantar Málaga em aço e a Mesa de cabeceira El,
   que estão no "Confirmar antes" do PDF. As 2 peças de designers que não estão no site (Flávio Moreira e Angélica
   Araújo) entraram sem designer.
-- **Falta para publicar:** fotos e blocos do Drive (precisa de um `GOOGLE_DRIVE_TOKEN` novo; o de 13/11 expirou) e,
-  da Franccino, descrição, medidas e materiais: PDF "Franccino - pecas novas, dados para o site (02-12)", entregue ao Pedro
-  Ivo, fora do repositório.
+- **Fotos, blocos e publicação (mesmo dia):** `design/drive/pecas_novas.py` (lista `design/drive/2026-12-02-pecas-novas.json`)
+  enviou 177 fotos e 33 blocos (a primeira foto de cada pasta, pelo nome, virou a capa) e publicou as 82 peças com capa
+  (PRs #205 e #206: `published` também na peça que já existe). O site passou de 400 para 482 peças. Banco Domo e Poltrona
+  Nu ficaram em rascunho, sem foto. As capas não foram revistas pela regra da diagonal virada para a esquerda.
+- **Falta, da Franccino:** descrição, medidas e materiais (PDF "Franccino - pecas novas, dados para o site (02-12)",
+  entregue ao Pedro Ivo, fora do repositório); confirmar a Málaga em aço e a Mesa de cabeceira El; retrato e texto de
+  Flávio Moreira e Angélica Araújo.
