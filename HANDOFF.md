@@ -2225,3 +2225,20 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
 - **Testes:** `AttackTest`, `PublicSurfaceTest` (inventário das rotas públicas em `tests/fixtures/public-routes.json`).
 - **Desempenho:** zod fora do navegador de vez; trava de consulta em laço nos testes; aviso semanal de fotos e vídeos
   pesados (`franccino:media:heavy`); tempo das páginas no CI (`scripts/perf-pages.mjs`).
+
+## 51. 02/12/2026: peças novas da planilha da Franccino
+
+- **Levantamento:** o Drive "Site Franccino" tem 86 pastas de peças com foto ou bloco que não estão no site, e 51 pastas
+  vazias. A planilha extraída do site antigo (`_DADOS DOS PRODUTOS EXTRAIDOS DO SITE`, 415 linhas) só tem as peças já
+  publicadas.
+- **Planilha de produtos da Franccino** (SharePoint, enviada pelo Pedro Ivo em 02/12; o link abre sem login): 545 itens em
+  linha, com código, categoria, coleção, designer e indoor/outdoor. As colunas de descrição e de medidas estão vazias.
+- **`POST /api/import/products`** (PRs #202 e #203): cadastra peça pelo código da planilha (`sku`), como rascunho; peça
+  que já existe pelo código só ganha designer e coleção (`docs/api.md`).
+- **No preview:** 84 peças criadas como rascunho (fora do site), com código, nome, área, categoria, designer e coleção
+  (quando a planilha diz uma coleção do site). Ficaram de fora a Mesa de jantar Málaga em aço e a Mesa de cabeceira El,
+  que estão no "Confirmar antes" do PDF. As 2 peças de designers que não estão no site (Flávio Moreira e Angélica
+  Araújo) entraram sem designer.
+- **Falta para publicar:** fotos e blocos do Drive (precisa de um `GOOGLE_DRIVE_TOKEN` novo; o de 13/11 expirou) e,
+  da Franccino, descrição, medidas e materiais: PDF "Franccino - pecas novas, dados para o site (02-12)", entregue ao Pedro
+  Ivo, fora do repositório.

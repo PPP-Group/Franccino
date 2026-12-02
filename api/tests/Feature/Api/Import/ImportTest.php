@@ -443,4 +443,9 @@ it('registers pieces from the product sheet by code, as drafts, without duplicat
         ->assertJsonCount(0, 'data.created')
         ->assertJsonCount(2, 'data.updated');
     expect(Product::query()->where('sku', '230')->count())->toBe(1);
+
+    // Com as fotos no lugar, a mesma lista com `published` põe a peça no site.
+    $payload['items'][0]['published'] = true;
+    $this->postJson('/api/import/products', ['items' => [$payload['items'][0]]], $auth)->assertOk();
+    expect($lion->fresh()->is_published)->toBeTrue();
 });
