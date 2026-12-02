@@ -963,9 +963,26 @@ body:has(.hero--full) #conteudo {
   max-height: calc(100dvh - var(--header));
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--paper);
+  /*
+    O mesmo vidro fosco do cabeçalho e dos menus (01/12/2026). Com sugestões na tela, o vidro vai virando papel sólido
+    logo abaixo do campo, devagar, para a lista ficar legível; o fundo rola junto com o conteúdo (`local`).
+  */
+  --search-glass: color-mix(in srgb, var(--paper) 80%, transparent);
+  background: var(--search-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
+}
+
+.header-search__panel:has(.header-search__list, .header-search__empty) {
+  background: linear-gradient(
+      to bottom,
+      var(--search-glass) 0,
+      var(--search-glass) calc(var(--space-5) + 56px),
+      var(--paper) calc(var(--space-5) + 56px + var(--space-10))
+    )
+    local;
 }
 
 .header-search__panel[hidden] {
