@@ -2,6 +2,8 @@
 
 namespace App\Filament\RelationManagers\Concerns;
 
+use App\Observers\RevalidatesFrontend;
+use App\Support\FrontendRevalidator;
 use Filament\Actions\AttachAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DetachAction;
@@ -30,16 +32,27 @@ trait AttachesInOrder
                 AttachAction::make()
                     ->multiple()
                     ->preloadRecordSelect()
-                    ->after(fn (array $data) => $this->appendInOrder((array) $data['recordId'])),
+                    ->after(function (array $data): void {
+                        $this->appendInOrder((array) $data['recordId']);
+                        $this->revalidateOwner();
+                    }),
             ])
             ->recordActions([
-                DetachAction::make(),
+                DetachAction::make()->after(fn () => $this->revalidateOwner()),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DetachBulkAction::make(),
+                    DetachBulkAction::make()->after(fn () => $this->revalidateOwner()),
                 ]),
             ]);
+    }
+
+    /** Ligar e desligar só grava a tabela do meio, sem evento do modelo: avisa o site do dono e das peças. */
+    private function revalidateOwner(): void
+    {
+        $revalidator = app(FrontendRevalidator::class);
+        $revalidator->queue(...(RevalidatesFrontend::TAGS[$this->getOwnerRecord()::class] ?? []));
+        $revalidator->queue(...(RevalidatesFrontend::TAGS[$this->getRelationship()->getRelated()::class] ?? []));
     }
 
     /** @param  array<int, int|string>  $ids */

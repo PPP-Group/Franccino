@@ -232,6 +232,23 @@ it('edits the texts of the cookie notice, as the panel does', function () {
         ->assertJsonPath('data.cookie_banner.title', 'Your privacy')
         ->assertJsonPath('data.cookie_banner.body', 'Usamos cookies.')
         ->assertJsonPath('data.cookie_banner.analytics', null);
+
+    // Mudar só o inglês do título não apaga o português nem os outros textos.
+    $this->patchJson('/api/manage/v1/settings', ['cookie_banner' => ['title' => ['en' => 'Privacy']]], manage($secret))->assertOk();
+    $banner = app(GeneralSettings::class)->refresh()->cookie_banner;
+    expect($banner['title'])->toBe(['pt' => 'Sua privacidade', 'en' => 'Privacy'])
+        ->and($banner['body']['pt'])->toBe('Usamos cookies.');
+});
+
+it('refuses to delete a category that still has pieces, also in the trash', function () {
+    $product = publishedProduct();
+    $product->delete();
+
+    $this->deleteJson("/api/manage/v1/categories/{$product->category_id}", [], manage(manageKey(['categorias:escrever'])))
+        ->assertStatus(409)
+        ->assertJsonPath('codigo', 'em_uso');
+
+    expect(Category::query()->whereKey($product->category_id)->exists())->toBeTrue();
 });
 
 it('keeps the redirect rules of the panel', function () {
