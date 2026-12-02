@@ -7,6 +7,7 @@ use App\Enums\ProductFileType;
 use App\Http\Controllers\Controller;
 use App\Models\Area;
 use App\Models\Banner;
+use App\Models\Category;
 use App\Models\Client;
 use App\Models\Collection;
 use App\Models\Designer;
@@ -244,6 +245,84 @@ class ImportController extends Controller
      * `downloads` disk, published unless `published=0`. A file with the same original name on the same owner is
      * replaced (the old file is deleted), so a batch can run again after the Franccino updates a block.
      */
+    /**
+     * `POST /api/import/products` (02/12/2026): cadastra peças que só existem na planilha de produtos da Franccino, pelo
+     * código dela (`sku`). Peça nova entra como rascunho (fora do site) até ganhar fotos, a não ser que a lista mande
+     * `published`. Peça que já existe pelo código só ganha o que falta (designer, coleção); nome, área e categoria não
+     * mudam, porque o painel pode ter corrigido. Categoria, designer e coleção vão pelo slug em pt.
+     */
+    public function products(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'items' => ['required', 'array', 'min:1', 'max:200'],
+            'items.*.sku' => ['required', 'string', 'max:255'],
+            'items.*.name.pt' => ['required', 'string', 'max:160'],
+            'items.*.name.en' => ['nullable', 'string', 'max:160'],
+            'items.*.area' => ['required', Rule::in(['indoor', 'outdoor'])],
+            'items.*.category' => ['required', 'string', 'max:120'],
+            'items.*.designer' => ['nullable', 'string', 'max:120'],
+            'items.*.collection' => ['nullable', 'string', 'max:120'],
+            'items.*.published' => ['sometimes', 'boolean'],
+        ]);
+
+        $created = [];
+        $updated = [];
+        $missing = [];
+        foreach ($data['items'] as $item) {
+            $category = Category::query()->where('slug->pt', $item['category'])->first();
+            $area = Area::query()->where('key', $item['area'])->first();
+            if ($category === null || $area === null) {
+                $missing[] = $item['sku'].': categoria '.$item['category'];
+
+                continue;
+            }
+            $designer = filled($item['designer'] ?? null) ? Designer::query()->where('slug', $item['designer'])->first() : null;
+            if (filled($item['designer'] ?? null) && $designer === null) {
+                $missing[] = $item['sku'].': designer '.$item['designer'];
+            }
+
+            $product = Product::withTrashed()->where('sku', $item['sku'])->first();
+            $isNew = $product === null;
+            if ($isNew) {
+                $product = new Product;
+                $product->sku = $item['sku'];
+                $product->setTranslations('name', array_filter($item['name']));
+                $product->setTranslation('slug', 'pt', $this->freeProductSlug($item['name']['pt']));
+                $product->area()->associate($area);
+                $product->category()->associate($category);
+                $product->is_published = (bool) ($item['published'] ?? false);
+            }
+            if ($designer !== null && $product->designer_id === null) {
+                $product->designer()->associate($designer);
+            }
+            $product->save();
+
+            if (filled($item['collection'] ?? null)) {
+                $collection = Collection::query()->where('slug->pt', $item['collection'])->first();
+                $collection === null
+                    ? $missing[] = $item['sku'].': coleção '.$item['collection']
+                    : $product->collections()->syncWithoutDetaching([$collection->id]);
+            }
+
+            $ref = ['sku' => $item['sku'], 'slug' => $product->getTranslation('slug', 'pt')];
+            $isNew ? $created[] = $ref : $updated[] = $ref;
+        }
+
+        return response()->json(['data' => ['created' => $created, 'updated' => $updated, 'not_found' => $missing]]);
+    }
+
+    /** Endereço em pt livre para uma peça nova: o nome em slug e, se já houver, com -2, -3... */
+    private function freeProductSlug(string $name): string
+    {
+        $base = Str::slug($name);
+        $slug = $base;
+        for ($i = 2; Product::withTrashed()->where('slug->pt', $slug)->exists(); $i++) {
+            $slug = $base.'-'.$i;
+        }
+
+        return $slug;
+    }
+
     /**
      * `POST /api/import/finishes`: cria ou atualiza grupos e acabamentos pelo código e liga cada acabamento às peças
      * da lista (sem tirar as ligações que já existem). A foto da amostra vai depois por `/media` (`target=finish`).
