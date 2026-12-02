@@ -344,8 +344,11 @@
       "ambientLabel": "Fotos de uso",
       "moreBy": "Mais peças de {name}",
       "inSpace": "A peça em ambiente",
-      "inSpaceIntro": "Fotos de projetos e ambientes em que a {name} aparece. Os pontos mostram as outras peças da foto."
-    }
+      "inSpaceIntro": "Fotos de projetos e ambientes em que a {name} aparece. Os pontos mostram as outras peças da foto.",
+      "collection": "Coleção"
+    },
+    "sameCollection": "Mais da {collection}",
+    "seeCollection": "Ver a coleção"
   },
   "catalog": {
     "filters": {
