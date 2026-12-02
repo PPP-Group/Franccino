@@ -5,6 +5,12 @@
 `recortar.py` recorta uma foto de estúdio em fundo branco (instruções no topo do arquivo). As ferramentas (`rembg`,
 `numpy`, `scipy`) ficam num ambiente Python à parte, só na máquina de quem gera; não são dependência do site.
 
+## Capa em fundo branco
+
+`capa_branca.py` recorta a peça de qualquer fundo (cinza, preto, estúdio) e a põe em fundo branco puro, 4:3, sem sombra
+nem filete na borda, com a mesma margem em todas as capas (uso no topo do arquivo; mesmo ambiente do `recortar.py`, com o
+modelo `birefnet-general`). Não serve para espelho nem vidro: o recorte tira o vidro.
+
 ## Enviar para a API (sem painel e sem passar pelo repositório)
 
 A API tem a rota de importação `/api/import/*` (docs/api.md, "Importação em massa"). Ela só existe com a variável
