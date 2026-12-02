@@ -51,6 +51,7 @@
     "POST /api/import/media [import.token,throttle:api-import]",
     "POST /api/import/media/remove [import.token,throttle:api-import]",
     "POST /api/import/pages/block [import.token,throttle:api-import]",
+    "POST /api/import/products [import.token,throttle:api-import]",
     "POST /api/import/translations [import.token,throttle:api-import]",
     "POST /api/v1/collections/{slug}/download [throttle:api-downloads]",
     "POST /api/v1/consents [throttle:api-forms]",

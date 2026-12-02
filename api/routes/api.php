@@ -71,6 +71,7 @@ Route::prefix('import')->name('api.import.')->middleware(['no-store', 'import.to
     Route::post('pages/block', [ImportController::class, 'pageBlock'])->name('pages.block');
     Route::post('files', [ImportController::class, 'files'])->name('files');
     Route::post('finishes', [ImportController::class, 'finishes'])->name('finishes');
+    Route::post('products', [ImportController::class, 'products'])->name('products');
     Route::post('image-points', [ImportController::class, 'imagePoints'])->name('image-points');
     Route::post('covers', [ImportController::class, 'covers'])->name('covers');
     Route::post('content', [ImportController::class, 'content'])->name('content');
