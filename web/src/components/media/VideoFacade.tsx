@@ -17,11 +17,17 @@ export function VideoFacade({
   embedUrl = null,
   src = null,
   poster = null,
+  posterSrcSet = null,
 }: {
   title: string;
   embedUrl?: string | null;
   src?: string | null;
   poster?: string | null;
+  /**
+   * As versões reduzidas da capa (`srcset` da API), quando existem: a capa do filme de um projeto ou de uma coleção
+   * saía no arquivo original (369 KB na do Clara Arte) mesmo num celular (docs/seguranca-e-desempenho.md, "Medidas").
+   */
+  posterSrcSet?: string | null;
 }) {
   const t = useTranslations('mediaLinks');
   const [playing, setPlaying] = useState(false);
@@ -46,7 +52,15 @@ export function VideoFacade({
           >
             {poster ? (
               // eslint-disable-next-line @next/next/no-img-element -- capa de bloco do painel, sem conversões da API.
-              <img className="video__poster" src={poster} alt="" loading="lazy" decoding="async" />
+              <img
+                className="video__poster"
+                src={poster}
+                srcSet={posterSrcSet ?? undefined}
+                sizes={posterSrcSet ? '(max-width: 61.25rem) 100vw, 1200px' : undefined}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             ) : null}
             <Icon name="play" />
             <span className="visually-hidden">{t('play', { title })}</span>

@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/config';
 import { Select } from '@/components/ui/Select';
 import { Link } from '@/i18n/navigation';
 import { submitContact, type ContactItem } from '@/lib/api/forms';
-import { getPublicEnv } from '@/lib/env';
+import { getPublicEnv } from '@/lib/env-public';
 import {
   BRAZIL_STATES,
   buildContactPayload,

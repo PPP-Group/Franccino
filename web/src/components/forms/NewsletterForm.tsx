@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/Icon';
 import type { Locale } from '@/i18n/config';
 import { Link } from '@/i18n/navigation';
 import { subscribeNewsletter } from '@/lib/api/forms';
-import { getPublicEnv } from '@/lib/env';
+import { getPublicEnv } from '@/lib/env-public';
 import { EMAIL_PATTERN } from '@/lib/forms/contact';
 import { Turnstile, type TurnstileHandle } from './Turnstile';
 
