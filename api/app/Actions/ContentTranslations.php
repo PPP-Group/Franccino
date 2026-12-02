@@ -124,7 +124,8 @@ final class ContentTranslations
         foreach ($map as $alias => $fields) {
             $class = self::MODELS[$alias];
 
-            $class::query()->each(function (Model $record) use ($alias, $fields, $source, $locale, $force, $dryRun, &$counts, &$used) {
+            // O texto de busca da peça leva o nome do designer: sem o `with`, uma consulta por peça salva.
+            $class::query()->when($class === Product::class, fn ($query) => $query->with('designer'))->each(function (Model $record) use ($alias, $fields, $source, $locale, $force, $dryRun, &$counts, &$used) {
                 $changed = false;
                 $translatable = $this->translatableFields($record);
 

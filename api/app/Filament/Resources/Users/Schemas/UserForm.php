@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Schemas;
 
 use App\Enums\UserRole;
+use App\Filament\Support\RecentCode;
 use App\Models\User;
 use Closure;
 use Filament\Forms\Components\Select;
@@ -58,6 +59,7 @@ class UserForm
                     ->revealable()
                     ->required(fn (string $operation): bool => $operation === 'create')
                     ->dehydrated(false),
+                RecentCode::field(),
             ]);
     }
 }

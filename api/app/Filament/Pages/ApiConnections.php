@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Support\RecentCode;
 use App\Manage\Areas;
 use App\Manage\OAuth;
 use App\Models\Manage\ApiCredential;
@@ -130,6 +131,7 @@ class ApiConnections extends Page implements HasTable
                     Section::make('Permissões por área')
                         ->description('Só quando o atalho acima estiver em "Escolher área por área".')
                         ->schema($areaFields)->columns(2)->collapsible()->collapsed(),
+                    RecentCode::field(),
                 ])
                 ->action(function (array $data): void {
                     $this->createKey($data);

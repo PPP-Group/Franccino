@@ -123,15 +123,13 @@ final class Gateway
         if ($write) {
             $buckets[] = ['manage:write:'.$credential->id, self::WRITES_PER_MINUTE, 60];
         }
-        foreach ($buckets as [$key, $max]) {
-            if (RateLimiter::tooManyAttempts($key, $max)) {
+        // Conta primeiro e confere depois: conferindo antes, chamadas simultâneas liam o mesmo número e passavam todas.
+        foreach ($buckets as [$key, $max, $decay]) {
+            if (RateLimiter::hit($key, $decay) > $max) {
                 $retry = RateLimiter::availableIn($key);
                 throw new ApiProblem(429, 'limite', 'Muitas chamadas',
                     'Passou do limite de chamadas. Espere '.$retry.' segundos.', [], ['Retry-After' => (string) $retry]);
             }
-        }
-        foreach ($buckets as [$key, , $decay]) {
-            RateLimiter::hit($key, $decay);
         }
 
         return [

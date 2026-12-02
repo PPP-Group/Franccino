@@ -16,7 +16,7 @@ class DownloadLeadController extends Controller
     public function __invoke(DownloadLeadRequest $request): JsonResponse
     {
         $token = DownloadLead::newToken();
-        $data = $request->safe()->except('consent');
+        $data = $request->safe()->except(['consent', 'turnstile_token']);
 
         DownloadLead::create([...$data, 'token_hash' => DownloadLead::hashToken($token)]);
 

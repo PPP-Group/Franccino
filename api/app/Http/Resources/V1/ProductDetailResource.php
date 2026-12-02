@@ -189,7 +189,9 @@ class ProductDetailResource extends ProductCardResource
                 continue;
             }
             $seen[$media->id] = true;
-            $project = $scene->project ?? ($media->model instanceof Project ? $media->model : null);
+            // O dono da foto escolhida já veio carregado; o da foto do próprio ambiente é o ambiente (uma consulta por foto).
+            $owner = $scene->photo?->model;
+            $project = $scene->project ?? ($owner instanceof Project ? $owner : null);
             $photos[] = [
                 'image' => $image,
                 'project' => $project !== null && $project->is_published

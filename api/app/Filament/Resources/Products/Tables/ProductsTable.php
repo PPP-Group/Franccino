@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Tables;
 
+use App\Filament\Support\RecentCode;
 use App\Models\Area;
 use App\Models\Category;
 use App\Models\Collection as CollectionModel;
@@ -122,7 +123,7 @@ class ProductsTable
                     ->deselectRecordsAfterCompletion(),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
+                    ForceDeleteBulkAction::make()->schema([RecentCode::field()]),
                     RestoreBulkAction::make(),
                 ]),
             ]);

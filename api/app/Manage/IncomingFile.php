@@ -2,9 +2,9 @@
 
 namespace App\Manage;
 
+use App\Support\PublicUrl;
 use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\UriResolver;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -122,16 +122,14 @@ final class IncomingFile
     private static function fromUrl(string $url, ?string $filename, int $maxBytes): self
     {
         for ($hop = 0; $hop < 3; $hop++) {
-            self::assertPublicHttps($url);
+            $ip = self::publicIp($url);
             try {
-                $response = Http::withOptions([
-                    'allow_redirects' => false,
-                    'stream' => true,
-                    'connect_timeout' => 5,
-                    'timeout' => 60,
-                ])->withHeaders(['User-Agent' => 'Franccino-API/1.0'])->get($url);
-            } catch (Throwable) {
-                throw ApiProblem::invalid('Não deu para baixar o arquivo desse endereço.');
+                $response = PublicUrl::client($url, $ip, $maxBytes, 60)
+                    ->withHeaders(['User-Agent' => 'Franccino-API/1.0'])->get($url);
+            } catch (Throwable $exception) {
+                throw ApiProblem::invalid(PublicUrl::wasTooBig($exception)
+                    ? 'O arquivo passa do tamanho aceito ('.intdiv($maxBytes, 1024 * 1024).' MB).'
+                    : 'Não deu para baixar o arquivo desse endereço.');
             }
 
             if (in_array($response->status(), [301, 302, 303, 307, 308], true) && $response->header('Location') !== '') {
@@ -143,13 +141,9 @@ final class IncomingFile
                 throw ApiProblem::invalid('O endereço respondeu '.$response->status().'; o arquivo precisa estar público.');
             }
 
-            $body = $response->toPsrResponse()->getBody();
-            $bytes = '';
-            while (! $body->eof()) {
-                $bytes .= $body->read(1024 * 1024);
-                if (strlen($bytes) > $maxBytes) {
-                    throw ApiProblem::invalid('O arquivo passa do tamanho aceito ('.intdiv($maxBytes, 1024 * 1024).' MB).');
-                }
+            $bytes = $response->body();
+            if (strlen($bytes) > $maxBytes) {
+                throw ApiProblem::invalid('O arquivo passa do tamanho aceito ('.intdiv($maxBytes, 1024 * 1024).' MB).');
             }
             if ($bytes === '') {
                 throw ApiProblem::invalid('O endereço devolveu um arquivo vazio.');
@@ -166,27 +160,11 @@ final class IncomingFile
         throw ApiProblem::invalid('O endereço redireciona demais.');
     }
 
-    /** Só https, porta padrão, host com nome e que resolve só para IPs públicos. */
-    private static function assertPublicHttps(string $url): void
+    /** Só https, porta padrão, host com nome e que resolve só para IPs públicos; a conexão usa o IP conferido. */
+    private static function publicIp(string $url): string
     {
-        $parts = parse_url($url);
-        $host = $parts['host'] ?? '';
-        if (($parts['scheme'] ?? '') !== 'https' || $host === '' || isset($parts['user']) || isset($parts['pass'])
-            || (isset($parts['port']) && (int) $parts['port'] !== 443) || filter_var(trim($host, '[]'), FILTER_VALIDATE_IP)) {
-            throw ApiProblem::invalid('O endereço tem de ser https, público e com nome (não um IP).');
-        }
-        if (app()->runningUnitTests() && str_ends_with($host, '.test')) {
-            return;
-        }
-        $ips = @gethostbynamel($host) ?: [];
-        if ($ips === []) {
-            throw ApiProblem::invalid('Não achei o endereço '.$host.'.');
-        }
-        foreach ($ips as $ip) {
-            if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-                throw ApiProblem::invalid('Esse endereço aponta para a rede interna.');
-            }
-        }
+        return PublicUrl::resolve($url)
+            ?? throw ApiProblem::invalid('O endereço tem de ser https, público e com nome (não um IP nem a rede interna).');
     }
 
     private static function store(string $bytes, string $name): self

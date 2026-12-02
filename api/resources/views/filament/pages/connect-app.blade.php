@@ -34,6 +34,15 @@
 
             <p class="mt-4 text-sm text-gray-500">Ficam de fora sempre: usuários e permissões do painel, registro de atividade, consentimentos, apagar peças em definitivo e as chaves da API. Dá para desconectar quando quiser em <a class="underline" href="{{ \App\Filament\Pages\ApiConnections::getUrl() }}">API e conectores</a>.</p>
 
+            @if (\App\Filament\Support\RecentCode::required())
+                <label class="mt-4 block text-sm">
+                    <span class="mb-1 block">{{ __('Code from your authenticator app') }}</span>
+                    <x-filament::input.wrapper class="w-40">
+                        <x-filament::input type="text" wire:model="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+                    </x-filament::input.wrapper>
+                </label>
+            @endif
+
             <div class="mt-6 flex flex-wrap gap-3">
                 <x-filament::button wire:click="approve" icon="heroicon-o-check">Aprovar a conexão</x-filament::button>
                 <x-filament::button wire:click="deny" color="gray">Não conectar</x-filament::button>

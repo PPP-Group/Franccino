@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Support\RecentCode;
 use App\Manage\ApiProblem;
 use App\Manage\Areas;
 use App\Manage\OAuth;
@@ -28,6 +29,9 @@ class ConnectApp extends Page
 
     /** @var array<string, string> Nível escolhido por área: `none`, `ler` ou `escrever`. */
     public array $levels = [];
+
+    /** O código do aplicativo autenticador, quando a aprovação pede (RecentCode). */
+    public string $code = '';
 
     public static function canAccess(): bool
     {
@@ -93,6 +97,12 @@ class ConnectApp extends Page
         $request = $this->pendingRequest();
         if ($request === null) {
             Notification::make()->danger()->title('O pedido venceu')->body('Volte ao aplicativo e conecte de novo.')->send();
+
+            return;
+        }
+        if (! RecentCode::confirm($this->code)) {
+            $this->code = '';
+            Notification::make()->danger()->title(__('The code is invalid or has expired.'))->send();
 
             return;
         }
