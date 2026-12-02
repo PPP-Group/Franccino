@@ -30,7 +30,7 @@ import { LeadSource } from '@/components/products/LeadSource';
 import { locales, type Locale } from '@/i18n/config';
 import { getPathname, Link, type AppHref } from '@/i18n/navigation';
 import { getAllProductSlugs, getProduct } from '@/lib/api/catalog';
-import { getDesigner, getImagePointsFor, getSettings } from '@/lib/api/content';
+import { getCollection, getDesigner, getImagePointsFor, getSettings } from '@/lib/api/content';
 import type { ProductDetail } from '@/lib/api/types';
 import { areaPath } from '@/lib/catalog/area';
 import { toProductCard } from '@/lib/catalog/card';
@@ -119,12 +119,15 @@ export default async function ProductPage({ params }: Props) {
     notFound();
   }
   const designerRef = product.designer;
-  const [t, common, nav, settings, designer] = await Promise.all([
+  // A coleção da peça (02/12/2026: a página falava da linha, do designer e da categoria, nunca da coleção).
+  const collectionRef = product.collections[0] ?? null;
+  const [t, common, nav, settings, designer, collection] = await Promise.all([
     getTranslations({ locale, namespace: 'product' }),
     getTranslations({ locale, namespace: 'common' }),
     getTranslations({ locale, namespace: 'nav' }),
     getSettings(locale),
     designerRef ? getDesigner(locale, designerRef.slug) : Promise.resolve(null),
+    collectionRef ? getCollection(locale, collectionRef.slug) : Promise.resolve(null),
   ]);
 
   const crumbs: BreadcrumbItem[] = [
@@ -147,7 +150,14 @@ export default async function ProductPage({ params }: Props) {
   // "Peças que você viu" no fim não repete a peça aberta nem as das esteiras acima.
   // Outras peças do designer, numa esteira própria (a versão 1 tem "Da mesma designer" no fim).
   const designerPieces = (designer?.products ?? []).filter((item) => item.id !== product.id).slice(0, 8);
-  const onPage = [...shown, ...related.map((item) => item.id), ...designerPieces.map((item) => item.id)];
+  // Outras peças da coleção, numa esteira própria, com o link para a página da coleção.
+  const collectionPieces = (collection?.products ?? []).filter((item) => item.id !== product.id).slice(0, 8);
+  const onPage = [
+    ...shown,
+    ...related.map((item) => item.id),
+    ...designerPieces.map((item) => item.id),
+    ...collectionPieces.map((item) => item.id),
+  ];
   const card = toProductCard(product);
   // Conteúdo sem tradução volta em português (locale_fallback): marcar o idioma para leitores de tela.
   const contentLang = product.locale_fallback && locale !== 'pt' ? 'pt-BR' : undefined;
@@ -225,6 +235,21 @@ export default async function ProductPage({ params }: Props) {
                     <Link href={{ pathname: '/designers/[slug]', params: { slug: designerRef.slug } }}>
                       {designerRef.name}
                     </Link>
+                  </dd>
+                </div>
+              ) : null}
+              {product.collections.length > 0 ? (
+                <div>
+                  <dt>{t('pdp.collection')}</dt>
+                  <dd>
+                    {product.collections.map((item, index) => (
+                      <span key={item.id}>
+                        {index > 0 ? ', ' : null}
+                        <Link href={{ pathname: '/collections/[slug]', params: { slug: item.slug } }}>
+                          {item.name}
+                        </Link>
+                      </span>
+                    ))}
                   </dd>
                 </div>
               ) : null}
@@ -405,6 +430,28 @@ export default async function ProductPage({ params }: Props) {
                 />
               </div>
             ) : null}
+          </section>
+        ) : null}
+
+        {collection && collectionPieces.length > 0 ? (
+          <section className="section" aria-labelledby="collection-title">
+            <div className="wrap" data-reveal>
+              <div className="section-head">
+                <h2 id="collection-title">{t('sameCollection', { collection: collection.name })}</h2>
+                <Link
+                  className="link-arrow"
+                  href={{ pathname: '/collections/[slug]', params: { slug: collection.slug } }}
+                >
+                  <span>{t('seeCollection')}</span>
+                  <Icon name="arrow" />
+                </Link>
+              </div>
+              <ProductRail
+                label={t('sameCollection', { collection: collection.name })}
+                products={collectionPieces}
+                scope="collection"
+              />
+            </div>
           </section>
         ) : null}
 
