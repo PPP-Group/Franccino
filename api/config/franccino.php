@@ -54,6 +54,10 @@ return [
     'panel' => [
         // Administrators must set up two-factor authentication on their next login (PPP-95).
         'admin_mfa_required' => (bool) env('PANEL_ADMIN_MFA_REQUIRED', true),
+        // Avisos do sino (erro, backup, site fora do ar, login) também por e-mail aos administradores.
+        'alerts_by_mail' => (bool) env('PANEL_ALERTS_BY_MAIL', false),
+        // Senha nova do painel conferida na base de senhas vazadas (haveibeenpwned; só 5 letras do hash saem daqui).
+        'check_leaked_passwords' => (bool) env('PANEL_CHECK_LEAKED_PASSWORDS', env('APP_ENV') === 'production'),
     ],
 
     'uploads' => [

@@ -37,20 +37,21 @@ Preview com senha (EasyPanel/Docker) e revisão local com o conteúdo real: ver 
 
 ### Site (`web/.env`)
 
-| Variável                                                 | Staging / produção                          |
-| -------------------------------------------------------- | ------------------------------------------- |
-| `API_URL`, `NEXT_PUBLIC_API_URL`                         | URL pública da API                          |
-| `FRONTEND_API_KEY`                                       | igual ao da API                             |
-| `SITE_URL`                                               | URL pública do site                         |
-| `SITE_ENV`                                               | `staging` ou `production`                   |
-| `NEXT_PUBLIC_SITE_LOCALES`                               | `pt,en` (ou `pt`)                           |
-| `REVALIDATE_SECRET`                                      | igual a `FRONTEND_REVALIDATE_SECRET` da API |
-| `STAGING_BASIC_AUTH_USER`, `STAGING_BASIC_AUTH_PASSWORD` | só em staging                               |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`                         | Cloudflare Turnstile                        |
-| `NEXT_PUBLIC_GTM_ID`                                     | Google Tag Manager (vazio = sem analytics)  |
-| `NEXT_PUBLIC_MEDIA_URL`                                  | domínio do R2 de mídia, só para a CSP       |
-| `NEXT_PUBLIC_DOWNLOADS_URL`                              | endpoint do R2 de downloads, só para a CSP  |
-| `CSP_ENFORCE`                                            | `false` (só relata) até validar; `true`     |
+| Variável                                                 | Staging / produção                                    |
+| -------------------------------------------------------- | ----------------------------------------------------- |
+| `API_URL`, `NEXT_PUBLIC_API_URL`                         | URL pública da API                                    |
+| `FRONTEND_API_KEY`                                       | igual ao da API                                       |
+| `SITE_URL`                                               | URL pública do site                                   |
+| `SITE_ENV`                                               | `staging` ou `production`                             |
+| `NEXT_PUBLIC_SITE_LOCALES`                               | `pt,en` (ou `pt`)                                     |
+| `REVALIDATE_SECRET`                                      | igual a `FRONTEND_REVALIDATE_SECRET` da API           |
+| `STAGING_BASIC_AUTH_USER`, `STAGING_BASIC_AUTH_PASSWORD` | só em staging                                         |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`                         | Cloudflare Turnstile                                  |
+| `NEXT_PUBLIC_GTM_ID`                                     | Google Tag Manager (vazio = sem analytics)            |
+| `NEXT_PUBLIC_MEDIA_URL`                                  | domínio do R2 de mídia, só para a CSP                 |
+| `NEXT_PUBLIC_DOWNLOADS_URL`                              | endpoint do R2 de downloads, só para a CSP            |
+| `CLIENT_IP_HEADER`                                       | `cf-connecting-ip` atrás da Cloudflare; vazio sem ela |
+| `CSP_ENFORCE`                                            | `false` (só relata) até validar; `true`               |
 
 ### Política de segurança de conteúdo (CSP)
 

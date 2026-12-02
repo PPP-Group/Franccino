@@ -10,6 +10,7 @@ use App\Listeners\NotifyAdminsOfFailedJob;
 use App\Listeners\RecordPanelActivity;
 use App\Listeners\StoreBlurPlaceholder;
 use App\Listeners\StoreImageMetadata;
+use App\Listeners\WatchSignIns;
 use App\Models\ActivityLog;
 use App\Models\Area;
 use App\Models\Banner;
@@ -47,8 +48,10 @@ use App\Support\FrontendRevalidator;
 use App\Support\Locales;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
@@ -86,7 +89,13 @@ class AppServiceProvider extends ServiceProvider
         app(Translatable::class)->fallback(fallbackLocale: Locales::default());
 
         // Panel passwords (user form and profile): at least 12 characters, with letters and numbers (PPP-95).
-        Password::defaults(fn () => Password::min(12)->letters()->numbers());
+        // Consulta dentro de laço (N+1): nos testes e no desenvolvimento, uma relação não carregada antes é erro. Em
+        // produção nunca derruba a página (docs/seguranca-e-desempenho.md, "Banco").
+        Model::preventLazyLoading(app()->environment(['local', 'testing']));
+
+        Password::defaults(fn () => config('franccino.panel.check_leaked_passwords')
+            ? Password::min(12)->letters()->numbers()->uncompromised()
+            : Password::min(12)->letters()->numbers());
 
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(ActivityLog::class, AdminOnlyPolicy::class);
@@ -155,6 +164,9 @@ class AppServiceProvider extends ServiceProvider
             $model::observe(RecordsActivity::class);
         }
 
+        // Antes de gravar a entrada: a conferência do IP novo compara com as anteriores.
+        Event::listen(Login::class, [WatchSignIns::class, 'handleLogin']);
+        Event::listen(Failed::class, [WatchSignIns::class, 'handleFailed']);
         Event::listen(Login::class, [RecordPanelActivity::class, 'handleLogin']);
         Event::listen(SettingsSaved::class, [RecordPanelActivity::class, 'handleSettingsSaved']);
 

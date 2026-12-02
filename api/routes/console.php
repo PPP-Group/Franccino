@@ -45,6 +45,9 @@ Schedule::call(function () {
 Schedule::command('franccino:backup')->dailyAt('02:40')->onOneServer()->withoutOverlapping();
 Schedule::command('franccino:backup --with-files')->weeklyOn(0, '02:50')->onOneServer()->withoutOverlapping();
 
+// Fotos e vídeos pesados demais para o site: um aviso por semana.
+Schedule::command('franccino:media:heavy --alert')->weeklyOn(1, '08:00')->onOneServer();
+
 // Backup que ninguém vê falhar não conta: sem um backup conferido há 27 horas, o sino do painel avisa.
 Schedule::call(function () {
     $late = Backup::lateSince();

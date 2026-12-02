@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Products\Pages;
 
 use App\Filament\Concerns\HydratesTranslations;
 use App\Filament\Resources\Products\ProductResource;
+use App\Filament\Support\RecentCode;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
@@ -19,7 +20,7 @@ class EditProduct extends EditRecord
     {
         return [
             DeleteAction::make(),
-            ForceDeleteAction::make(),
+            ForceDeleteAction::make()->schema([RecentCode::field()]),
             RestoreAction::make(),
         ];
     }

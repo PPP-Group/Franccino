@@ -8,8 +8,8 @@ use App\Models\Manage\OAuthCode;
 use App\Models\Manage\OAuthRequest;
 use App\Models\Manage\OAuthToken;
 use App\Models\User;
+use App\Support\PublicUrl;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Throwable;
@@ -399,19 +399,12 @@ final class OAuth
     /** @return array<string, mixed>|null */
     private static function fetchMetadataDocument(string $url): ?array
     {
-        $host = (string) parse_url($url, PHP_URL_HOST);
-        $port = parse_url($url, PHP_URL_PORT);
-        if ($host === '' || ($port !== null && (int) $port !== 443) || filter_var($host, FILTER_VALIDATE_IP)) {
+        $ip = PublicUrl::resolve($url);
+        if ($ip === null) {
             return null;
         }
-        foreach (@gethostbynamel($host) ?: [] as $ip) {
-            if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-                return null;
-            }
-        }
         try {
-            $response = Http::withOptions(['allow_redirects' => false, 'timeout' => 5, 'connect_timeout' => 5])
-                ->accept('application/json')->get($url);
+            $response = PublicUrl::client($url, $ip, 20480, 5)->accept('application/json')->get($url);
             $body = $response->body();
             if (! $response->successful() || strlen($body) > 20480) {
                 return null;
@@ -443,10 +436,9 @@ final class OAuth
 
     private static function limit(string $key, int $max, int $decay = 3600): void
     {
-        if (RateLimiter::tooManyAttempts('oauth:'.$key, $max)) {
+        if (RateLimiter::hit('oauth:'.$key, $decay) > $max) {
             throw self::error('slow_down', 'Muitos pedidos. Tente mais tarde.', 429);
         }
-        RateLimiter::hit('oauth:'.$key, $decay);
     }
 
     public static function error(string $code, string $description, int $status = 400): ApiProblem

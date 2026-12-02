@@ -94,6 +94,9 @@ describe('plan operations', () => {
     expect(parsePlan('nope')).toBe(EMPTY_PLAN);
     expect(parsePlan(null)).toBe(EMPTY_PLAN);
     expect(parsePlan(JSON.stringify({ ...plan, room: { w: 10, d: 10 } }))).toBe(EMPTY_PLAN);
+    expect(parsePlan(JSON.stringify({ ...plan, pieces: [{ ...plan.pieces[0], r: 45 }] }))).toBe(EMPTY_PLAN);
+    expect(parsePlan(JSON.stringify({ ...plan, products: { 7: { ...sofa, width: -1 } } }))).toBe(EMPTY_PLAN);
+    expect(parsePlan(JSON.stringify({ ...plan, extra: 'x' }))).toEqual(plan);
     const orphan = { ...plan, products: {} };
     expect(parsePlan(JSON.stringify(orphan)).pieces).toEqual([]);
   });

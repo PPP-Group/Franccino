@@ -35,4 +35,21 @@ describe('csp report', () => {
     expect(summarizeReport(null)).toBeNull();
     expect(warn).not.toHaveBeenCalled();
   });
+
+  it('stops logging whoever sends more than 60 reports a minute', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const body = JSON.stringify({ 'csp-report': { 'violated-directive': 'img-src', 'blocked-uri': 'x' } });
+    const send = () =>
+      POST(
+        new Request('http://site.test/api/csp-report', {
+          method: 'POST',
+          body,
+          headers: { 'x-forwarded-for': '203.0.113.50' },
+        }),
+      );
+    for (let i = 0; i < 65; i++) {
+      expect((await send()).status).toBe(204);
+    }
+    expect(warn).toHaveBeenCalledTimes(60);
+  });
 });

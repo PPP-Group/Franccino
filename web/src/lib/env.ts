@@ -29,6 +29,8 @@ const serverSchema = z.object({
   SITE_URL: z.url(),
   SITE_ENV: z.preprocess(emptyToUndefined, z.enum(['local', 'staging', 'production']).default('local')),
   REVALIDATE_SECRET: optionalString(),
+  /** O cabeçalho em que a borda confiável põe o IP do visitante (`cf-connecting-ip` atrás da Cloudflare). */
+  CLIENT_IP_HEADER: optionalString(),
   STAGING_BASIC_AUTH_USER: optionalString(),
   STAGING_BASIC_AUTH_PASSWORD: optionalString(),
   ALLOW_BUILD_WITHOUT_API: bool,

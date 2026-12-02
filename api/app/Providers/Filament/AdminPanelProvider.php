@@ -2,13 +2,14 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\Dashboard;
 use App\Filament\Pages\HelpCenter;
 use App\Filament\Support\InitialsAvatarProvider;
 use App\Filament\Support\PanelGuides;
 use App\Http\Middleware\RequireAdminMultiFactor;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
-use Filament\FontProviders\GoogleFontProvider;
+use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -46,7 +47,7 @@ class AdminPanelProvider extends PanelProvider
             // começa a carregar. A documentação da API e o OAuth abrem como página comum.
             ->spa(hasPrefetching: true)
             ->spaUrlExceptions(fn (): array => ['*/api/manage/*', '*/oauth/*', '*/connect-app*'])
-            ->login()
+            ->login(Login::class)
             ->passwordReset()
             ->profile(isSimple: false)
             // 2FA required for administrators only (RequireAdminMultiFactor); everyone else may turn it on.
@@ -54,8 +55,8 @@ class AdminPanelProvider extends PanelProvider
                 AppAuthentication::make()->recoverable(),
             ], isRequired: (bool) config('franccino.panel.admin_mfa_required'))
             ->multiFactorAuthenticationRequiredMiddlewareName(RequireAdminMultiFactor::class)
-            // Mesma fonte do site (Jost, licença aberta), servida pelo Google Fonts.
-            ->font('Jost', provider: GoogleFontProvider::class)
+            // Mesma fonte do site (Jost, licença aberta), servida daqui, sem pedido ao Google Fonts a cada página.
+            ->font('Jost', url: '/fonts/jost/jost.css', provider: LocalFontProvider::class)
             ->colors([
                 // Preto no branco, como o site (revisão de 17/11/2026: o painel tem de parecer o site): o tom 600 é o
                 // --ink dos botões do site (web/src/styles/tokens.css), e os claros são as linhas e a areia de lá. A

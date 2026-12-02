@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Models\ActivityLog;
 use App\Models\User;
+use App\Support\IpHasher;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Auth;
 use Spatie\LaravelSettings\Events\SettingsSaved;
@@ -14,7 +15,7 @@ class RecordPanelActivity
     public function handleLogin(Login $event): void
     {
         if ($event->user instanceof User) {
-            ActivityLog::create(['user_id' => $event->user->id, 'action' => 'login']);
+            ActivityLog::create(['user_id' => $event->user->id, 'action' => 'login', 'ip_hash' => IpHasher::hash(request()->ip())]);
         }
     }
 

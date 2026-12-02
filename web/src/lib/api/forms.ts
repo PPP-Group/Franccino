@@ -154,6 +154,7 @@ export type DownloadLeadPayload = {
   phone?: string;
   locale: string;
   consent: boolean;
+  turnstile_token?: string;
 };
 
 /** `POST /download-leads`. `201` com o token que vai em cada pedido de link. */
