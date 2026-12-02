@@ -1,0 +1,7 @@
+{
+  "/pt": { "lcp": 2700, "load": 4100, "blocked": 600, "cls": 0.1, "requests": 22 },
+  "/pt/produtos": { "lcp": 2600, "load": 4400, "blocked": 600, "cls": 0.1, "requests": 23 },
+  "/pt/colecoes": { "lcp": 2600, "load": 4000, "blocked": 600, "cls": 0.1, "requests": 21 },
+  "/pt/lojas": { "lcp": 5900, "load": 4900, "blocked": 600, "cls": 0.1, "requests": 32 },
+  "/pt/contato": { "lcp": 2600, "load": 4100, "blocked": 600, "cls": 0.1, "requests": 22 }
+}

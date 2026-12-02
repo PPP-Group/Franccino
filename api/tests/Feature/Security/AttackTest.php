@@ -3,6 +3,7 @@
 use App\Enums\ContactType;
 use App\Filament\Pages\ApiConnections;
 use App\Filament\Pages\Auth\Login;
+use App\Filament\Resources\Products\Pages\EditProduct;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Support\RecentCode;
@@ -12,10 +13,13 @@ use App\Manage\Areas;
 use App\Models\ActivityLog;
 use App\Models\ContactMessage;
 use App\Models\Manage\ApiCredential;
+use App\Models\Product;
 use App\Models\User;
 use App\Support\IpHasher;
 use App\Support\PanelAlerts;
 use App\Support\PublicUrl;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\ForceDeleteAction;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login as LoginEvent;
@@ -119,6 +123,23 @@ it('asks for the authenticator code again before changing users and creating key
     expect(ApiCredential::query()->count())->toBe(1);
     $this->travel(6)->minutes();
     expect(RecentCode::required())->toBeTrue();
+});
+
+it('asks for the code before deleting a user or a piece for good', function () {
+    [, $code] = adminWithCode();
+    $user = User::factory()->editor()->create();
+    $product = publishedProduct();
+    $product->delete();
+
+    livewire(EditUser::class, ['record' => $user->getRouteKey()])->callAction(DeleteAction::class);
+    livewire(EditProduct::class, ['record' => $product->getRouteKey()])->callAction(ForceDeleteAction::class);
+    expect(User::query()->find($user->id))->not->toBeNull()
+        ->and(Product::withTrashed()->find($product->id))->not->toBeNull();
+
+    livewire(EditUser::class, ['record' => $user->getRouteKey()])->callAction(DeleteAction::class, ['recent_code' => $code()]);
+    livewire(EditProduct::class, ['record' => $product->getRouteKey()])->callAction(ForceDeleteAction::class);
+    expect(User::query()->find($user->id))->toBeNull()
+        ->and(Product::withTrashed()->find($product->id))->toBeNull();
 });
 
 it('does not ask for a code from who has no authenticator and stops guessing after five tries', function () {
