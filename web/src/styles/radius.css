@@ -293,5 +293,5 @@ section.block {
 */
 .hero__scroll,
 .hero__scroll::after {
-  border-radius: var(--radius-inner);
+  border-radius: var(--radius-round);
 }
