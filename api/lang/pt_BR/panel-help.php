@@ -60,6 +60,8 @@ return [
     'collection.name' => 'Nome da coleção, ex.: Tempo.',
     'page.cover_video' => 'Opcional. Vídeo curto (até uns 10 MB, sem som) que roda em loop no banner da página, por cima da capa. Sem ele, fica só a capa.',
     'collection.card' => 'Opcional. A arte do cartão na página Coleções, com o nome da coleção escrito (ideal 1800 × 1152 px, proporção 25:16). Sem ela, o cartão usa a capa.',
+    'collection.cover_en' => 'Opcional. A capa do site em inglês, quando a arte tem texto escrito em português. Envie aqui, e não no campo Capa: a capa em português continua a mesma. Sem ela, o site em inglês usa a Capa.',
+    'collection.card_en' => 'Opcional. A arte do cartão do site em inglês, com o nome escrito em inglês. Envie aqui, e não no campo Arte do cartão. Sem ela, o site em inglês usa a arte do português.',
     'collection.cover' => 'Foto grande e horizontal (ideal 2400 × 1200 px). Aparece no bloco da coleção e no topo da página dela.',
     'launch.title' => 'Nome do lançamento, ex.: Coleção Tempo 25 anos.',
     'launch.cover' => 'Foto grande e horizontal (ideal 2400 × 1200 px) para o topo do lançamento.',

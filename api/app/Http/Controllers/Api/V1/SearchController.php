@@ -65,7 +65,7 @@ class SearchController extends Controller
                 'name' => Localized::value($collection, 'name'),
                 'year' => $collection->year,
                 'summary' => Localized::value($collection, 'summary'),
-                'cover' => ImagePresenter::present($collection->getFirstMedia('cover'), Localized::value($collection, 'name')),
+                'cover' => ImagePresenter::present($collection->localizedMedia('cover'), Localized::value($collection, 'name')),
                 'product_count' => $collection->products_count,
             ])->values(),
         ]]);
