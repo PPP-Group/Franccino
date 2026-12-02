@@ -2100,7 +2100,7 @@ Branch `claude/ajustes-01-12`, saída da `develop`.
 - Peças novas com foto (reunião de 27/11): a planilha não está no Drive compartilhado.
 - Capa de costas do Sofá Royale e pontos errados nas fotos (lista do Matheus); foto de Lançamentos (Matheus).
 
-## 49. 01/12/2026: segurança e desempenho, lote 1 (decisões do VTX Tap aplicadas aqui)
+## 51. 01/12/2026: segurança e desempenho, lote 1 (decisões do VTX Tap aplicadas aqui)
 
 O Pedro trouxe as decisões de segurança e desempenho do VTX Tap; o estado de cada item, traduzido para esta stack, está
 em `docs/seguranca-e-desempenho.md`. O lote 1:
@@ -2197,3 +2197,17 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   ela (todas, quando a peça está em mais de uma) e, depois do designer, a seção "Mais da {coleção}" com até 8 peças da
   primeira coleção e "Ver a coleção" (`getCollection` na página da peça, esteira `scope="collection"`). Sem coleção,
   nada aparece.
+
+## 52. 02/12/2026: segurança e desempenho, lote 2 (medidas e orçamento)
+
+- **Medidas no preview** (Chrome, build de produção), em `docs/seguranca-e-desempenho.md`, "Medidas": o que mais pesa é
+  a distância até o servidor (~45 KB/s, contra ~240 KB/s de um CDN pela mesma conexão); CDN na frente fica com a
+  infraestrutura.
+- **zod fora do navegador:** ia em toda página (31 KB com gzip) pela lista de orçamento do cabeçalho e pelas variáveis
+  públicas. `lib/quote/list.ts` confere à mão; as públicas foram para `lib/env-public.ts` (sem zod), e o `env.ts`
+  reexporta. −30 KB de JS por página; o zod fica só na Sala para montar.
+- **Capa do filme** de projetos e coleções com as versões reduzidas (saía o original, 369 KB no Clara Arte).
+- **Orçamento de desempenho no CI** (`scripts/perf-budget.mjs`, `pnpm check:perf`, `web/perf-budget.json`): JS e CSS
+  de cada página com gzip, limite de hoje + 10%; página nova sem limite falha.
+- **`Timing-Allow-Origin` nas fotos** (Caddy da API), para o navegador medir o peso delas.
+- Pendente (conteúdo): o filme do Clara Arte tem 101 MB; reexportar em ~10 a 20 MB.

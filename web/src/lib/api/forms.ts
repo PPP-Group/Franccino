@@ -8,7 +8,7 @@
  */
 
 import type { Locale } from '@/i18n/config';
-import { getPublicEnv } from '@/lib/env';
+import { getPublicEnv } from '@/lib/env-public';
 // Imported from `./errors`, not `./client`: `client.ts` imports `serverEnv`
 // from `@/lib/env` at module scope, which must never enter the browser
 // bundle that "use client" components importing from this file pull in.

@@ -61,24 +61,47 @@ Papéis: visitante (anônimo), administrador, editor e atendimento (painel, `Use
 
 ## Parte 2: desempenho
 
-| Item do VTX Tap                              | Na Franccino                                                                                                                                                                                                                                                                           | Estado                                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Medir antes e depois                         | Ver "Medidas" abaixo                                                                                                                                                                                                                                                                   | Atende                                           |
-| Limpar o que cresce sem limite               | `model:prune`, `queue:prune-failed`, exportações; **novo**: as linhas vencidas do cache no banco (uma por visitante, por causa do limite por IP) saem todo dia (`limpar-cache-vencido`)                                                                                                | Atende                                           |
-| Índice em toda chave estrangeira             | **Novo**: no SQLite do preview, 32 chaves estrangeiras não tinham índice (as de categoria, área, designer e linha das peças, entre elas). A migração `2026_12_01_100000` cria os que faltam e o `ForeignKeyIndexTest` reprova chave nova sem índice. No MySQL a chave já cria o índice | Atende                                           |
-| Compressão                                   | A API responde com zstd, br ou gzip (Caddy); o site, pelo servidor do Next                                                                                                                                                                                                             | Atende                                           |
-| Cache                                        | O site guarda as respostas da API e só pede de novo quando o painel muda algo (revalidação por etiqueta); a API responde `no-store` para não haver cópia velha no caminho                                                                                                              | Atende                                           |
-| Fontes próprias                              | `next/font` serve a Jost do próprio site, com `swap`                                                                                                                                                                                                                                   | Atende                                           |
-| Imagens                                      | Fotos convertidas em WebP em várias larguras, com `srcset`, largura e altura; o 3D carrega só no toque                                                                                                                                                                                 | Atende                                           |
-| Carregar sob demanda                         | O visualizador 3D (e o GLB, por link assinado) carrega só no toque                                                                                                                                                                                                                     | Atende                                           |
-| Telas que ficam abertas, polling, tempo real | O site não tem telas que ficam abertas consultando o servidor                                                                                                                                                                                                                          | Não se aplica                                    |
-| Build com minificação e versão pelo conteúdo | O Next faz (arquivos com hash no nome, cache de um ano)                                                                                                                                                                                                                                | Atende                                           |
-| Orçamento de desempenho no portão            | Ver "Medidas"                                                                                                                                                                                                                                                                          | Pendente: depois das primeiras medidas do lote 2 |
+| Item do VTX Tap                              | Na Franccino                                                                                                                                                                                                                                                                           | Estado        |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Medir antes e depois                         | Ver "Medidas" abaixo                                                                                                                                                                                                                                                                   | Atende        |
+| Limpar o que cresce sem limite               | `model:prune`, `queue:prune-failed`, exportações; **novo**: as linhas vencidas do cache no banco (uma por visitante, por causa do limite por IP) saem todo dia (`limpar-cache-vencido`)                                                                                                | Atende        |
+| Índice em toda chave estrangeira             | **Novo**: no SQLite do preview, 32 chaves estrangeiras não tinham índice (as de categoria, área, designer e linha das peças, entre elas). A migração `2026_12_01_100000` cria os que faltam e o `ForeignKeyIndexTest` reprova chave nova sem índice. No MySQL a chave já cria o índice | Atende        |
+| Compressão                                   | A API responde com zstd, br ou gzip (Caddy); o site, pelo servidor do Next                                                                                                                                                                                                             | Atende        |
+| Cache                                        | O site guarda as respostas da API e só pede de novo quando o painel muda algo (revalidação por etiqueta); a API responde `no-store` para não haver cópia velha no caminho                                                                                                              | Atende        |
+| Fontes próprias                              | `next/font` serve a Jost do próprio site, com `swap`                                                                                                                                                                                                                                   | Atende        |
+| Imagens                                      | Fotos convertidas em WebP em várias larguras, com `srcset`, largura e altura; o 3D carrega só no toque                                                                                                                                                                                 | Atende        |
+| Carregar sob demanda                         | O visualizador 3D (e o GLB, por link assinado) carrega só no toque                                                                                                                                                                                                                     | Atende        |
+| Telas que ficam abertas, polling, tempo real | O site não tem telas que ficam abertas consultando o servidor                                                                                                                                                                                                                          | Não se aplica |
+| Build com minificação e versão pelo conteúdo | O Next faz (arquivos com hash no nome, cache de um ano)                                                                                                                                                                                                                                | Atende        |
+| Orçamento de desempenho no portão            | `scripts/perf-budget.mjs` no CI do site, depois do build: o JS e o CSS de cada página com gzip, limite de hoje + 10% em `web/perf-budget.json`; página nova sem limite falha                                                                                                           | Atende        |
 
 ## Medidas
 
-Lote 2 (a fazer): peso de JS e CSS por página no build de produção, tempo das páginas principais em 4G lenta e CPU 4x
-mais lenta, e o orçamento no CI com os números de hoje + 10%.
+Lote 2 (02/12/2026), no preview (build de produção), pelo Chrome daqui:
+
+| Página                | Primeira resposta | LCP   | JS (gzip) | CSS (gzip) | Pedidos adiantados |
+| --------------------- | ----------------- | ----- | --------- | ---------- | ------------------ |
+| Home                  | 0,3 s             | 0,5 s | 247 KB    | 34 KB      | 31                 |
+| Produtos              | 2,1 s             | 2,7 s | 253 KB    | 34 KB      | 35                 |
+| Peça (Pitá com braço) | 0,9 s             | 4,7 s | 258 KB    | 34 KB      | 26                 |
+
+O que pesa, em ordem:
+
+1. **A distância até o servidor do preview.** Um arquivo vazio leva ~300 ms; a transferência fica em ~45 KB/s, contra
+   ~240 KB/s de um CDN pela mesma conexão. Uma foto de 250 KB leva 3 a 5 s. É o que segura o LCP da página da peça (a
+   foto principal já tem prioridade alta e pré-carregamento). Resolve com um CDN na frente (a Cloudflare do plano de
+   produção) para fotos e arquivos fixos: **pendente (infraestrutura)**.
+2. **O zod ia para o navegador em toda página** (31 KB com gzip, 109 KB crus), puxado pela lista de orçamento do
+   cabeçalho e pelas variáveis públicas. Agora as duas conferem sem o zod (`lib/quote/list.ts`,
+   `lib/env-public.ts`): **−30 KB por página** (home 247 → 216 KB, peça 258 → 228 KB). Fica só na Sala para montar.
+3. **A capa do filme** dos projetos e coleções saía no arquivo original (369 KB na do Clara Arte); agora usa as versões
+   reduzidas.
+4. **O filme do Clara Arte tem 101 MB.** Só baixa no play, mas é pesado para a web: **pendente (conteúdo)**, reexportar
+   em ~10 a 20 MB (1080p, H.264).
+5. As páginas da home e das peças já saem do cache do Next; a lista de produtos é montada por pedido (filtros na URL).
+
+O orçamento do CI parte dos números depois do lote 2 (+10%). As fotos vêm do domínio da API: o `Timing-Allow-Origin`
+nelas deixa medir o peso de cada uma pelo navegador nas próximas medidas.
 
 ## O que não vale a pena (decisões de não fazer)
 

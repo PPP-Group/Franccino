@@ -1,4 +1,4 @@
-import { getSiteLocales, type SiteLocale } from '@/lib/env';
+import { getSiteLocales, type SiteLocale } from '@/lib/env-public';
 
 /** Locales enabled for the site, as pt/en literals ('pt' | 'en'). */
 export type Locale = SiteLocale;
