@@ -5,6 +5,7 @@ namespace App\Support;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
+use Throwable;
 
 /**
  * Busca de um endereço que veio de fora, sem alcançar a rede interna (SSRF, docs/seguranca-e-desempenho.md): só https,
@@ -51,8 +52,8 @@ final class PublicUrl
             'timeout' => $timeout,
             'curl' => [
                 CURLOPT_RESOLVE => [parse_url($url, PHP_URL_HOST).':443:'.$ip],
-                CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
             ],
+            'protocols' => ['https'],
             'progress' => function (int $total, int $downloaded) use ($maxBytes): void {
                 if ($total > $maxBytes || $downloaded > $maxBytes) {
                     throw new RuntimeException(self::TOO_BIG);
@@ -61,5 +62,17 @@ final class PublicUrl
         ]);
     }
 
-    public const TOO_BIG = 'O arquivo passa do tamanho aceito.';
+    /** O cliente HTTP embrulha o erro do limite de tamanho no dele: procura na cadeia inteira. */
+    public static function wasTooBig(?Throwable $exception): bool
+    {
+        for (; $exception !== null; $exception = $exception->getPrevious()) {
+            if (str_contains($exception->getMessage(), self::TOO_BIG)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private const TOO_BIG = 'O arquivo passa do tamanho aceito.';
 }

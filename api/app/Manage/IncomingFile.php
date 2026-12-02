@@ -127,7 +127,7 @@ final class IncomingFile
                 $response = PublicUrl::client($url, $ip, $maxBytes, 60)
                     ->withHeaders(['User-Agent' => 'Franccino-API/1.0'])->get($url);
             } catch (Throwable $exception) {
-                throw ApiProblem::invalid(str_contains($exception->getMessage(), PublicUrl::TOO_BIG)
+                throw ApiProblem::invalid(PublicUrl::wasTooBig($exception)
                     ? 'O arquivo passa do tamanho aceito ('.intdiv($maxBytes, 1024 * 1024).' MB).'
                     : 'Não deu para baixar o arquivo desse endereço.');
             }

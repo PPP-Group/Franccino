@@ -19,6 +19,7 @@ use App\Support\PublicUrl;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login as LoginEvent;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
@@ -173,6 +174,11 @@ it('never downloads from the internal network', function (string $url) {
     'ftp://exemplo.com/a.png',
     'nada',
 ]);
+
+it('connects to the checked address, with the real http client', function () {
+    // Sem Http::fake: o nome não existe no DNS, e mesmo assim a conexão vai para o IP conferido (porta 443 fechada).
+    PublicUrl::client('https://preso-ao-ip.test/a.png', '127.0.0.1', 1024, 5)->get('https://preso-ao-ip.test/a.png');
+})->throws(ConnectionException::class, 'Failed to connect');
 
 it('counts before it checks, so calls at the same time never pass the limit together', function () {
     [$credential, $secret] = ApiCredential::issueKey('Corrida', ['pecas:ler'], null, null);
