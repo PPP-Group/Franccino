@@ -18,9 +18,13 @@ final class ClearsStaleCutout
         if ($media->model_type !== (new Product)->getMorphClass() || $media->collection_name !== 'cover') {
             return;
         }
-        if (! $media->wasRecentlyCreated && ! $media->wasChanged('collection_name')) {
+        $moved = $media->wasChanged('collection_name');
+        if (! $media->wasRecentlyCreated && ! $moved) {
             return;
         }
+        // Na foto que acabou de ser criada e mudou de coleção no mesmo processo, wasRecentlyCreated continua true:
+        // a mudança de coleção decide.
+        $onlyOlder = $media->wasRecentlyCreated && ! $moved;
 
         // Capa nova enviada: só as fotos sem fundo anteriores a ela (o painel pode salvar capa e foto sem fundo novas
         // juntas, e a nova não pode sumir). Foto da galeria que vira capa: todas.
@@ -28,7 +32,7 @@ final class ClearsStaleCutout
             ->where('model_type', $media->model_type)
             ->where('model_id', $media->model_id)
             ->where('collection_name', 'cutout')
-            ->when($media->wasRecentlyCreated, fn ($query) => $query->where('id', '<', $media->id))
+            ->when($onlyOlder, fn ($query) => $query->where('id', '<', $media->id))
             ->get()
             ->each(fn (Media $cutout) => $cutout->delete());
     }
