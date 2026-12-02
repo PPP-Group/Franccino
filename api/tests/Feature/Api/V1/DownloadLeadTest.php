@@ -31,3 +31,12 @@ it('requires name, surname, a valid e-mail, a profile and the consent', function
 
     expect(DownloadLead::count())->toBe(0);
 });
+
+it('asks for the Turnstile check when it is configured', function () {
+    config(['franccino.turnstile.secret_key' => 'secret']);
+
+    $this->postJson('/api/v1/download-leads', [
+        'profile' => 'client', 'first_name' => 'Ana', 'last_name' => 'Lima', 'email' => 'ana@exemplo.com',
+        'locale' => 'pt', 'consent' => true,
+    ])->assertStatus(422)->assertJsonValidationErrors('turnstile_token');
+});

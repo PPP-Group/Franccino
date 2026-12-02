@@ -41,6 +41,8 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            // Lembrar de mim no painel: entra de novo depois de 7 dias (o padrão do Laravel é mais de um ano).
+            'remember' => 60 * 24 * 7,
         ],
     ],
 

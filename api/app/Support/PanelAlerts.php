@@ -3,9 +3,11 @@
 namespace App\Support;
 
 use App\Enums\UserRole;
+use App\Mail\PanelAlertMail;
 use App\Models\User;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -28,6 +30,11 @@ class PanelAlerts
         }
 
         Notification::make()->title($title)->body($body)->danger()->sendToDatabase($admins);
+
+        // O mesmo aviso por e-mail, para quem não está com o painel aberto. Um e-mail que falha não derruba nada.
+        if (config('franccino.panel.alerts_by_mail')) {
+            rescue(fn () => $admins->each(fn (User $admin) => Mail::to($admin->email)->queue(new PanelAlertMail($title, $body))), report: false);
+        }
     }
 
     /** A server error the API reported (500): what broke and where, never the request data. */

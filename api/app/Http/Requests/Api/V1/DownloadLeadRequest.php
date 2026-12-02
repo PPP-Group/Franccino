@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Api\V1;
 
+use App\Services\Turnstile;
 use App\Support\Locales;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -30,6 +32,26 @@ class DownloadLeadRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:40'],
             'locale' => ['required', Rule::in(Locales::all())],
             'consent' => ['accepted'],
+            'turnstile_token' => [
+                'bail',
+                Rule::requiredIf(fn () => filled(config('franccino.turnstile.secret_key'))),
+                'nullable',
+                'string',
+                $this->turnstileRule(),
+            ],
         ];
+    }
+
+    private function turnstileRule(): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail): void {
+            if (blank(config('franccino.turnstile.secret_key'))) {
+                return;
+            }
+
+            if (! app(Turnstile::class)->verify($value, $this->ip())) {
+                $fail(__('The Turnstile verification failed.'));
+            }
+        };
     }
 }

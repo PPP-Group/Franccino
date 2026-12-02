@@ -2,9 +2,11 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { Turnstile, type TurnstileHandle } from '@/components/forms/Turnstile';
 import { Icon } from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import { registerDownloadLead } from '@/lib/api/forms';
+import { getPublicEnv } from '@/lib/env-public';
 
 type Errors = Record<string, string>;
 
@@ -25,6 +27,8 @@ export function DownloadLeadDialog({
   const locale = useLocale();
   const id = useId();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const siteKey = getPublicEnv().NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const turnstileRef = useRef<TurnstileHandle>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -43,6 +47,7 @@ export function DownloadLeadDialog({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const token = data.get('cf-turnstile-response');
     setSending(true);
     setFailed(false);
     let result: Awaited<ReturnType<typeof registerDownloadLead>>;
@@ -56,6 +61,7 @@ export function DownloadLeadDialog({
         phone: String(data.get('phone') ?? '').trim() || undefined,
         locale,
         consent: data.get('consent') === 'on',
+        ...(typeof token === 'string' && token ? { turnstile_token: token } : {}),
       });
     } catch {
       // Sem rede: avisa e deixa tentar de novo.
@@ -68,8 +74,11 @@ export function DownloadLeadDialog({
       onDone(result.token);
       return;
     }
-    setErrors(result.fieldErrors);
-    setFailed(Object.keys(result.fieldErrors).length === 0);
+    // O token do Turnstile vale uma vez: outro para a próxima tentativa.
+    turnstileRef.current?.reset();
+    const { turnstile_token: challenge, ...fields } = result.fieldErrors;
+    setErrors(fields);
+    setFailed(challenge !== undefined || Object.keys(fields).length === 0);
   }
 
   const field = (name: string, type = 'text', required = true, autoComplete?: string) => (
@@ -131,6 +140,7 @@ export function DownloadLeadDialog({
           <span>{t.rich('consent', { privacy: (chunks) => <Link href="/privacy">{chunks}</Link> })}</span>
         </label>
         {errors.consent ? <p className="error">{errors.consent}</p> : null}
+        {siteKey ? <Turnstile ref={turnstileRef} siteKey={siteKey} /> : null}
         {failed ? <p className="error">{t('failed')}</p> : null}
         <div className="lead-dialog__actions">
           <button type="submit" className="btn" disabled={sending} aria-busy={sending}>

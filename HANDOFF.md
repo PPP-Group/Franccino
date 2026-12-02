@@ -2211,3 +2211,17 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   de cada página com gzip, limite de hoje + 10%; página nova sem limite falha.
 - **`Timing-Allow-Origin` nas fotos** (Caddy da API), para o navegador medir o peso delas.
 - Pendente (conteúdo): o filme do Clara Arte tem 101 MB; reexportar em ~10 a 20 MB.
+
+## 53. 02/12/2026: segurança e desempenho, lote 3 (o resto do arquivo do VTX Tap)
+
+- **Auditoria:** `docs/auditoria-owasp-2026-12-02.md` (Top 10, API Top 10 e ASVS por capítulo), com os achados e o que
+  não deu para testar. Estado de cada item: `docs/seguranca-e-desempenho.md`.
+- **Painel:** limite de login por conta; código do aplicativo de novo nas ações sensíveis (`RecentCode`, só para quem tem
+  2FA); avisos de muitas senhas erradas e de entrada de IP novo; avisos também por e-mail (`PANEL_ALERTS_BY_MAIL`,
+  desligado por padrão); senha nova conferida em vazamentos (produção); fonte servida daqui, sem o Google.
+- **Rede:** foto por link presa ao IP conferido (`PublicUrl`); limites da API de gestão e do OAuth contam antes de
+  conferir; busca sugerida e relatório da CSP do site com limite por visitante (`CLIENT_IP_HEADER` atrás da Cloudflare);
+  Turnstile no cadastro de download.
+- **Testes:** `AttackTest`, `PublicSurfaceTest` (inventário das rotas públicas em `tests/fixtures/public-routes.json`).
+- **Desempenho:** zod fora do navegador de vez; trava de consulta em laço nos testes; aviso semanal de fotos e vídeos
+  pesados (`franccino:media:heavy`); tempo das páginas no CI (`scripts/perf-pages.mjs`).

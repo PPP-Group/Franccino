@@ -13,6 +13,7 @@ on:
       - '.env.preview.example'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - 'scripts/perf-pages.mjs'
       - '.github/workflows/docker.yml'
 
 concurrency:
@@ -53,6 +54,11 @@ jobs:
           curl -fsS -u franccino:preview2026 -o /dev/null http://localhost:3000/pt
           curl -fsS -u franccino:preview2026 -o /dev/null http://localhost:3000/en
           curl -fsS -u franccino:preview2026 -o /dev/null http://localhost:3000/pt/produtos
+      # O tempo das páginas num celular lento, na imagem de produção (docs/seguranca-e-desempenho.md, "Orçamento").
+      - name: Mede as páginas
+        env:
+          PERF_BASIC_AUTH: franccino:preview2026
+        run: node scripts/perf-pages.mjs http://localhost:3000
       - name: Logs em caso de falha
         if: failure()
         run: docker compose -f compose.preview.yaml logs --tail 200

@@ -383,7 +383,7 @@ Limite: o mesmo dos formulários (5 por minuto por IP).
 ### `POST /download-leads`
 
 `{ "profile": "professional" | "client", "first_name", "last_name", "email", "interest"?, "phone"?, "locale",
-"consent": true }`. Cadastro antes de baixar arquivos técnicos (revisão da Franccino, 2026-11-12, item 22).
+"consent": true, "turnstile_token"? }`. Cadastro antes de baixar arquivos técnicos (revisão da Franccino, 2026-11-12, item 22).
 `201 { "data": { "token": "<48 caracteres>" } }`: o site guarda o token no navegador e o manda em cada pedido de link; o
 banco guarda só o hash (`download_leads.token_hash`). `422` com os campos inválidos. Limite: o mesmo dos formulários.
 
