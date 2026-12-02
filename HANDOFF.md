@@ -2190,3 +2190,10 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   crescer até o banner da coleção e voltar (estava desligado porque a arte e o banner são fotos diferentes).
 - **Menu recolhido (celular e zoom grande):** o mesmo vidro da busca, fosco em cima e papel sólido embaixo; o painel de
   dentro sem um segundo desfoque.
+
+### 50.4 02/12/2026: a coleção na página da peça
+
+- A página falava do designer, da linha e da categoria, nunca da coleção. Agora a ficha tem "Coleção" com o link para
+  ela (todas, quando a peça está em mais de uma) e, depois do designer, a seção "Mais da {coleção}" com até 8 peças da
+  primeira coleção e "Ver a coleção" (`getCollection` na página da peça, esteira `scope="collection"`). Sem coleção,
+  nada aparece.

@@ -344,8 +344,11 @@
       "ambientLabel": "Photos in use",
       "moreBy": "More pieces by {name}",
       "inSpace": "The piece in a space",
-      "inSpaceIntro": "Photos of projects and spaces featuring the {name}. The points show the other pieces in the photo."
-    }
+      "inSpaceIntro": "Photos of projects and spaces featuring the {name}. The points show the other pieces in the photo.",
+      "collection": "Collection"
+    },
+    "sameCollection": "More from {collection}",
+    "seeCollection": "See the collection"
   },
   "catalog": {
     "filters": {
