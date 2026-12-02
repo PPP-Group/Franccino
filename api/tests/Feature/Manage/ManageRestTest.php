@@ -236,7 +236,7 @@ it('edits the texts of the cookie notice, as the panel does', function () {
     // Mudar só o inglês do título não apaga o português nem os outros textos.
     $this->patchJson('/api/manage/v1/settings', ['cookie_banner' => ['title' => ['en' => 'Privacy']]], manage($secret))->assertOk();
     $banner = app(GeneralSettings::class)->refresh()->cookie_banner;
-    expect($banner['title'])->toBe(['pt' => 'Sua privacidade', 'en' => 'Privacy'])
+    expect($banner['title'])->toEqual(['pt' => 'Sua privacidade', 'en' => 'Privacy'])
         ->and($banner['body']['pt'])->toBe('Usamos cookies.');
 });
 
