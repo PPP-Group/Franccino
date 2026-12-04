@@ -288,7 +288,8 @@ input[type='radio']:disabled {
   top: 100%;
   left: 0;
   min-width: 100%;
-  max-height: min(20rem, 60vh);
+  /* --select-room: o espaço livre até o cabeçalho ou o fim da tela, quando é menor (Select.tsx). */
+  max-height: min(20rem, 60vh, var(--select-room, 100vh));
   margin: 0;
   padding: var(--space-1) 0;
   overflow-y: auto;
