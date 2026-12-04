@@ -2396,3 +2396,8 @@ iPhone 13 e no computador.
     cabeçalho e papel atrás das categorias.
   - O site compila ao subir: depois do merge, as mudanças levam alguns minutos para aparecer, e a aba aberta pede
     recarregar.
+- **Terceiro retorno (mesmo dia):**
+  - submenu do celular de volta à caixa encaixada embaixo de Produtos e Coleções, arredondada e sem borda, com vidro
+    fosco no lugar do bege; o menu voltou ao degradê de antes (sem a página aparecendo por trás);
+  - computador: o degradê da busca e dos menus vai do vidro ao papel numa curva suave, sem a linha onde o vidro acaba,
+    e o fio entre o cabeçalho e o painel aberto some.

@@ -306,3 +306,10 @@ section.block {
 .hero__scroll::after {
   border-radius: var(--radius-round);
 }
+
+/* Submenu do menu recolhido: caixa arredondada embaixo de Produtos e Coleções (04/12/2026). */
+@media (max-width: 1239px) {
+  .nav-area .nav-panel__inner {
+    border-radius: var(--radius);
+  }
+}
