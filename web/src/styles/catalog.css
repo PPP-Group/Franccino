@@ -575,6 +575,17 @@
   }
 }
 
+/*
+  Com JavaScript ligado, os filtros já nascem recolhidos (04/12/2026): esperar a hidratação (`data-ready`) para recolher
+  empurrava a lista 212 px para cima depois de pintada (CLS 0,125 no CI das imagens com o catálogo). Sem JavaScript,
+  continuam abertos; o `data-ready` acima fica para navegador sem `scripting`.
+*/
+@media (max-width: 35rem) and (scripting: enabled) {
+  .filter-disclosure:not([data-open]) .filter-form {
+    display: none;
+  }
+}
+
 @media (max-width: 22.5rem) {
   .filter-disclosure__toggle > .icon:first-child {
     display: none;

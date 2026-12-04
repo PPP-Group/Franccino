@@ -109,6 +109,28 @@ O que pesa, em ordem:
 O orçamento do CI parte dos números depois do lote 2 (+10%). As fotos vêm do domínio da API: o `Timing-Allow-Origin`
 nelas deixa medir o peso de cada uma pelo navegador nas próximas medidas.
 
+Lote 4 (04/12/2026), no CI das imagens, já com o catálogo de demonstração (celular lento simulado):
+
+| Página   | LCP      | Carga | Pedidos | CLS   |
+| -------- | -------- | ----- | ------- | ----- |
+| Home     | (nenhum) | 3,8 s | 24      | 0     |
+| Produtos | 1,7 s    | 3,3 s | 35      | 0,125 |
+| Coleções | 1,9 s    | 3,6 s | 27      | 0     |
+| Lojas    | 3,1 s    | 2,4 s | 19      | 0     |
+| Contato  | 1,3 s    | 2,1 s | 18      | 0     |
+| Peça     | 1,7 s    | 2,4 s | 21      | 0     |
+
+- **CLS de 0,125 na lista de produtos, corrigido:** no celular, os filtros ficavam abertos até o JavaScript carregar e
+  então se recolhiam, empurrando a lista 212 px para cima. Agora nascem recolhidos quando o navegador tem JavaScript
+  (`@media (scripting: enabled)`, `catalog.css`); medido de novo aqui: 0. Valia também para o site de verdade.
+- **Os limites de `web/perf-pages.json` foram regravados** com esses números (a regra do script: tempo x2, pedidos
+  +10%), porque os anteriores eram do site vazio: com peças e fotos, cada página faz mais pedidos. O LCP da home ficou
+  com o limite anterior: com o catálogo, o navegador não registrou LCP nela (a maior coisa da tela é o filme ou o
+  carrossel da capa), e um limite de zero não serve.
+- **Carga** (20 visitantes ao mesmo tempo por 10 s, sem nenhum erro): home 180 por segundo (95% em até 0,15 s); lista
+  de produtos 24 por segundo (95% em até 1,1 s); API da lista 45 por segundo (0,55 s); API dos filtros 83 por segundo
+  (0,3 s). A lista de produtos é a mais cara: é montada por pedido, por causa dos filtros na URL.
+
 ## O que não vale a pena (decisões de não fazer)
 
 - **Nonce na CSP para tirar `'unsafe-inline'`:** obrigaria toda página a ser montada por pedido. A proteção contra XSS

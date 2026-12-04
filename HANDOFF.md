@@ -2386,3 +2386,7 @@ Continuação das seções 51 a 53. Branch `feat/seguranca-desempenho-lote-4`. O
   Nunca rodar o teste de carga contra o preview: o script recusa endereço que não seja local.
 - **ASVS item a item:** `docs/asvs-4.0.3-nivel-2.md`. O mais importante que falta: os containers rodam como root
   (1.2.1), para um PR próprio testado no CI das imagens.
+- **CLS da lista de produtos no celular (0,125 → 0):** os filtros esperavam a hidratação para se recolher e empurravam
+  a lista para cima. Agora nascem recolhidos com `@media (scripting: enabled)` (`catalog.css`). Os limites de
+  `web/perf-pages.json` foram regravados com o catálogo (os anteriores eram do site vazio).
+- **Laravel 13.45** (PR #225): 16 alertas de segurança de 03/12 reprovavam o `composer audit` de todos os PRs.
