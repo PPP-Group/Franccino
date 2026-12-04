@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\ProductFile;
 use App\Support\CoverFromGallery;
 use App\Support\ImagePresenter;
+use App\Support\InUse;
 use BackedEnum;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -235,6 +236,10 @@ final class ResourceHandler
     {
         $this->authorize('delete', $record);
         $this->checkVersion($record);
+        $reason = InUse::reason($record);
+        if ($reason !== null) {
+            throw new ApiProblem(409, 'em_uso', 'Em uso', $reason);
+        }
         $record->delete();
 
         return new Result(200, ['data' => ['id' => $record->getKey(), 'deleted' => true]]);
@@ -374,6 +379,7 @@ final class ResourceHandler
         $file = IncomingFile::from($input, $spec['kind']);
 
         /** @var HasMedia&Model $record */
+        $hadCutout = $collection === 'cover' && $record->hasMedia('cutout');
         $media = $record->addMedia($file->path)
             ->preservingOriginal()
             ->usingFileName($file->name)
@@ -382,8 +388,8 @@ final class ResourceHandler
         $record->touch();
 
         $body = ['data' => ['media' => $this->mediaItem($media), 'collection' => $collection]];
-        if ($collection === 'cover' && $record->hasMedia('cutout')) {
-            $body['aviso'] = 'A capa mudou e a peça tem foto sem fundo (cutout) feita da capa antiga: ela também precisa ser trocada.';
+        if ($hadCutout) {
+            $body['aviso'] = 'A capa mudou: a foto sem fundo (cutout) era da capa antiga e saiu. O carrossel usa a capa nova até chegar outra foto sem fundo.';
         }
 
         return new Result(201, $body);
@@ -427,12 +433,13 @@ final class ResourceHandler
         if ($media === null || ! CoverFromGallery::belongs($record, $media)) {
             throw ApiProblem::invalid('A foto '.$input['media_id'].' não está na galeria deste registro.');
         }
+        $hadCutout = $record->hasMedia('cutout');
         $cover = CoverFromGallery::apply($record, $media);
         $record->touch();
 
         $body = ['data' => ['cover' => $this->mediaItem($cover)]];
-        if ($record->hasMedia('cutout')) {
-            $body['aviso'] = 'A peça tem foto sem fundo (cutout) feita da capa antiga: ela também precisa ser trocada.';
+        if ($hadCutout) {
+            $body['aviso'] = 'A capa mudou: a foto sem fundo (cutout) era da capa antiga e saiu. O carrossel usa a capa nova até chegar outra foto sem fundo.';
         }
 
         return new Result(200, $body);

@@ -6,7 +6,6 @@ import { ROOM_PLANNER_ENABLED } from '@/lib/features';
 import type { Settings } from '@/lib/api/types';
 import { telHref, whatsappUrl } from '@/lib/contact-links';
 import { socialLinks } from '@/lib/settings';
-import { BackToTop } from './BackToTop';
 import { Logo } from './Logo';
 import { VortexMark } from './VortexMark';
 
@@ -18,6 +17,36 @@ export function SiteFooter({ settings }: { settings: Settings }) {
   const assistance = whatsappUrl(settings.assistance_whatsapp);
   // String: como número, o ICU formataria "2.026" em pt-BR.
   const year = String(new Date().getFullYear());
+
+  const socialItems = (className?: string) =>
+    socialLinks(settings).map((link) => (
+      <li key={link.platform} className={className}>
+        {link.platform === 'casoca' ? (
+          // Casoca: a marca deles e o nome ao lado (01/12/2026).
+          <a
+            className="footer-icon-link footer-icon-link--mark"
+            href={link.url}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <CasocaMark />
+            {t('social.casoca')}
+            <span className="visually-hidden">{common('opensInNewWindow')}</span>
+          </a>
+        ) : (
+          <a className="footer-icon-link" href={link.url} rel="noopener noreferrer" target="_blank">
+            {link.platform === 'instagram' ||
+            link.platform === 'facebook' ||
+            link.platform === 'pinterest' ||
+            link.platform === 'linkedin' ? (
+              <BrandIcon name={link.platform} size={18} />
+            ) : null}
+            {t(`social.${link.platform}`)}
+            <span className="visually-hidden">{common('opensInNewWindow')}</span>
+          </a>
+        )}
+      </li>
+    ));
 
   return (
     <footer className="site-footer">
@@ -38,6 +67,10 @@ export function SiteFooter({ settings }: { settings: Settings }) {
                 <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a>
               ) : null}
             </p>
+            {/* Celular: as redes logo abaixo dos contatos (04/12/2026); no computador ficam na linha de baixo. */}
+            <ul className="footer-social" aria-label={t('socialLabel')}>
+              {socialItems()}
+            </ul>
           </div>
 
           <section aria-labelledby="footer-catalog-heading">
@@ -149,36 +182,8 @@ export function SiteFooter({ settings }: { settings: Settings }) {
                 <a href={document.url}>{document.label}</a>
               </li>
             ))}
-            {socialLinks(settings).map((link) => (
-              <li key={link.platform}>
-                {link.platform === 'casoca' ? (
-                  // Casoca: a marca deles e o nome ao lado (01/12/2026).
-                  <a
-                    className="footer-icon-link footer-icon-link--mark"
-                    href={link.url}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <CasocaMark />
-                    {t('social.casoca')}
-                    <span className="visually-hidden">{common('opensInNewWindow')}</span>
-                  </a>
-                ) : (
-                  <a className="footer-icon-link" href={link.url} rel="noopener noreferrer" target="_blank">
-                    {link.platform === 'instagram' ||
-                    link.platform === 'facebook' ||
-                    link.platform === 'pinterest' ||
-                    link.platform === 'linkedin' ? (
-                      <BrandIcon name={link.platform} size={18} />
-                    ) : null}
-                    {t(`social.${link.platform}`)}
-                    <span className="visually-hidden">{common('opensInNewWindow')}</span>
-                  </a>
-                )}
-              </li>
-            ))}
+            {socialItems('footer-legal__social')}
           </ul>
-          <BackToTop />
         </div>
       </div>
     </footer>

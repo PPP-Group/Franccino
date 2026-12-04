@@ -55,7 +55,7 @@ export function QuickAddButton({
     setConfirming(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setConfirming(false), CONFIRM_MS);
-    showToast({ text: t('addedPendingFinish', { name: product.name }), quoteLink: true });
+    showToast({ text: t('addedPendingFinish'), quoteLink: true });
   }
 
   const base = CLASS_BY_VARIANT[variant];

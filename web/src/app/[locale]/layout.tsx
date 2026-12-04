@@ -29,10 +29,9 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-// Só `pt` e `en`: qualquer outro primeiro trecho (robôs testando `/wp-login.php`, `/.env`, que passam fora do proxy por
-// terem ponto) responde 404 sem renderizar. Antes, a página inicial pedia `/home` à API com esse "idioma" e a API
-// respondia 422 (log do site de 16/11/2026).
-export const dynamicParams = false;
+// Sem `dynamicParams = false` aqui: ele vale para todas as rotas abaixo do layout, e peça, coleção, designer ou
+// lançamento criados depois do build respondiam 404 até o próximo deploy (02/12/2026). O idioma inválido (robôs testando
+// `/wp-login.php`, `/.env`) cai no `notFound()` abaixo e na guarda da página inicial, antes de pedir algo à API.
 
 export function generateMetadata(): Metadata {
   return {

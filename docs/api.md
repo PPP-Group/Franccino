@@ -91,7 +91,7 @@ type ProductCard = {
   category: CategoryRef;
   designer: DesignerRef | null;
   cover: Image | null;
-  cutout: Image | null; // foto sem fundo (PNG/WebP transparente) do carrossel de lançamentos e coleções; null sem ela
+  cutout: Image | null; // foto sem fundo (PNG/WebP transparente) do carrossel de lançamentos e coleções; null sem ela. Feita da capa: quando a capa muda (painel, importação ou API de gestão), a antiga sai sozinha e o carrossel usa a capa
   is_new: boolean; // está num lançamento publicado e entrou nele há menos de um ano (18/11/2026)
   color: string | null; // nome da cor desta peça, quando ela está num grupo de cores (16/11/2026)
   colors: Array<{ id: number; slug: string; name: string; color: string | null; cover: Image | null }>; // a mesma peça nas outras cores publicadas, sem esta; [] fora de grupo
@@ -141,7 +141,7 @@ type ProductDetail = ProductCard & {
 | `GET /products`           | `area?` `category?` `designer?` `collection?` `line?` `finish?` `room?` `launch?` `q?` `sort?` `page` `per_page` | paginado `ProductCard[]`                                                                                                                                                                                                                                                                                                       |
 | `GET /products/facets`    | `area?` `category?` `q?`                                                                                         | `{ categories, designers, collections, lines, finish_groups, rooms, products }`, cada opção `{ slug \| id, name, count }`; `rooms`: `{ key, count }[]`; `products`: `{ category, designer, collections[], rooms[] }[]` (ver abaixo)                                                                                            |
 | `GET /products/{slug}`    |                                                                                                                  | `ProductDetail`                                                                                                                                                                                                                                                                                                                |
-| `GET /collections`        |                                                                                                                  | `CollectionCard[]` (`CollectionRef` + `summary`, `cover`, `card`, `product_count`; `card`: a arte do cartão da página Coleções, com o nome, ou `null`, 30/11/2026)                                                                                                                                                             |
+| `GET /collections`        |                                                                                                                  | `CollectionCard[]` (`CollectionRef` + `summary`, `cover`, `card`, `product_count`; `card`: a arte do cartão da página Coleções, com o nome, ou `null`, 30/11/2026; em `en`, `cover` e `card` vêm das versões em inglês quando houver, 02/12/2026)                                                                              |
 | `GET /collections/{slug}` |                                                                                                                  | `CollectionCard` + `description`, `gallery`, `video: PageVideo \| null`, `designers: DesignerRef[]`, `products: ProductCard[]`, `seo`, `slugs`                                                                                                                                                                                 |
 | `GET /designers`          |                                                                                                                  | `DesignerCard[]` (`DesignerRef` + `short_bio`, `portrait`, `location`)                                                                                                                                                                                                                                                         |
 | `GET /designers/{slug}`   |                                                                                                                  | `DesignerCard` + `bio`, `signature: Image \| null` (assinatura ou logo, 2026-11-13), `website_url`, `instagram_url`, `products: ProductCard[]`, `collections: CollectionRef[]`, `media_links: MediaLink[]`, `files: DownloadFile[]`, `seo`                                                                                     |
@@ -431,21 +431,22 @@ Rotas internas da equipe, fora do `/api/v1` (o site não as usa), para subir fot
 pelo repositório (2026-11-07). Só existem com `CONTENT_IMPORT_TOKEN` preenchida na API (sem ela, 404); o token vai em
 `Authorization: Bearer` (errado: 401). Limite: 240 pedidos por minuto. Exemplos em `design/recortes/LEIA-ME.md`.
 
-| Rota                            | Corpo                                                                                                             | Resposta                                               |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `POST /api/import/media`        | multipart: `target`, `key`, `collection`, `file` (jpg, png ou webp, até 30 MB), `source?`                         | 201 `{ data: { id, collection } }`                     |
-| `POST /api/import/media/remove` | JSON: `target`, `key`, `collection`, `ids` (ids das fotos)                                                        | 200 `{ data: { removed, not_found } }`                 |
-| `POST /api/import/files`        | multipart: `target`, `key`, `type`, `title`, `title_en?`, `published?`, `file` (até 200 MB)                       | 201 ou 200 `{ data: { id, replaced, size } }`          |
-| `POST /api/import/finishes`     | JSON: `groups[]` com `name{pt,en}` e `finishes[]` (`code`, `name{pt,en}`, `description?`, `products?` = slugs pt) | 200 `{ data: { finishes, linked, not_found } }`        |
-| `POST /api/import/image-points` | JSON: `items[]` com `media_id` ou `scene_id`, `title?`, `points[]` (`x`, `y`, `product` = slug pt)                | 200 `{ data: { scenes, points, removed, not_found } }` |
-| `POST /api/import/covers`       | JSON no formato de `api/database/data/covers/*.json`                                                              | 202 `{ data: { queued, version } }` (fila)             |
-| `POST /api/import/content`      | JSON no formato de `api/database/data/wordpress/*.json` (só preenche o que está vazio)                            | 202 `{ data: { queued, version } }` (fila)             |
-| `POST /api/import/translations` | JSON no formato de `api/database/data/translations/*.json` (só preenche o que não tem tradução)                   | 202 `{ data: { queued, version } }` (fila)             |
+| Rota                            | Corpo                                                                                                                                            | Resposta                                               |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `POST /api/import/media`        | multipart: `target`, `key`, `collection`, `file` (jpg, png ou webp, até 30 MB), `source?`                                                        | 201 `{ data: { id, collection } }`                     |
+| `POST /api/import/media/remove` | JSON: `target`, `key`, `collection`, `ids` (ids das fotos)                                                                                       | 200 `{ data: { removed, not_found } }`                 |
+| `POST /api/import/files`        | multipart: `target`, `key`, `type`, `title`, `title_en?`, `published?`, `file` (até 200 MB)                                                      | 201 ou 200 `{ data: { id, replaced, size } }`          |
+| `POST /api/import/finishes`     | JSON: `groups[]` com `name{pt,en}` e `finishes[]` (`code`, `name{pt,en}`, `description?`, `products?` = slugs pt)                                | 200 `{ data: { finishes, linked, not_found } }`        |
+| `POST /api/import/products`     | JSON: `items[]` com `sku` e `slug?` ou `name{pt,en?}`, `area` (`indoor`/`outdoor`), `category`, `designer?`, `collection?` (slugs), `published?` | 200 `{ data: { created, updated, not_found } }`        |
+| `POST /api/import/image-points` | JSON: `items[]` com `media_id` ou `scene_id`, `title?`, `points[]` (`x`, `y`, `product` = slug pt)                                               | 200 `{ data: { scenes, points, removed, not_found } }` |
+| `POST /api/import/covers`       | JSON no formato de `api/database/data/covers/*.json`                                                                                             | 202 `{ data: { queued, version } }` (fila)             |
+| `POST /api/import/content`      | JSON no formato de `api/database/data/wordpress/*.json` (só preenche o que está vazio)                                                           | 202 `{ data: { queued, version } }` (fila)             |
+| `POST /api/import/translations` | JSON no formato de `api/database/data/translations/*.json` (só preenche o que não tem tradução)                                                  | 202 `{ data: { queued, version } }` (fila)             |
 
 `target` e coleções: `product` (`cover`, `gallery`, `cutout`; `key` = slug pt), `project` (`cover`, `gallery`, `video`, `video_poster`; `key`
 = slug pt), `store` (`image`), `client` (`logo`) e `scene` (`image`), estes com `key` = id, e `banner` (`image`,
 `image_mobile`; `key` = posição no carrossel da home, 1 a n, na ordem do painel), `designer` (`portrait`, `signature`; `key` =
-slug), `collection` (`cover`, `gallery`, `video`, `video_poster`) e `launch` (`cover`, `gallery`), com `key` = slug pt, e `page` (`gallery`; `key` = chave da página, ex.:
+slug), `collection` (`cover`, `cover_en`, `card`, `card_en`, `gallery`, `video`, `video_poster`) e `launch` (`cover`, `gallery`), com `key` = slug pt, e `page` (`gallery`; `key` = chave da página, ex.:
 `factory`: a foto entra no primeiro bloco Galeria da página, criado no fim se não houver; o mesmo nome de arquivo de
 novo é ignorado, 200 com `skipped: true`). Coleção de um arquivo só substitui a foto atual; `gallery` acrescenta.
 Com `source`, a mesma origem de novo na mesma coleção não acrescenta outra foto (200, `skipped: true`). Coleção fora da lista: 422; registro não encontrado: 404.
@@ -476,6 +477,13 @@ Drive); um id de outro registro ou de outra coleção não é tocado e volta em 
 `/api/import/finishes` (2026-11-13) cria ou atualiza os grupos (pelo nome em português) e os acabamentos (pelo `code`),
 publicados, e liga cada acabamento às peças de `products` sem tirar as ligações que já existem. A foto da amostra vai
 por `/api/import/media` com `target=finish`, `key` = código e `collection=swatch`.
+
+`/api/import/products` (2026-12-02) cadastra peças da planilha de produtos da Franccino pelo código (`sku`). A peça nova
+entra como rascunho (fora do site) até ganhar fotos, a menos que venha `published: true`; o endereço em pt sai do nome
+(com `-2`, `-3`... se já houver). A peça que já existe pelo código só ganha o designer, se não tiver, e a coleção, e com
+`published` entra ou sai do site; nome, área e categoria ficam como estão. Categoria, designer ou coleção que não existem voltam em `not_found`.
+Item com `slug` (pt) e `sku`, sem os outros campos, grava o código na peça que já existe por esse endereço, só se ela
+ainda não tiver código (peça não achada volta em `not_found`; peça que já tinha código não entra em `updated`).
 
 `/api/import/image-points` (2026-11-13) troca os pontos de cada foto pelos da lista: `media_id` aponta uma foto do
 site (o `id` da `Image`) e `scene_id`, um ambiente que já existe (ex.: o de um projeto). Lista de pontos vazia tira os

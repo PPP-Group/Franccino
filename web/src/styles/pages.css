@@ -1167,13 +1167,33 @@
   outline-offset: -4px;
 }
 
-/* Sem mouse (celular, tablet), o nome e o "Saiba mais" ficam sempre à vista. */
+/*
+  Sem mouse (celular, tablet), o nome e o "Saiba mais" ficam sempre à vista, sobre um véu leve (retorno de 04/12/2026: o
+  véu inteiro escurecia demais a arte da coleção). O bloco com o nome no canto já tem o degradê na base e fica sem véu.
+*/
 @media (hover: none) {
-  .collection-tile__overlay::before,
   .collection-tile__title,
   .collection-tile__more {
     opacity: 1;
     transform: none;
+  }
+
+  .collection-tile__overlay::before {
+    opacity: 0.25;
+  }
+
+  /*
+    Na arte com o nome escrito, o "Saiba mais" desce para o canto de baixo, à esquerda, como no bloco de Lançamentos,
+    e não cobre a peça.
+  */
+  .collection-tile--art .collection-tile__overlay {
+    place-content: end start;
+    justify-items: start;
+    padding: clamp(var(--space-5), 3vw, var(--space-7));
+  }
+
+  .collection-tile--labelled .collection-tile__overlay::before {
+    opacity: 0;
   }
 }
 

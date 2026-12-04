@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { withFilesFirst, type TechnicalRow } from '@/lib/catalog/technical';
 import { morphTypes } from '@/lib/ui/morph';
 import { RowLinks } from './RowLinks';
+import { PeekStack } from './PeekStack';
 import { RowPeek } from './RowPeek';
 import type { DownloadFile } from '@/lib/api/types';
 
@@ -47,13 +48,16 @@ export function TechTable({ rows: unsorted }: { rows: TechnicalRow[] }) {
               <th scope="col">{t('piece')}</th>
               <th scope="col">{t('area')}</th>
               <th scope="col">{t('files')}</th>
+              <th scope="col" className="tech-table__peek">
+                <span className="visually-hidden">{t('photos')}</span>
+              </th>
               <th scope="col">
                 <span className="visually-hidden">{t('list')}</span>
               </th>
             </tr>
           </thead>
           <tbody>
-            {rows.map(({ product, files }) => {
+            {rows.map(({ product, files, preview, colors }) => {
               const productHref = {
                 pathname: '/products/[slug]' as const,
                 params: { slug: product.slug },
@@ -130,7 +134,10 @@ export function TechTable({ rows: unsorted }: { rows: TechnicalRow[] }) {
                       t('empty')
                     )}
                   </td>
-                  <td>
+                  <td className="tech-table__peek">
+                    <PeekStack images={[...(preview ?? []).slice(1), ...(colors ?? [])]} />
+                  </td>
+                  <td className="tech-table__add">
                     <QuickAddButton product={product} variant="table" />
                   </td>
                 </tr>

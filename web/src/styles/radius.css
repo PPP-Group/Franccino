@@ -40,12 +40,10 @@ textarea,
 .feature-carousel__button,
 .rail-arrow,
 .scroll-rail__button,
-.timeline-block__button,
 .video__play .icon,
 .player__big .icon,
 .player__bar button,
 .player__bar a,
-.back-to-top,
 .skip-link,
 .wa__toggle,
 .scroll-top,
@@ -100,6 +98,9 @@ a:focus-visible {
 .tech-table .thumb,
 .header-search__thumb,
 .row-peek__photo,
+.peek-stack__photo,
+.plate__color,
+.select__thumb,
 .scene__card-media,
 .store-map__frame,
 .planner__canvas,
@@ -148,6 +149,9 @@ a:focus-visible {
     .tech-table .thumb,
     .header-search__thumb,
     .row-peek__photo,
+    .peek-stack__photo,
+    .plate__color,
+    .select__thumb,
     .scene__card-media,
     .store-map__frame,
     .planner__canvas,
@@ -205,13 +209,18 @@ a:focus-visible {
 /* ---------- dentro de uma caixa arredondada: raio interno ---------- */
 input[type='checkbox'],
 .select__option,
-.view-toggle button,
-.view-toggle a,
-.stage-toggle a,
-.stage-toggle button,
 .stepper button,
 .wa__options button {
   border-radius: var(--radius-inner);
+}
+
+/* ---------- alternador (Grade/Downloads, Fotos/3D): as metades encostam na borda e no meio ficam retas; os cantos
+   de fora vêm do recorte da caixa, e a metade escolhida preenche o lado inteiro (retorno de 02/12/2026) ---------- */
+.view-toggle button,
+.view-toggle a,
+.stage-toggle a,
+.stage-toggle button {
+  border-radius: 0;
 }
 
 /* ---------- marcadores: círculo ---------- */
@@ -296,4 +305,11 @@ section.block {
 .hero__scroll,
 .hero__scroll::after {
   border-radius: var(--radius-round);
+}
+
+/* No menu recolhido, o submenu é uma caixa dentro da coluna do conteúdo. */
+@media (max-width: 1239px) {
+  .nav-area .nav-panel__inner {
+    border-radius: var(--radius);
+  }
 }

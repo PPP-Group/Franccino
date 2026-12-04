@@ -1,5 +1,7 @@
 {
   "common": {
+    "crumbsMore": "Mostrar o caminho completo",
+    "crumbsEllipsis": "…",
     "nothingYet": "Ainda não há conteúdo publicado nesta seção.",
     "skipToContent": "Pular para o conteúdo",
     "loading": "Carregando…",
@@ -30,7 +32,6 @@
     "partner": "Seja um parceiro"
   },
   "footer": {
-    "backToTop": "Topo",
     "backToTopLabel": "Voltar ao topo da página",
     "cookies": "Política de cookies",
     "siteMap": "Mapa do site",
@@ -54,7 +55,8 @@
       "youtube": "YouTube",
       "casoca": "Casoca"
     },
-    "vortex": "Uma solução Vortex"
+    "vortex": "Uma solução Vortex",
+    "socialLabel": "Redes sociais"
   },
   "language": {
     "label": "Idioma",
@@ -83,7 +85,7 @@
   "quote": {
     "viewList": "Ver a lista de desejos",
     "quickAdd": "Adicionar {name} à lista de desejos",
-    "addedPendingFinish": "{name} está na lista, com acabamento a definir.",
+    "addedPendingFinish": "Adicionada à lista",
     "listFull": "A lista atingiu o limite de 50 itens. Envie esta solicitação antes de iniciar uma nova.",
     "inList": "Na lista",
     "inListNamed": "{name} está na lista de desejos.",
@@ -95,6 +97,9 @@
     "title": "Lista de desejos",
     "intro": "Revise os acabamentos e as quantidades. A equipe Franccino retornará com o orçamento.",
     "pieces": "{count, plural, one {# peça} other {# peças}}",
+    "clear": "Limpar lista",
+    "clearConfirm": "Toque de novo para limpar",
+    "cleared": "A lista foi limpa.",
     "remove": "Remover",
     "removed": "Peça removida da lista: {name}.",
     "quantityOf": "Quantidade de {name}",
@@ -244,7 +249,7 @@
     "inList": "Na lista",
     "whatsapp": "WhatsApp",
     "whereToBuy": "Onde comprar",
-    "added": "{quantity} × {name} · {finishes}.",
+    "added": "Adicionada à lista",
     "whatsappText": "Olá, tenho interesse em {quantity} × {name} ({finishes}) e gostaria de solicitar um orçamento.",
     "designBy": "Design <designer>{name}</designer>",
     "sku": "Ref. {sku}",
@@ -418,7 +423,8 @@
       "files": "Arquivos",
       "list": "Lista de desejos",
       "empty": "—",
-      "filesMany": "{format} ({count} versões)"
+      "filesMany": "{format} ({count} versões)",
+      "photos": "Fotos da peça"
     },
     "gridFill": {
       "title": "Gostaria de orientação na escolha?",

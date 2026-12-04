@@ -2,7 +2,7 @@
 
 Documento de passagem de contexto, para continuar o trabalho em outra conta ou sessão. As seções 1 a 11 fecham a
 sessão de 2026-09-30 a 2026-10-04; as seções 12 em diante registram cada sessão seguinte, em ordem. Cada seção
-descreve o estado do dia dela: **o estado atual é o da última seção** (45, de 19/11/2026). Quando uma seção antiga
+descreve o estado do dia dela: **o estado atual é o da última seção** (56, de 04/12/2026). Quando uma seção antiga
 diz que um PR está aberto ou que não há outras branches, vale o que vem depois.
 
 - **Estado técnico detalhado do projeto** (fases P1–P5, ledgers, pendências de contrato):
@@ -2225,3 +2225,143 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
 - **Testes:** `AttackTest`, `PublicSurfaceTest` (inventário das rotas públicas em `tests/fixtures/public-routes.json`).
 - **Desempenho:** zod fora do navegador de vez; trava de consulta em laço nos testes; aviso semanal de fotos e vídeos
   pesados (`franccino:media:heavy`); tempo das páginas no CI (`scripts/perf-pages.mjs`).
+
+## 51. 02/12/2026: peças novas da planilha da Franccino
+
+- **Levantamento:** o Drive "Site Franccino" tem 86 pastas de peças com foto ou bloco que não estão no site, e 51 pastas
+  vazias. A planilha extraída do site antigo (`_DADOS DOS PRODUTOS EXTRAIDOS DO SITE`, 415 linhas) só tem as peças já
+  publicadas.
+- **Planilha de produtos da Franccino** (SharePoint, enviada pelo Pedro Ivo em 02/12; o link abre sem login): 545 itens em
+  linha, com código, categoria, coleção, designer e indoor/outdoor. As colunas de descrição e de medidas estão vazias.
+- **`POST /api/import/products`** (PRs #202 e #203): cadastra peça pelo código da planilha (`sku`), como rascunho; peça
+  que já existe pelo código só ganha designer e coleção (`docs/api.md`).
+- **No preview:** 84 peças criadas como rascunho (fora do site), com código, nome, área, categoria, designer e coleção
+  (quando a planilha diz uma coleção do site). Ficaram de fora a Mesa de jantar Málaga em aço e a Mesa de cabeceira El,
+  que estão no "Confirmar antes" do PDF. As 2 peças de designers que não estão no site (Flávio Moreira e Angélica
+  Araújo) entraram sem designer.
+- **Fotos, blocos e publicação (mesmo dia):** `design/drive/pecas_novas.py` (lista `design/drive/2026-12-02-pecas-novas.json`)
+  enviou 177 fotos e 33 blocos (a primeira foto de cada pasta, pelo nome, virou a capa) e publicou as 82 peças com capa
+  (PRs #205 e #206: `published` também na peça que já existe). O site passou de 400 para 482 peças. Banco Domo e Poltrona
+  Nu ficaram em rascunho, sem foto. As capas não foram revistas pela regra da diagonal virada para a esquerda.
+- **Falta, da Franccino:** descrição, medidas e materiais (PDF "Franccino - pecas novas, dados para o site (02-12)",
+  entregue ao Pedro Ivo, fora do repositório); confirmar a Málaga em aço e a Mesa de cabeceira El; retrato e texto de
+  Flávio Moreira e Angélica Araújo.
+- **Código da planilha (Referência) em todas as peças:** as 400 peças que vieram do site antigo não tinham código. O
+  `POST /api/import/products` aceita `slug` e `sku` (PR #212) e grava o código só onde está vazio. A correspondência peça →
+  código vem da planilha extraída do site antigo (coluna "Cód. planilha"); peças com mais de um código (versões AL e MD
+  da Gana e da Shangai, Mesas laterais Pino, Cone e Lua...) ficam com os códigos separados por " / ". Com e sem braço
+  dividem o mesmo código, como na planilha da Franccino. A Mesa de cabeceira Isa ficou com o 60.
+
+## 54. 02/12/2026 (tarde): peças novas em 404 e capas em fundo branco
+
+- **Peças novas em 404 (PR #208):** as 84 peças publicadas hoje respondiam 404 no site. O `dynamicParams = false` do
+  layout `[locale]` (16/11, para barrar robôs) valia para todas as rotas abaixo dele: peça, coleção, designer ou
+  lançamento criados depois do build só abriam no deploy seguinte. Saiu do layout; o idioma inválido continua em 404
+  pela guarda do layout e por uma guarda nova na página inicial. Conferido num build de produção com uma peça só
+  pré-gerada: a nova passou de 404 para 200, e `/wp-login.php` e peça inexistente continuam 404. Na `main` pelo #209.
+- **Capas (lista `/pt/lista/djrx7jj2` do Pedro Ivo e as 84 peças novas):** fundo cinza ou preto, filetes finos nas bordas
+  e capa de lado ou virada para a direita. Para cada peça, a foto escolhida é a diagonal com a frente para a esquerda
+  (nas compridas, a ponta direita mais perto) e, sem ela, a de frente. A foto passou por recorte (rembg, modelo
+  BiRefNet, rodado fora do servidor) e foi posta em fundo branco puro, 4:3, sem sombra, com a mesma margem.
+  - 88 capas enviadas pela importação (`/api/import/media`); em 20 peças a foto escolhida era outra, e a capa antiga
+    foi para a galeria antes (`products_cover_from_gallery`).
+  - Conferidas pela API: as 90 capas (82 novas e 8 antigas da lista) com a borda 100% branca.
+  - Espelho Ambar e Espelho Jaspe ficaram com a capa original (já em fundo branco): o recorte tirava o vidro.
+  - Fotos pequenas (300 a 1000 px) ficam um pouco moles; precisam do original em alta (Puff Jelly, Mesa lateral Bella,
+    Mesa lateral Haida, Poltrona Grécia, entre outras).
+  - Sem foto virada para a esquerda nem de frente, ficaram com a melhor que havia: Banco Porto, Poltrona Jelly, Puff Lago
+    e Puff Terezinha.
+  - Peças com foto sem fundo (`cutout`) feita da capa antiga: refazer quando a capa mudou de ângulo (ex.: Banqueta Lisa).
+- **Ferramenta:** `design/recortes/capa_branca.py` (capa em fundo branco); o `design/recortes/recortar.py` continua
+  servindo para a foto sem fundo do carrossel.
+
+### 54.1 02/12/2026 (noite): segunda rodada das capas, recortes, coleções em inglês e revisão do painel
+
+- **Capas, segunda rodada:** fundo colorido, filetes ou sombra comprida até a borda em Cadeira Toé, Cadeira Sopro, Poltrona
+  Orvalho, Cadeira Austria, Mesa de centro Pedras, Mesa de jantar ARP e Banco ARP; refeitas em fundo branco puro, sem
+  sombra. Sofá Datini e Puff Dara estavam virados para a direita: espelhados. Puff Jelly com borda pixelada: a foto
+  passou por super-resolução (EDSR x4, OpenCV) antes do recorte. Banco Porto voltou ao lado original (o espelho o virava
+  para a direita); Bandeja Capri, Poltrona Jelly, Puff Lago e Puff Terezinha espelhados.
+- **Sofá Royale:** o carrossel mostrava a foto sem fundo da capa antiga (de costas) e a galeria tinha sofás de outros
+  modelos (fotos 2002, 2003, 2267 e 2823 removidas). Banco ARP: as fotos de mesa (2667, 2668) saíram e a capa é a 2665.
+- **Capa que muda em um lugar muda em todos (PR #213):** a foto sem fundo (`cutout`) é feita da capa; quando chega capa
+  nova, ou uma foto da galeria vira capa, a foto sem fundo antiga sai (`ClearsStaleCutout`) e o carrossel usa a capa até
+  chegar outra. A API de gestão avisa. As fotos sem fundo das 73 peças que tinham uma foram refeitas da capa atual.
+- **Busca do cabeçalho (PR #213):** às vezes abria a peça sem animação e a lista de sugestões ficava por cima. O
+  `usePathname` do next-intl devolve o modelo da rota (`/products/[slug]`), igual entre duas peças: a busca não via a
+  troca de página. Agora usa o caminho real (`next/navigation`), também no menu. "Mais peças de {designer}" com o mesmo
+  título das outras esteiras.
+- **Lista de desejos:** botão "Limpar lista", com o segundo toque para confirmar (PR #211).
+- **Coleções em inglês (PR #215):** a coleção tinha uma capa só, e a arte em inglês enviada pelo painel trocou a do
+  português (Traço: o cartão em português foi devolvido pela lista do site antigo). Agora há "Capa em inglês" e "Arte do
+  cartão em inglês" (`cover_en`, `card_en`), opcionais, no painel, na API de gestão e na importação; a API pública usa a
+  versão em inglês em `locale=en`. Depois do deploy: enviar as artes do zip "artes das coleções (02-12) EN" (banner e
+  cartão das 11 coleções) pela importação, `collection=cover_en` e `card_en`.
+- **Alternadores (PR #216):** Grade/Downloads e Fotos/3D retos no meio; a metade escolhida preenche o lado inteiro.
+- **Revisão do painel (PR #218):** texto em inglês vazio (`<p></p>`) escondia o português no `/en`; editor só com o que
+  o site mostra; apagar categoria ou grupo em uso dava erro 500; reordenar e ligar peças não avisava o site; reordenar
+  peças com filtro bagunçava a ordem; arquivos e links novos iam para o topo; a API de gestão apagava os outros textos do
+  aviso de cookies. Ficam para depois: imagem do banner e da página em inglês (mesmo caso da coleção), variações vistas
+  só de um lado no painel, pontos clicáveis que somem ao trocar a foto e arquivos técnicos que ficam no disco quando o
+  dono é apagado.
+- **CI:** a `develop` estava vermelha no job `api` por um teste do #212 (dois designers com o mesmo endereço no MySQL);
+  corrigido no #217.
+
+## 55. 04/12/2026: ajustes do celular (23 itens) e pedidos do mesmo dia
+
+Branch `fix/mobile-04-12`, saída da `develop`. Conferido num `next dev` contra a API do preview, com Playwright no
+iPhone 13 e no iPad (toque simulado nos arrastes).
+
+- **Banner da home no celular:** o vídeo do Clara Arte começa em 7,3 s, depois do título "Franccino" (`HeroVideo`,
+  `MOBILE_SKIP`, pelo nome do arquivo). É provisório, até chegar um vídeo próprio para o celular.
+- **Rodapé:** sem o botão "Topo" fixo; no celular, as redes logo abaixo do endereço, telefone e e-mail.
+- **Botões flutuantes:** "Topo" sempre flutuando acima do WhatsApp (também sobre o rodapé). Os dois somem com o menu ou a
+  busca abertos.
+- **Busca do cabeçalho no celular:** o toque na sugestão faz a foto crescer até a página da peça. Na sobra da direita,
+  as fotos da peça empilhadas (`PeekStack`): sem repetir a capa, a 1ª e a 2ª inteiras e as outras empilhadas atrás,
+  cantos arredondados.
+- **Faixas que se arrastam:** a faixa de designers da home anda com o dedo (`RailArrows`, `useRailDrag`).
+- **Galeria da peça:** a faixa de fotos segue o dedo e troca de foto ao soltar (`ProductStage`).
+- **Menu do celular:** o submenu de Produtos e Coleções numa caixa com fio, no mesmo vidro do menu, sem bege. O menu
+  aberto é vidro por inteiro, sem degradê. "Ver todos os produtos" virou link sublinhado, longe de Lançamentos.
+- **Downloads (tabela) no celular e no tablet:**
+  - a coluna da linha aparece pela metade (sinal de que rola para o lado);
+  - o "+" fica preso à direita sobre um degradê;
+  - entre os arquivos e o "+" ficam as fotos empilhadas.
+- **Coleções (página e cartões do designer):** véu mais leve no toque, e o "Saiba mais" no canto de baixo, à esquerda,
+  como em Lançamentos.
+- **Ponto clicável no celular:** cartão menor (132 px).
+- **Setas da linha do tempo (Fábrica):** iguais às das faixas de peças (caixa com contorno, embaixo, à direita).
+- **Catálogos, "Visualizar":** depois do cadastro, o PDF abre na mesma aba (a aba nova era bloqueada). **Pendente:** o
+  Chrome do Android não tem leitor de PDF e sempre baixa. Para ver no Android, precisa de um leitor dentro do site
+  (pdf.js, dependência nova, esperando o ok do tech lead).
+- **Contato e Seja um parceiro:** os canais com o rótulo em cima e o valor embaixo (`facts--stacked`).
+- **Grade no celular:** a peça com outras cores mostra as miniaturas delas no canto de baixo da foto (`plate__colors`).
+- **Filtros no celular:**
+  - a opção com foto (coleção, designer) mostra a miniatura na ponta direita, em zigue-zague para os lados, com o mesmo
+    espaço vertical entre todas;
+  - a barra de filtros fica presa sob o cabeçalho também no celular.
+- **Aviso de "adicionada":** só "Adicionada à lista", sem o nome da peça.
+- **AR:** `ar-scale="fixed"`: a peça no tamanho real, sem ampliar com os dedos.
+- **Caminho (breadcrumb) em tela pequena (até 48rem):** no máximo os 3 últimos itens numa linha, com "…" no começo que
+  abre o caminho inteiro (`CrumbsMore`).
+- **Quantidade:** o número troca rolando, para cima ao aumentar e para baixo ao diminuir (`RollingNumber`, em todo
+  `QuantityStepper`).
+- **Verificação:**
+  - site: lint, typecheck, 516 testes, build como no CI, `check:perf` e `check:security`;
+  - API: sem mudança.
+- **Ambiente local:** o Turbopack do `next dev` parou de recompilar o CSS. Para voltar, apagar `web/.next/dev` com o
+  servidor parado.
+
+## 56. 04/12/2026 (noite): o painel no celular
+
+Pedido do Pedro Ivo: uma passada leve no painel pelo celular, sem auditoria completa. Branch `fix/painel-celular`.
+
+- **Conferido:** as 47 telas do painel (listas, criar e editar de cada recurso, Início, Ajuda, API e conectores,
+  Configurações, Perfil) num iPhone 13 (390 px), com o painel rodando local. Nenhuma tela passa da largura; o tour de
+  boas-vindas cabe; as listas rolam para o lado dentro da tabela (o comportamento do Filament), com a página parada.
+- **Corrigido:** os campos dentro de blocos dentro de blocos ficavam espremidos (no FAQ de Páginas, o campo da pergunta
+  tinha 198 px). Cada nível (aba, bloco do construtor, item da lista, seção) somava até 48 px de margem; no celular a
+  margem é menor (`styles.blade.php`), e o mesmo campo passou para 278 px.
+- **Ambiente local:** o `composer install --no-scripts` não publica os arquivos do Filament, e o painel abre sem estilo.
+  Rodar `php artisan filament:assets` depois da instalação.

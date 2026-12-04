@@ -52,11 +52,11 @@ final class Localized
         $locale ??= app(ContentLocale::class)->current();
         $text = $value[$locale] ?? null;
 
-        if (blank($text)) {
+        if (EmptyHtml::is($text)) {
             $text = $value[Locales::default()] ?? null;
         }
 
-        return blank($text) ? null : (string) $text;
+        return EmptyHtml::is($text) ? null : (string) $text;
     }
 
     private static function raw(Model $model, string $attribute, string $locale): ?string
@@ -64,6 +64,6 @@ final class Localized
         /** @var Model&TranslatableAttributes $model */
         $value = $model->getTranslation($attribute, $locale, false);
 
-        return blank($value) ? null : (string) $value;
+        return EmptyHtml::is($value) ? null : (string) $value;
     }
 }

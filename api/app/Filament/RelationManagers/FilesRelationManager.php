@@ -101,7 +101,9 @@ class FilesRelationManager extends RelationManager
             ->defaultSort('sort_order')
             ->reorderable('sort_order')
             ->headerActions([
-                CreateAction::make(),
+                CreateAction::make()
+                    // Entra no fim da lista, como pela API (antes ficava com 0 e ia para o topo).
+                    ->mutateDataUsing(fn (array $data): array => [...$data, 'sort_order' => (int) $this->getRelationship()->max('sort_order') + 1]),
             ])
             ->recordActions([
                 EditAction::make(),

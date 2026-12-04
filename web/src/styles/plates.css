@@ -317,3 +317,40 @@
     height: 16px;
   }
 }
+
+/*
+  Outras cores da peça no canto de baixo da foto, só sem mouse (pedido de 04/12/2026): no celular não há o hover que
+  mostra as capas das outras cores (PlatePeek).
+*/
+.plate__colors {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 1;
+  display: flex;
+  gap: var(--space-1);
+  pointer-events: none;
+}
+
+.plate__color {
+  position: relative;
+  width: 32px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+}
+
+.plate__media .plate__color img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plate__colors {
+    display: none;
+  }
+}

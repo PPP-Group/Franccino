@@ -67,6 +67,14 @@
             display: block; margin: 0 0 1rem; padding: 0.75rem 1rem; border: 1px solid var(--fr-line);
             background: var(--fr-sand); color: var(--fr-ink); font-size: 0.875rem; line-height: 1.5;
         }
+
+        /* Blocos dentro de blocos (abas, construtor de páginas, itens de lista, seções): cada nível somava até 48 px
+           de margem, e o campo do FAQ de uma página ficava com 200 px numa tela de 390. Margens menores no celular. */
+        .fi-sc-tabs-tab.fi-active { padding-inline: 0.75rem; }
+        .fi-fo-builder-item-content,
+        .fi-fo-repeater-item-content { padding-inline: 0.5rem; }
+        .fi-section-content { padding-inline: 0.75rem; }
+        .fi-section-header { padding-inline: 0.75rem; }
     }
 
     .fr-login-note { margin: 0 0 0.5rem; color: var(--gray-600); font-size: 0.875rem; text-align: center; }

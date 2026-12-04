@@ -262,43 +262,9 @@
   margin: 0;
 }
 
+/* As setas usam o desenho das faixas de peças (.scroll-rail__button), embaixo da linha. */
 .timeline-block__controls {
-  display: flex;
-  gap: var(--space-2);
-}
-
-/* Setas quadradas junto da linha; a cor troca na hora, só a opacidade anima. */
-.timeline-block__button {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  /* Sem contorno (revisão v3 da Franccino, 01/12/2026): só a seta. */
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  transition: opacity var(--t-fast) var(--ease-out);
-}
-
-.timeline-block__button:disabled {
-  opacity: 0.25;
-  cursor: default;
-}
-
-.timeline-block__button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.timeline-block__button--previous .icon {
-  transform: scaleX(-1);
-}
-
-@media (hover: hover) {
-  .timeline-block__button:hover:not(:disabled) {
-    background: var(--sand-strong);
-  }
+  margin-top: calc(-1 * var(--space-5));
 }
 
 .timeline-block__viewport {

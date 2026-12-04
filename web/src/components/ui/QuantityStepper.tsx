@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Icon } from './Icon';
+import { RollingNumber } from './RollingNumber';
 
 type QuantityStepperProps = {
   value: number;
@@ -24,7 +25,7 @@ export function QuantityStepper({ value, onChange, label, min = 1, max = 99 }: Q
         <Icon name="minus" />
       </button>
       <output className="num" aria-live="polite">
-        {value}
+        <RollingNumber value={value} />
       </output>
       <button
         type="button"

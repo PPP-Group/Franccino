@@ -3,6 +3,8 @@
 use App\Models\Collection as CollectionModel;
 use App\Models\Designer;
 use App\Models\Product;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 it('lists published collections with the contract shape and published-only product count', function () {
     $indoor = area('indoor');
@@ -62,4 +64,30 @@ it('finds a collection by the portuguese slug when it has no english slug', func
     $this->getJson('/api/v1/collections/colecao-tempo?locale=en')
         ->assertOk()
         ->assertJsonPath('data.name', 'Coleção Tempo');
+});
+
+it('serves the English cover and card art only on the English site, and the Portuguese ones otherwise', function () {
+    Storage::fake('media');
+    config(['media-library.queue_conversions_by_default' => false]);
+    $file = fn (string $name) => UploadedFile::fake()->image($name, 900, 576);
+
+    $collection = CollectionModel::factory()->create();
+    $collection->addMedia($file('capa-pt.jpg'))->toMediaCollection('cover');
+    $collection->addMedia($file('cartao-pt.jpg'))->toMediaCollection('card');
+    $collection->addMedia($file('capa-en.jpg'))->toMediaCollection('cover_en');
+    $collection->addMedia($file('cartao-en.jpg'))->toMediaCollection('card_en');
+
+    $pt = collect($this->getJson('/api/v1/collections')->json('data'))->firstWhere('id', $collection->id);
+    $en = collect($this->getJson('/api/v1/collections?locale=en')->json('data'))->firstWhere('id', $collection->id);
+
+    expect($pt['cover']['src'])->toContain('capa-pt')
+        ->and($pt['card']['src'])->toContain('cartao-pt')
+        ->and($en['cover']['src'])->toContain('capa-en')
+        ->and($en['card']['src'])->toContain('cartao-en');
+
+    $collection->clearMediaCollection('card_en');
+    $en = collect($this->getJson('/api/v1/collections?locale=en')->json('data'))->firstWhere('id', $collection->id);
+
+    expect($en['card']['src'])->toContain('cartao-pt')
+        ->and($collection->refresh()->getMedia('cover'))->toHaveCount(1);
 });

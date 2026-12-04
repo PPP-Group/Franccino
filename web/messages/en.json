@@ -1,5 +1,7 @@
 {
   "common": {
+    "crumbsMore": "Show the full path",
+    "crumbsEllipsis": "…",
     "nothingYet": "There is no content published in this section yet.",
     "skipToContent": "Skip to content",
     "loading": "Loading…",
@@ -30,7 +32,6 @@
     "partner": "Become a partner"
   },
   "footer": {
-    "backToTop": "Up",
     "backToTopLabel": "Back to the top of the page",
     "cookies": "Cookie policy",
     "siteMap": "Site map",
@@ -54,7 +55,8 @@
       "youtube": "YouTube",
       "casoca": "Casoca"
     },
-    "vortex": "A Vortex solution"
+    "vortex": "A Vortex solution",
+    "socialLabel": "Social media"
   },
   "language": {
     "label": "Language",
@@ -83,7 +85,7 @@
   "quote": {
     "viewList": "View wishlist",
     "quickAdd": "Add {name} to the wishlist",
-    "addedPendingFinish": "{name} is on your list; finish to be defined.",
+    "addedPendingFinish": "Added to your list",
     "listFull": "The list has reached its limit of 50 items. Please send this request before starting a new one.",
     "inList": "On the list",
     "inListNamed": "{name} is on the wishlist.",
@@ -95,6 +97,9 @@
     "title": "Wishlist",
     "intro": "Review the finishes and quantities. The Franccino team will reply with your quote.",
     "pieces": "{count, plural, one {# piece} other {# pieces}}",
+    "clear": "Clear list",
+    "clearConfirm": "Tap again to clear",
+    "cleared": "The list was cleared.",
     "remove": "Remove",
     "removed": "Piece removed from the list: {name}.",
     "quantityOf": "Quantity of {name}",
@@ -244,7 +249,7 @@
     "inList": "On the list",
     "whatsapp": "WhatsApp",
     "whereToBuy": "Where to buy",
-    "added": "{quantity} × {name} · {finishes}.",
+    "added": "Added to your list",
     "whatsappText": "Hello, I am interested in {quantity} × {name} ({finishes}) and would like to request a quote.",
     "designBy": "Design <designer>{name}</designer>",
     "sku": "Ref. {sku}",
@@ -418,7 +423,8 @@
       "files": "Files",
       "list": "Wishlist",
       "empty": "—",
-      "filesMany": "{format} ({count} versions)"
+      "filesMany": "{format} ({count} versions)",
+      "photos": "Photos of the piece"
     },
     "gridFill": {
       "title": "Would you like guidance in your choice?",

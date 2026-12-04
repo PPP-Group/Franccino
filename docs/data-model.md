@@ -117,7 +117,7 @@ Mídia: `portrait` (1) e `signature` (1, assinatura ou logo em PNG sem fundo, 20
 | legacy_wp_id, legacy_url              |                |                                                                                                  |
 | search_text                           | text, null     | nomes sem acento e em minúsculas, para a busca; mantido pelo model (`HasSearchText`, 2026-10-21) |
 
-Mídia: `cover` (1), `card` (1, opcional, arte do cartão da página Coleções com o nome da coleção, 2026-11-30), `gallery` (n), `video` (1, MP4, o filme da coleção, 2026-11-13) e `video_poster` (1, capa do vídeo). Pivot `collection_product` (`collection_id`, `product_id`, `sort_order`).
+Mídia: `cover` (1), `card` (1, opcional, arte do cartão da página Coleções com o nome da coleção, 2026-11-30), `cover_en` e `card_en` (1 cada, opcionais: as mesmas no site em inglês, 2026-12-02), `gallery` (n), `video` (1, MP4, o filme da coleção, 2026-11-13) e `video_poster` (1, capa do vídeo). Pivot `collection_product` (`collection_id`, `product_id`, `sort_order`).
 
 ### products
 

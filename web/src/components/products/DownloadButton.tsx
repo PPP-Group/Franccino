@@ -48,8 +48,10 @@ export function DownloadButton({
       const { url } = await requestDownloadLink(file.id, token, { inline: mode === 'view' });
       setState('idle');
       if (mode === 'view') {
+        // Depois do cadastro não há aba aberta no clique, e o navegador bloquearia uma nova: abre o PDF nesta aba
+        // (o "voltar" traz de volta aos catálogos).
         if (tab) tab.location.href = url;
-        else window.open(url, '_blank', 'noopener');
+        else window.location.assign(url);
         return;
       }
       window.location.assign(url);

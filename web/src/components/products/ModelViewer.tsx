@@ -69,6 +69,8 @@ export function ModelViewer({ slug, alt }: { slug: string; alt: string }) {
           camera-controls
           ar
           ar-modes="webxr scene-viewer quick-look"
+          // Tamanho real da peça no AR, sem ampliar nem reduzir com os dedos (pedido de 04/12/2026).
+          ar-scale="fixed"
           touch-action="pan-y"
           shadow-intensity="0.8"
           loading="eager"

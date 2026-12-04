@@ -568,5 +568,10 @@
     "Necessary cookies: what they do": "Cookies necessários: o que fazem",
     "Analytics cookies: what they do": "Cookies de análise: o que fazem",
     "Marketing cookies: what they do": "Cookies de marketing: o que fazem",
-    "Casoca": "Casoca"
+    "Casoca": "Casoca",
+    "Cover in English (optional)": "Capa em inglês (opcional)",
+    "Card art in English (optional)": "Arte do cartão em inglês (opcional)",
+    "This category still has :count products (including the trash). Move them to another category first.": "Esta categoria ainda tem :count peças (contando as da lixeira). Passe as peças para outra categoria antes.",
+    "This group still has :count finishes. Move them to another group first.": "Este grupo ainda tem :count acabamentos. Passe os acabamentos para outro grupo antes.",
+    "Cannot delete": "Não dá para apagar"
 }
