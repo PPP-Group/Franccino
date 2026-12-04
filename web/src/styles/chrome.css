@@ -43,12 +43,22 @@
 
 .site-header::before {
   inset: 0;
+  transition:
+    opacity var(--t-base) var(--ease-out),
+    border-color var(--t-base) var(--ease-out);
   /* Vidro fosco ao rolar (revisão v3 da Franccino, 01/12/2026): papel quase opaco com a página desfocada atrás. */
   background: color-mix(in srgb, var(--paper) 80%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--line);
   opacity: var(--header-solid);
+}
+
+/* Com a busca ou um menu aberto no computador, o cabeçalho e o painel são um vidro só: sem o fio entre os dois. */
+@media (min-width: 1240px) {
+  .site-header:has(.nav-panel:not([hidden]), .header-search__panel:not([hidden]))::before {
+    border-bottom-color: transparent;
+  }
 }
 
 /* Sombra suave no alto da foto, só no modo transparente, para o texto branco ler em qualquer foto. */
@@ -225,14 +235,19 @@ body:has(.hero--full) #conteudo {
   left: 0;
   right: 0;
   /*
-    O degradê do menu do celular e da busca (retorno de 04/12/2026): vidro fosco logo abaixo do cabeçalho e, devagar,
-    papel sólido atrás das categorias.
+    O degradê da busca (retorno de 04/12/2026): o vidro do cabeçalho continua logo abaixo dele e vira papel sólido
+    devagar, numa curva suave (sem a linha onde o vidro acaba), atrás das categorias.
   */
+  --glass: color-mix(in srgb, var(--paper) 80%, transparent);
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--paper) 70%, transparent) 0,
-    color-mix(in srgb, var(--paper) 70%, transparent) var(--space-3),
-    var(--paper) calc(var(--space-3) + var(--space-10))
+    var(--glass) 0,
+    var(--glass) 0px,
+    color-mix(in srgb, var(--paper) 83%, transparent) calc(0px + 40px),
+    color-mix(in srgb, var(--paper) 89%, transparent) calc(0px + 80px),
+    color-mix(in srgb, var(--paper) 95%, transparent) calc(0px + 120px),
+    color-mix(in srgb, var(--paper) 98.5%, transparent) calc(0px + 160px),
+    var(--paper) calc(0px + 200px)
   );
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
@@ -540,16 +555,18 @@ body:has(.hero--full) #conteudo {
     right: 0;
     padding: var(--space-3) var(--gutter) var(--space-6);
     /*
-      O degradê do computador: fosco logo abaixo do cabeçalho e papel sólido nas linhas do menu (retorno de 04/12/2026,
-      noite). O papel fica em cada linha (regras abaixo), não no menu: assim a faixa do submenu aberto, sem papel, deixa
-      a página aparecer desfocada atrás, e o vidro dela se distingue das linhas sem borda. O fio de papel embaixo fecha
-      o menu.
+      O mesmo vidro da busca (02/12/2026): fosco logo abaixo do cabeçalho e, devagar, papel sólido, para os itens
+      ficarem com o contraste de sempre. O fundo rola junto com o menu (`local`).
     */
-    background:
-      linear-gradient(var(--paper), var(--paper)) bottom / 100% var(--space-6) no-repeat,
-      color-mix(in srgb, var(--paper) 68%, transparent);
-    -webkit-backdrop-filter: blur(24px) saturate(1.3);
-    backdrop-filter: blur(24px) saturate(1.3);
+    background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--paper) 85%, transparent) 0,
+        color-mix(in srgb, var(--paper) 85%, transparent) var(--space-6),
+        var(--paper) calc(var(--space-6) + var(--space-10))
+      )
+      local;
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
     border-bottom: 1px solid var(--line);
     font-size: var(--fs-lead);
     max-height: calc(100dvh - var(--header));
@@ -563,41 +580,6 @@ body:has(.hero--full) #conteudo {
 
   .nav.is-open > * {
     flex-shrink: 0;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    background: var(--paper);
-  }
-
-  /* A primeira linha começa no vidro do cabeçalho e vira papel (o degradê que o menu tinha). */
-  .nav.is-open > :first-child {
-    margin-top: calc(-1 * var(--space-3));
-    padding-top: var(--space-3);
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--paper) 40%, transparent),
-      var(--paper) 48px
-    );
-  }
-
-  /* Produtos e Coleções: papel só na linha do título; a faixa do submenu aberto fica no vidro. */
-  .nav.is-open > .nav-area {
-    width: auto;
-    background: linear-gradient(var(--paper), var(--paper)) top / 100% 48px no-repeat;
-  }
-
-  .nav.is-open > .nav-area:first-child {
-    background: linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--paper) 40%, transparent),
-        var(--paper) 48px
-      )
-      top / 100% calc(48px + var(--space-3)) no-repeat;
-  }
-
-  /* O respiro acima do PT/EN e das redes em papel, como as linhas (a margem ficava no vidro). */
-  .nav.is-open > .nav__lang,
-  .nav.is-open > .header-social--menu {
-    box-shadow: 0 calc(-1 * var(--space-3)) 0 var(--paper);
   }
 
   .nav.is-open > a,
@@ -678,15 +660,18 @@ body:has(.hero--full) #conteudo {
   }
 
   /*
-    Submenus de Produtos e Coleções numa faixa de vidro de uma borda à outra, sem borda e sem degradê (retornos de
-    04/12/2026: sem o bege, sem a caixa com fio). O vidro é o do menu, que aqui não tem papel por cima.
+    Submenus de Produtos e Coleções numa caixa à parte, arredondada e encaixada embaixo do título (retornos de
+    04/12/2026): no lugar do bege, um vidro fosco, sem borda e dentro da largura do menu.
   */
   .nav-area .nav-panel {
-    margin: 0 calc(-1 * var(--gutter)) var(--space-2);
+    margin: var(--space-1) 0 var(--space-4);
   }
 
   .nav-area .nav-panel__inner {
-    padding: var(--space-4) var(--gutter) var(--space-5) calc(var(--gutter) + var(--space-4));
+    padding: var(--space-4);
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
   }
 
   .nav-panel__everything {
@@ -1055,11 +1040,17 @@ body:has(.hero--full) #conteudo {
 }
 
 .header-search__panel:has(.header-search__list, .header-search__empty) {
+  --glass: var(--search-glass);
+  /* Curva suave do vidro ao papel (04/12/2026: a passagem em linha reta mostrava onde o vidro acabava). */
   background: linear-gradient(
       to bottom,
-      var(--search-glass) 0,
-      var(--search-glass) calc(var(--space-5) + 56px),
-      var(--paper) calc(var(--space-5) + 56px + var(--space-10))
+      var(--glass) 0,
+      var(--glass) calc(var(--space-5) + 40px),
+      color-mix(in srgb, var(--paper) 83%, transparent) calc(calc(var(--space-5) + 40px) + 40px),
+      color-mix(in srgb, var(--paper) 89%, transparent) calc(calc(var(--space-5) + 40px) + 80px),
+      color-mix(in srgb, var(--paper) 95%, transparent) calc(calc(var(--space-5) + 40px) + 120px),
+      color-mix(in srgb, var(--paper) 98.5%, transparent) calc(calc(var(--space-5) + 40px) + 160px),
+      var(--paper) calc(calc(var(--space-5) + 40px) + 200px)
     )
     local;
 }
