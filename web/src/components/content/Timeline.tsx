@@ -45,6 +45,7 @@ export function Timeline({ data, title }: { data: TimelineBlockData; title: stri
   const programmatic = useRef(false);
   const settleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const fitFrame = useRef<number>(0);
   const [active, setActive] = useState(0);
   const count = data.items.length;
 
@@ -120,6 +121,56 @@ export function Timeline({ data, title }: { data: TimelineBlockData; title: stri
     setActive((current) => (atEnd && current > nearest ? current : nearest));
   }, [startPadding]);
 
+  /**
+   * A faixa tem a altura dos anos que estão à vista, não a do ano mais comprido da história inteira: com a altura do
+   * maior, o celular ficava com um vão enorme entre os anos visíveis e as setas (retorno de 04/12/2026). A altura
+   * acompanha a rolagem, com transição em CSS.
+   */
+  const fitHeight = useCallback(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) {
+      return;
+    }
+    const box = viewport.getBoundingClientRect();
+    let tallest = 0;
+    itemRefs.current.forEach((item) => {
+      if (!item) {
+        return;
+      }
+      const rect = item.getBoundingClientRect();
+      if (rect.right > box.left + 1 && rect.left < box.right - 1) {
+        tallest = Math.max(tallest, item.offsetHeight);
+      }
+    });
+    if (tallest === 0) {
+      viewport.style.removeProperty('--tl-height');
+      return;
+    }
+    const style = getComputedStyle(viewport);
+    const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+    viewport.style.setProperty('--tl-height', `${Math.ceil(tallest + padding)}px`);
+  }, []);
+
+  const scheduleFit = useCallback(() => {
+    cancelAnimationFrame(fitFrame.current);
+    fitFrame.current = requestAnimationFrame(fitHeight);
+  }, [fitHeight]);
+
+  useEffect(() => {
+    scheduleFit();
+    const viewport = viewportRef.current;
+    const observer =
+      typeof ResizeObserver === 'undefined' || !viewport ? null : new ResizeObserver(scheduleFit);
+    if (viewport && observer) {
+      observer.observe(viewport);
+    }
+    const frame = fitFrame;
+    return () => {
+      observer?.disconnect();
+      cancelAnimationFrame(frame.current);
+    };
+  }, [scheduleFit]);
+
   useEffect(() => {
     const animationFrame = animation;
     const timer = settleTimer;
@@ -130,6 +181,7 @@ export function Timeline({ data, title }: { data: TimelineBlockData; title: stri
   }, []);
 
   function handleScroll() {
+    scheduleFit();
     clearTimeout(settleTimer.current);
     settleTimer.current = setTimeout(syncFromScroll, 120);
   }

@@ -532,12 +532,16 @@ body:has(.hero--full) #conteudo {
     right: 0;
     padding: var(--space-3) var(--gutter) var(--space-6);
     /*
-      Vidro por inteiro, sem degradê, como o cabeçalho ao rolar (retorno de 04/12/2026). Um pouco mais opaco que o
-      cabeçalho (85%), porque aqui o vidro fica atrás de texto.
+      O degradê do computador: fosco logo abaixo do cabeçalho e papel sólido nas linhas do menu (retorno de 04/12/2026,
+      noite). O papel fica em cada linha (regras abaixo), não no menu: assim a faixa do submenu aberto, sem papel, deixa
+      a página aparecer desfocada atrás, e o vidro dela se distingue das linhas sem borda. O fio de papel embaixo fecha
+      o menu.
     */
-    background: color-mix(in srgb, var(--paper) 85%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    backdrop-filter: blur(16px) saturate(1.2);
+    background:
+      linear-gradient(var(--paper), var(--paper)) bottom / 100% var(--space-6) no-repeat,
+      color-mix(in srgb, var(--paper) 68%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.3);
+    backdrop-filter: blur(24px) saturate(1.3);
     border-bottom: 1px solid var(--line);
     font-size: var(--fs-lead);
     max-height: calc(100dvh - var(--header));
@@ -551,6 +555,41 @@ body:has(.hero--full) #conteudo {
 
   .nav.is-open > * {
     flex-shrink: 0;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    background: var(--paper);
+  }
+
+  /* A primeira linha começa no vidro do cabeçalho e vira papel (o degradê que o menu tinha). */
+  .nav.is-open > :first-child {
+    margin-top: calc(-1 * var(--space-3));
+    padding-top: var(--space-3);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--paper) 40%, transparent),
+      var(--paper) 48px
+    );
+  }
+
+  /* Produtos e Coleções: papel só na linha do título; a faixa do submenu aberto fica no vidro. */
+  .nav.is-open > .nav-area {
+    width: auto;
+    background: linear-gradient(var(--paper), var(--paper)) top / 100% 48px no-repeat;
+  }
+
+  .nav.is-open > .nav-area:first-child {
+    background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--paper) 40%, transparent),
+        var(--paper) 48px
+      )
+      top / 100% calc(48px + var(--space-3)) no-repeat;
+  }
+
+  /* O respiro acima do PT/EN e das redes em papel, como as linhas (a margem ficava no vidro). */
+  .nav.is-open > .nav__lang,
+  .nav.is-open > .header-social--menu {
+    box-shadow: 0 calc(-1 * var(--space-3)) 0 var(--paper);
   }
 
   .nav.is-open > a,
@@ -631,18 +670,15 @@ body:has(.hero--full) #conteudo {
   }
 
   /*
-    Submenus de Produtos e Coleções num bloco à parte, separado dos títulos do menu (retorno de 04/12/2026: o "Ver todos
-    os produtos" ficava colado em Lançamentos e parecia mais uma aba).
+    Submenus de Produtos e Coleções numa faixa de vidro de uma borda à outra, sem borda e sem degradê (retornos de
+    04/12/2026: sem o bege, sem a caixa com fio). O vidro é o do menu, que aqui não tem papel por cima.
   */
   .nav-area .nav-panel {
-    margin: var(--space-1) 0 var(--space-4);
+    margin: 0 calc(-1 * var(--gutter)) var(--space-2);
   }
 
-  /* O submenu no mesmo vidro do menu, separado por um fio (retorno de 04/12/2026: sem o bege). */
   .nav-area .nav-panel__inner {
-    padding: var(--space-4);
-    background: color-mix(in srgb, var(--paper) 40%, transparent);
-    border: 1px solid var(--line-strong);
+    padding: var(--space-4) var(--gutter) var(--space-5) calc(var(--gutter) + var(--space-4));
   }
 
   .nav-panel__everything {

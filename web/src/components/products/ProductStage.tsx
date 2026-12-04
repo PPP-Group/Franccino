@@ -118,6 +118,10 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
     let to: HTMLElement | null = null;
     from.style.viewTransitionName = VIEWER_MORPH;
     if (panel && !opening) panel.style.viewTransitionName = VIEWER_PANEL;
+    // Janela por cima da página: o cabeçalho fica fora do movimento (motion.css, `data-vt-dialog`). Com camada própria,
+    // ele passava por cima da janela durante a animação e sumia para trás dela no fim (retorno de 04/12/2026).
+    const root = document.documentElement;
+    root.dataset.vtDialog = '';
     const transition = doc.startViewTransition(async () => {
       from.style.viewTransitionName = '';
       if (panel) panel.style.viewTransitionName = '';
@@ -128,6 +132,7 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
       await waitForImage(to as HTMLImageElement | null);
     });
     void transition.finished.finally(() => {
+      delete root.dataset.vtDialog;
       from.style.viewTransitionName = '';
       if (to) to.style.viewTransitionName = '';
       if (panel) panel.style.viewTransitionName = '';
