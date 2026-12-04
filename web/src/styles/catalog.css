@@ -483,13 +483,9 @@
 @media (max-width: 35rem) {
   /*
     Presa sob o cabeçalho também no celular (retorno de 04/12/2026): com os filtros recolhidos no botão "Filtros", a
-    barra ocupa pouco. Aberta, ela rola por dentro se passar da altura da tela.
+    barra ocupa pouco. Sem rolagem própria: ela recortava a lista de opções aberta, que ficava com 3 linhas e a
+    primeira cortada (retorno de 04/12/2026, noite).
   */
-  .toolbar:not(.toolbar--pieces) {
-    max-height: calc(100dvh - var(--header-offset, var(--header)));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
 
   .toolbar--catalog {
     grid-template-columns: auto minmax(0, 1fr);

@@ -275,6 +275,10 @@
   padding: var(--space-2) 0 var(--space-2) var(--tl-pad);
   scrollbar-width: none;
   cursor: grab;
+  /* A altura dos anos à vista (Timeline.tsx): o ano mais comprido, fora da tela, não deixa um vão até as setas. */
+  height: var(--tl-height, auto);
+  overflow-y: hidden;
+  transition: height var(--t-mid) var(--ease-out);
 }
 
 .timeline-block__viewport::-webkit-scrollbar {
@@ -299,6 +303,7 @@
 
 .timeline {
   display: flex;
+  align-items: flex-start;
   width: max-content;
   margin: 0;
   padding: 0;
@@ -455,6 +460,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .timeline-block__viewport,
   .timeline__fill,
   .timeline__dot,
   .timeline__dot::after,

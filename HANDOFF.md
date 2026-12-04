@@ -2,7 +2,7 @@
 
 Documento de passagem de contexto, para continuar o trabalho em outra conta ou sessão. As seções 1 a 11 fecham a
 sessão de 2026-09-30 a 2026-10-04; as seções 12 em diante registram cada sessão seguinte, em ordem. Cada seção
-descreve o estado do dia dela: **o estado atual é o da última seção** (56, de 04/12/2026). Quando uma seção antiga
+descreve o estado do dia dela: **o estado atual é o da última seção** (57, de 04/12/2026). Quando uma seção antiga
 diz que um PR está aberto ou que não há outras branches, vale o que vem depois.
 
 - **Estado técnico detalhado do projeto** (fases P1–P5, ledgers, pendências de contrato):
@@ -2332,9 +2332,8 @@ iPhone 13 e no iPad (toque simulado nos arrastes).
   como em Lançamentos.
 - **Ponto clicável no celular:** cartão menor (132 px).
 - **Setas da linha do tempo (Fábrica):** iguais às das faixas de peças (caixa com contorno, embaixo, à direita).
-- **Catálogos, "Visualizar":** depois do cadastro, o PDF abre na mesma aba (a aba nova era bloqueada). **Pendente:** o
-  Chrome do Android não tem leitor de PDF e sempre baixa. Para ver no Android, precisa de um leitor dentro do site
-  (pdf.js, dependência nova, esperando o ok do tech lead).
+- **Catálogos, "Visualizar":** depois do cadastro, o PDF abre na mesma aba (a aba nova era bloqueada). No Android,
+  ver a seção 57.
 - **Contato e Seja um parceiro:** os canais com o rótulo em cima e o valor embaixo (`facts--stacked`).
 - **Grade no celular:** a peça com outras cores mostra as miniaturas delas no canto de baixo da foto (`plate__colors`).
 - **Filtros no celular:**
@@ -2365,3 +2364,27 @@ Pedido do Pedro Ivo: uma passada leve no painel pelo celular, sem auditoria comp
   margem é menor (`styles.blade.php`), e o mesmo campo passou para 278 px.
 - **Ambiente local:** o `composer install --no-scripts` não publica os arquivos do Filament, e o painel abre sem estilo.
   Rodar `php artisan filament:assets` depois da instalação.
+
+## 57. 04/12/2026 (noite): segundo retorno do celular
+
+Branch `fix/celular-04-12-b`, saída da `develop`. Conferido num `next dev` contra a API do preview, com Playwright no
+iPhone 13 e no computador.
+
+- **Menu do celular:** volta o degradê do cabeçalho (papel embaixo, mais claro em cima). Só o submenu de Produtos e
+  Coleções é vidro, de uma borda à outra, mais transparente e mais desfocado, sem borda. Como um vidro dentro de outro
+  não enxerga a página, o papel do menu fica nas linhas e não no menu inteiro (`chrome.css`).
+- **Lista dos filtros no celular:** abria com 3 opções e a primeira cortada. A barra de filtros presa tinha rolagem
+  própria e cortava a lista. Agora a lista abre para o lado com mais espaço e, para cima, para embaixo do cabeçalho
+  (`Select.tsx`, `--select-room`).
+- **Aviso de "adicionada" no celular:** uma linha só, "Adicionada à lista" e "Ver" em versalete sublinhado.
+- **Acabamento em detalhe** (peça e Acabamentos, celular e computador): o cabeçalho pulava e sumia durante a animação.
+  A camada própria do cabeçalho na troca de página ficava por cima da janela. Durante a animação da janela, o cabeçalho
+  fica sem camada (`data-vt-dialog`, `motion.css`).
+- **Vídeo da home no celular:** começa em 7,6 s, já na cena da mulher em pé, e só aparece por cima da foto depois de
+  chegar lá (`HeroVideo`). Não deu para ver tocando aqui (o Chromium sem H.264); conferir no celular depois do deploy.
+- **Linha do tempo da Fábrica:** a faixa tinha a altura do ano mais comprido (2021, com 433 px no celular), e as setas
+  ficavam longe dos anos à vista. A altura agora acompanha os anos à vista, com transição (`Timeline.tsx`,
+  `--tl-height`): no começo da faixa, o bloco passou de 590 para 351 px no celular.
+- **PDF no Android:** o Chrome do Android 12 ou mais novo (versão 135 em diante) abre PDF na própria aba, e a API já
+  manda o PDF para abrir (`inline`). Baixam: aba anônima, Android 11 ou mais antigo e o Samsung Internet (que oferece
+  abrir com outro app). Sem mudança e sem leitor próprio (pdf.js).

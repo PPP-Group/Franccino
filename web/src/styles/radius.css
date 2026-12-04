@@ -306,10 +306,3 @@ section.block {
 .hero__scroll::after {
   border-radius: var(--radius-round);
 }
-
-/* No menu recolhido, o submenu é uma caixa dentro da coluna do conteúdo. */
-@media (max-width: 1239px) {
-  .nav-area .nav-panel__inner {
-    border-radius: var(--radius);
-  }
-}

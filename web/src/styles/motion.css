@@ -396,6 +396,12 @@ html[data-img-fade]:active-view-transition img[data-img]:not([data-loaded]) {
   view-transition-name: site-header;
 }
 
+/* Janela que abre por cima da página (acabamento em detalhe, foto ampliada): o cabeçalho fica na página, embaixo da
+   janela, do começo ao fim (retorno de 04/12/2026: ele aparecia por cima da janela e sumia no fim). */
+:root[data-vt-dialog]:active-view-transition .site-header {
+  view-transition-name: none;
+}
+
 ::view-transition-group(site-header) {
   z-index: 50;
   animation: none;
