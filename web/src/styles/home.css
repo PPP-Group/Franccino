@@ -803,9 +803,20 @@ body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero
   text-align: center;
 }
 
+/* No celular, o cartão do ponto menor (retorno de 04/12/2026: cobria boa parte da foto). */
 @media (max-width: 35rem) {
   .scene__card {
-    width: 160px;
+    width: 132px;
+  }
+
+  .scene__card-link {
+    gap: var(--space-1);
+    padding: var(--space-2);
+  }
+
+  .scene__card-name {
+    font-size: var(--fs-label);
+    letter-spacing: 0.04em;
   }
 }
 
@@ -896,6 +907,17 @@ body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero
   margin: 0;
   text-align: right;
   font-weight: 500;
+}
+
+/* Canais de contato (Contato e Seja um parceiro): o rótulo em cima e o valor embaixo (retorno de 04/12/2026). */
+.facts--stacked div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.facts--stacked dd {
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- projetos em mosaico (rodada 3) ---------- */
@@ -1069,6 +1091,8 @@ body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero
 */
 .designer-rail {
   overflow: hidden;
+  /* O arraste para o lado é da faixa (RailArrows); para cima e para baixo, da página. */
+  touch-action: pan-y;
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 

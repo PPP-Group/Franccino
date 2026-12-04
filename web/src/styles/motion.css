@@ -897,3 +897,56 @@ html[data-img-fade]:active-view-transition img[data-img]:not([data-loaded]) {
     transform: translateX(250%);
   }
 }
+
+/*
+  Quantidade que troca rolando (pedido de 04/12/2026, RollingNumber): ao aumentar, o número novo sobe por baixo e o
+  antigo sai por cima; ao diminuir, desce.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .roll[data-roll='up'] .roll__new {
+    animation: roll-from-below var(--t-base) var(--ease-out);
+  }
+
+  .roll[data-roll='up'] .roll__old {
+    animation: roll-to-above var(--t-base) var(--ease-out) forwards;
+  }
+
+  .roll[data-roll='down'] .roll__new {
+    animation: roll-from-above var(--t-base) var(--ease-out);
+  }
+
+  .roll[data-roll='down'] .roll__old {
+    animation: roll-to-below var(--t-base) var(--ease-out) forwards;
+  }
+}
+
+/* Com movimento reduzido, o número antigo some na hora. */
+@media (prefers-reduced-motion: reduce) {
+  .roll__old {
+    display: none;
+  }
+}
+
+@keyframes roll-from-below {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes roll-from-above {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes roll-to-above {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes roll-to-below {
+  to {
+    transform: translateY(100%);
+  }
+}

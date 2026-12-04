@@ -55,7 +55,7 @@ export function ContactChannels({ settings }: { settings: Settings }) {
     return null;
   }
   return (
-    <dl className="facts">
+    <dl className="facts facts--stacked">
       {rows.map((row) => (
         <div key={row.key}>
           <dt>{row.label}</dt>

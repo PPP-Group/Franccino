@@ -1017,9 +1017,21 @@ a.colors__item:focus-visible {
   gap: var(--slide-gap);
   height: 100%;
   transform: translateX(
-    calc(50vw - var(--slide-w) / 2 - var(--strip-index, 0) * (var(--slide-w) + var(--slide-gap)))
+    calc(
+      50vw - var(--slide-w) / 2 - var(--strip-index, 0) * (var(--slide-w) + var(--slide-gap)) +
+        var(--strip-drag, 0px)
+    )
   );
   transition: transform 700ms var(--ease-out);
+}
+
+/* Arrastando com o dedo (04/12/2026): a faixa segue o dedo sem atraso; ao soltar, desliza até a foto. */
+.strip__track.is-dragging {
+  transition: none;
+}
+
+.gallery__stage.strip {
+  touch-action: pan-y;
 }
 
 .strip__slide {
