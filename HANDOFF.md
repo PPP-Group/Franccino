@@ -2388,3 +2388,11 @@ iPhone 13 e no computador.
 - **PDF no Android:** o Chrome do Android 12 ou mais novo (versão 135 em diante) abre PDF na própria aba, e a API já
   manda o PDF para abrir (`inline`). Baixam: aba anônima, Android 11 ou mais antigo e o Samsung Internet (que oferece
   abrir com outro app). Sem mudança e sem leitor próprio (pdf.js).
+- **Depois do deploy (mesmo dia):**
+  - o "quadro da vista aérea" no celular era a capa do banner (`clara-capa`, o primeiro quadro do filme), que aparece
+    até o vídeo carregar. No celular, com o vídeo que pula a abertura, a capa fica escondida e o banner fica escuro até
+    o quadro da cena da mulher em pé (`hero--skip-mobile`, `lib/home/hero-video.ts`);
+  - menu do computador (Produtos e Coleções): o mesmo degradê do menu do celular e da busca, vidro logo abaixo do
+    cabeçalho e papel atrás das categorias.
+  - O site compila ao subir: depois do merge, as mudanças levam alguns minutos para aparecer, e a aba aberta pede
+    recarregar.
