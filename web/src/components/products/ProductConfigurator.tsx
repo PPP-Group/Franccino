@@ -102,7 +102,7 @@ export function ProductConfigurator({
       document.querySelector<HTMLImageElement>('.gallery__stage img.stage-photo'),
       event.currentTarget,
     );
-    setFeedback({ kind: 'added', text: t('added', { quantity, name: product.name, finishes: summary }) });
+    setFeedback({ kind: 'added', text: t('added') });
   }
 
   return (

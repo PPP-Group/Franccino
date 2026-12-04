@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { PeekStack } from '@/components/catalog/PeekStack';
 import { RowPeek } from '@/components/catalog/RowPeek';
 import { ApiImage } from '@/components/media/ApiImage';
 import { MorphImage } from '@/components/media/MorphImage';
@@ -164,26 +165,29 @@ export function HeaderSearch() {
   // curto (sem arrastar a lista) navega já no `pointerup`, sem depender do clique; o clique que vier depois é ignorado.
   const tap = useRef<{ id: number; x: number; y: number } | null>(null);
   const tapped = useRef(0);
+  const synthetic = useRef(false);
 
   function onRowPointerDown(event: ReactPointerEvent) {
     tap.current =
       event.pointerType === 'mouse' ? null : { id: event.pointerId, x: event.clientX, y: event.clientY };
   }
 
-  function onRowPointerUp(event: ReactPointerEvent, item: Suggestion) {
+  function onRowPointerUp(event: ReactPointerEvent<HTMLElement>) {
     const start = tap.current;
     tap.current = null;
     if (!start || start.id !== event.pointerId) return;
     if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_SLOP_PX) return;
     tapped.current = event.timeStamp;
-    // O clique atrasado não deve armar a foto que cresce (navigation-motion) para uma navegação que já começou.
-    const link = event.currentTarget;
-    link.setAttribute('data-no-motion', '');
-    window.setTimeout(() => link.removeAttribute('data-no-motion'), TAP_CLICK_MS);
-    router.push(suggestionHref(item));
+    // Um clique dado aqui mesmo, no link: o Next navega com os tipos da transição e a foto cresce até a página da peça,
+    // como no computador (retorno de 04/12/2026: no celular a página abria sem o movimento). O clique de verdade que
+    // chegar depois é ignorado.
+    synthetic.current = true;
+    event.currentTarget.click();
+    synthetic.current = false;
   }
 
   function onRowClick(event: ReactMouseEvent) {
+    if (synthetic.current) return;
     if (tapped.current > 0 && event.timeStamp - tapped.current < TAP_CLICK_MS) event.preventDefault();
   }
 
@@ -248,7 +252,7 @@ export function HeaderSearch() {
                         transitionTypes={morph ? morphTypes(morph) : undefined}
                         data-morph-link={morph}
                         onPointerDown={onRowPointerDown}
-                        onPointerUp={(event) => onRowPointerUp(event, item)}
+                        onPointerUp={onRowPointerUp}
                         onPointerCancel={() => {
                           tap.current = null;
                         }}
@@ -287,6 +291,10 @@ export function HeaderSearch() {
                                 : tTable('empty')}
                             </span>
                           </>
+                        ) : null}
+                        {/* Sem mouse, as fotos do hover ficam paradas no fim da linha (04/12/2026). */}
+                        {item.preview && item.preview.length > 0 ? (
+                          <PeekStack images={[...item.preview.slice(1), ...(item.colors ?? [])]} />
                         ) : null}
                       </Link>
                     </li>

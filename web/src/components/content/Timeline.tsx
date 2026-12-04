@@ -220,28 +220,6 @@ export function Timeline({ data, title }: { data: TimelineBlockData; title: stri
     <section className="timeline-block" aria-label={t('timeline')}>
       <div className="wrap timeline-block__head" data-reveal>
         <h2>{title}</h2>
-        {count > 1 ? (
-          <div className="timeline-block__controls">
-            <button
-              type="button"
-              className="timeline-block__button timeline-block__button--previous"
-              aria-label={common('scrollPrevious')}
-              disabled={active === 0}
-              onClick={() => goTo(active - 1)}
-            >
-              <Icon name="arrow" />
-            </button>
-            <button
-              type="button"
-              className="timeline-block__button"
-              aria-label={common('scrollNext')}
-              disabled={active === count - 1}
-              onClick={() => goTo(active + 1)}
-            >
-              <Icon name="arrow" />
-            </button>
-          </div>
-        ) : null}
       </div>
       <div
         ref={viewportRef}
@@ -295,6 +273,31 @@ export function Timeline({ data, title }: { data: TimelineBlockData; title: stri
             );
           })}
         </ol>
+      </div>
+      {/* Setas embaixo, à direita, iguais às das faixas de peças (pedido de 04/12/2026). */}
+      <div className="wrap">
+        {count > 1 ? (
+          <div className="scroll-rail__controls timeline-block__controls">
+            <button
+              type="button"
+              className="scroll-rail__button scroll-rail__button--previous"
+              aria-label={common('scrollPrevious')}
+              disabled={active === 0}
+              onClick={() => goTo(active - 1)}
+            >
+              <Icon name="arrow" />
+            </button>
+            <button
+              type="button"
+              className="scroll-rail__button"
+              aria-label={common('scrollNext')}
+              disabled={active === count - 1}
+              onClick={() => goTo(active + 1)}
+            >
+              <Icon name="arrow" />
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

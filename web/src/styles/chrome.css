@@ -532,17 +532,10 @@ body:has(.hero--full) #conteudo {
     right: 0;
     padding: var(--space-3) var(--gutter) var(--space-6);
     /*
-      O mesmo vidro da busca (02/12/2026): fosco logo abaixo do cabeçalho e, devagar, papel sólido, para os itens
-      ficarem com o contraste de sempre. Um pouco mais opaco que o cabeçalho (85%), porque aqui o vidro fica atrás de
-      texto. O fundo rola junto com o menu (`local`).
+      Vidro por inteiro, sem degradê, como o cabeçalho ao rolar (retorno de 04/12/2026). Um pouco mais opaco que o
+      cabeçalho (85%), porque aqui o vidro fica atrás de texto.
     */
-    background: linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--paper) 85%, transparent) 0,
-        color-mix(in srgb, var(--paper) 85%, transparent) var(--space-6),
-        var(--paper) calc(var(--space-6) + var(--space-10))
-      )
-      local;
+    background: color-mix(in srgb, var(--paper) 85%, transparent);
     -webkit-backdrop-filter: blur(16px) saturate(1.2);
     backdrop-filter: blur(16px) saturate(1.2);
     border-bottom: 1px solid var(--line);
@@ -635,6 +628,36 @@ body:has(.hero--full) #conteudo {
   .nav-panel__area .nav-panel__list,
   .nav-panel__area + .nav-panel__area .nav-panel__list {
     columns: 2 140px;
+  }
+
+  /*
+    Submenus de Produtos e Coleções num bloco à parte, separado dos títulos do menu (retorno de 04/12/2026: o "Ver todos
+    os produtos" ficava colado em Lançamentos e parecia mais uma aba).
+  */
+  .nav-area .nav-panel {
+    margin: var(--space-1) 0 var(--space-4);
+  }
+
+  /* O submenu no mesmo vidro do menu, separado por um fio (retorno de 04/12/2026: sem o bege). */
+  .nav-area .nav-panel__inner {
+    padding: var(--space-4);
+    background: color-mix(in srgb, var(--paper) 40%, transparent);
+    border: 1px solid var(--line-strong);
+  }
+
+  .nav-panel__everything {
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top-color: var(--line-strong);
+  }
+
+  .nav-panel__everything a {
+    min-height: 44px;
+    font-size: var(--fs-ui);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 
@@ -947,10 +970,6 @@ body:has(.hero--full) #conteudo {
     align-items: flex-start;
     gap: var(--space-2);
   }
-
-  .back-to-top {
-    align-self: flex-end;
-  }
 }
 
 /* Celular: nome e novidades ocupam a largura; Catálogo e Atendimento lado a lado. */
@@ -1171,7 +1190,7 @@ body:has(.hero--full) #conteudo {
 
 @media (max-width: 56.25rem) {
   .header-search__list .header-search__row--product {
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr) auto;
   }
 
   .header-search__fact {
@@ -1275,35 +1294,43 @@ body:has(.hero--full) #conteudo {
   display: none;
 }
 
-/*
-  "Topo": seta para cima com a palavra ao lado, no canto direito da última linha do rodapé (revisão da Franccino,
-  12/11/2026). Área de toque de 44 px.
-*/
-.back-to-top {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-2);
-  margin-left: auto;
-  /* Fora do canto onde fica o botão do WhatsApp (52 px + respiro), que passa por cima do rodapé (01/12/2026). */
-  margin-right: calc(52px + var(--space-4));
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  cursor: pointer;
+/* Redes sociais (04/12/2026): no celular, logo abaixo do endereço e dos contatos; no computador, na linha de baixo. */
+.footer-social {
+  display: none;
 }
 
-.back-to-top__arrow {
-  rotate: -90deg;
+@media (max-width: 560px) {
+  .footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    font-size: var(--fs-caption);
+  }
+
+  .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer-legal__social {
+    display: none;
+  }
 }
 
-.back-to-top:hover .back-to-top__label,
-.back-to-top:focus-visible .back-to-top__label {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* Tablet deitado (toque, tela larga): a pilha de fotos da busca ganha a última coluna (04/12/2026). */
+@media (hover: none) and (min-width: 56.26rem), (pointer: coarse) and (min-width: 56.26rem) {
+  .header-search__list .header-search__row--product {
+    grid-template-columns: 88px minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1.4fr) auto;
+  }
+}
+
+/* Na busca do celular, as fotos empilhadas ficam menores, para o nome da peça continuar com espaço. */
+@media (max-width: 35rem) {
+  .header-search__row .peek-stack {
+    --peek-stack-size: 40px;
+  }
 }

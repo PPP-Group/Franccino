@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { CSSProperties } from 'react';
+import { ApiImage } from '@/components/media/ApiImage';
 import { MorphImage } from '@/components/media/MorphImage';
 import { Link } from '@/i18n/navigation';
 import type { ProductCard } from '@/lib/api/types';
@@ -7,6 +8,9 @@ import { morphName, morphTypes } from '@/lib/ui/morph';
 import { colorCovers } from '@/lib/catalog/technical';
 import { PlatePeek } from './PlatePeek';
 import { QuickAddButton } from './QuickAddButton';
+
+/** Quantas miniaturas de outras cores o card mostra no celular. */
+const PLATE_COLORS = 3;
 
 /** O que o card usa: foto, nome e o sinal de lançamento (também serve às peças guardadas em "Peças que você viu"). */
 export type PlateProduct = Pick<ProductCard, 'id' | 'slug' | 'name' | 'cover' | 'is_new'> &
@@ -84,6 +88,19 @@ export function ProductPlate({
               fit="contain"
               lead={className === 'plate--lead'}
             />
+          ) : null}
+          {/*
+            Celular e tablet (sem o hover das outras cores): miniaturas das outras cores no canto da foto (pedido de
+            04/12/2026). Com mouse, somem (plates.css), e vale o PlatePeek.
+          */}
+          {colors.length > 0 ? (
+            <span className="plate__colors" aria-hidden="true">
+              {colors.slice(0, PLATE_COLORS).map((image) => (
+                <span key={image.id} className="plate__color">
+                  <ApiImage image={image} sizes="32px" />
+                </span>
+              ))}
+            </span>
           ) : null}
         </div>
         <div className="plate__body">

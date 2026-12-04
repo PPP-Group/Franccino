@@ -12,6 +12,7 @@ type ModelViewerAttributes = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTML
   alt?: string;
   ar?: boolean;
   'ar-modes'?: string;
+  'ar-scale'?: 'auto' | 'fixed';
   'camera-controls'?: boolean;
   'touch-action'?: string;
   'shadow-intensity'?: string;

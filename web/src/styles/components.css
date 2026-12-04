@@ -955,7 +955,8 @@
 
 /*
   Botão "Topo" flutuante, logo acima do WhatsApp e do mesmo tamanho (01/12/2026): papel com borda, para se distinguir
-  do WhatsApp preto; preto no hover. Aparece ao rolar e some sobre o rodapé (ScrollTop).
+  do WhatsApp preto; preto no hover. Aparece ao rolar e fica também sobre o rodapé, que não tem
+  mais o "Topo" próprio (ScrollTop, 04/12/2026).
 */
 .scroll-top {
   position: fixed;
@@ -996,9 +997,14 @@
   color: var(--paper);
 }
 
-/* Menu recolhido aberto (celular ou zoom grande): os dois botões flutuantes saem de cima dos itens do menu. */
+/*
+  Menu recolhido ou busca do cabeçalho abertos: os dois botões flutuantes saem de cima dos itens e dos resultados
+  (04/12/2026).
+*/
 html:has(.nav.is-open) .wa,
-html:has(.nav.is-open) .scroll-top {
+html:has(.nav.is-open) .scroll-top,
+html:has(.header-search.is-open) .wa,
+html:has(.header-search.is-open) .scroll-top {
   opacity: 0;
   pointer-events: none;
 }
@@ -1140,4 +1146,76 @@ html[data-footer-in-view] .wa__toggle {
 
 .crumbs--on-photo a {
   color: inherit;
+}
+
+/* Número que troca rolando (RollingNumber): os dois números no mesmo lugar, cortados pela caixa. */
+.roll {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+  vertical-align: bottom;
+}
+
+.roll > span {
+  grid-area: 1 / 1;
+}
+
+/*
+  Caminho encurtado em tela pequena (pedido de 04/12/2026): no máximo os 3 últimos itens numa linha, com "…" no começo
+  para abrir o caminho inteiro. No computador, o caminho inteiro, sem o "…".
+*/
+.crumbs__more-item {
+  display: none;
+}
+
+.crumbs__list .crumbs__more-item + li::before {
+  content: none;
+}
+
+.crumbs__more {
+  min-width: 32px;
+  min-height: 32px;
+  margin: calc(-1 * var(--space-2)) 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+@media (max-width: 48rem) {
+  /* Dentro de uma linha flexível (o "Voltar" da peça), o caminho encolhe até a largura da coluna. */
+  .crumbs {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .crumbs:not([data-expanded]) .crumbs__more-item {
+    display: list-item;
+  }
+
+  .crumbs:not([data-expanded]) .crumbs__list > li.is-collapsible {
+    display: none;
+  }
+
+  /* Fechado, uma linha só: o último item encurta com reticências se não couber. */
+  .crumbs:not([data-expanded]) .crumbs__list {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .crumbs:not([data-expanded]) .crumbs__list > li {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .crumbs:not([data-expanded]) .crumbs__list > li:last-child {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }

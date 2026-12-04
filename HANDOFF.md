@@ -2,7 +2,7 @@
 
 Documento de passagem de contexto, para continuar o trabalho em outra conta ou sessão. As seções 1 a 11 fecham a
 sessão de 2026-09-30 a 2026-10-04; as seções 12 em diante registram cada sessão seguinte, em ordem. Cada seção
-descreve o estado do dia dela: **o estado atual é o da última seção** (54, de 02/12/2026). Quando uma seção antiga
+descreve o estado do dia dela: **o estado atual é o da última seção** (55, de 04/12/2026). Quando uma seção antiga
 diz que um PR está aberto ou que não há outras branches, vale o que vem depois.
 
 - **Estado técnico detalhado do projeto** (fases P1–P5, ledgers, pendências de contrato):
@@ -2306,3 +2306,49 @@ Branch `fix/revisao-v3-ajustes`, saída da `develop`.
   dono é apagado.
 - **CI:** a `develop` estava vermelha no job `api` por um teste do #212 (dois designers com o mesmo endereço no MySQL);
   corrigido no #217.
+
+## 55. 04/12/2026: ajustes do celular (23 itens) e pedidos do mesmo dia
+
+Branch `fix/mobile-04-12`, saída da `develop`. Conferido num `next dev` contra a API do preview, com Playwright no
+iPhone 13 e no iPad (toque simulado nos arrastes).
+
+- **Banner da home no celular:** o vídeo do Clara Arte começa em 7,3 s, depois do título "Franccino" (`HeroVideo`,
+  `MOBILE_SKIP`, pelo nome do arquivo). É provisório, até chegar um vídeo próprio para o celular.
+- **Rodapé:** sem o botão "Topo" fixo; no celular, as redes logo abaixo do endereço, telefone e e-mail.
+- **Botões flutuantes:** "Topo" sempre flutuando acima do WhatsApp (também sobre o rodapé). Os dois somem com o menu ou a
+  busca abertos.
+- **Busca do cabeçalho no celular:** o toque na sugestão faz a foto crescer até a página da peça. Na sobra da direita,
+  as fotos da peça empilhadas (`PeekStack`): sem repetir a capa, a 1ª e a 2ª inteiras e as outras empilhadas atrás,
+  cantos arredondados.
+- **Faixas que se arrastam:** a faixa de designers da home anda com o dedo (`RailArrows`, `useRailDrag`).
+- **Galeria da peça:** a faixa de fotos segue o dedo e troca de foto ao soltar (`ProductStage`).
+- **Menu do celular:** o submenu de Produtos e Coleções numa caixa com fio, no mesmo vidro do menu, sem bege. O menu
+  aberto é vidro por inteiro, sem degradê. "Ver todos os produtos" virou link sublinhado, longe de Lançamentos.
+- **Downloads (tabela) no celular e no tablet:**
+  - a coluna da linha aparece pela metade (sinal de que rola para o lado);
+  - o "+" fica preso à direita sobre um degradê;
+  - entre os arquivos e o "+" ficam as fotos empilhadas.
+- **Coleções (página e cartões do designer):** véu mais leve no toque, e o "Saiba mais" no canto de baixo, à esquerda,
+  como em Lançamentos.
+- **Ponto clicável no celular:** cartão menor (132 px).
+- **Setas da linha do tempo (Fábrica):** iguais às das faixas de peças (caixa com contorno, embaixo, à direita).
+- **Catálogos, "Visualizar":** depois do cadastro, o PDF abre na mesma aba (a aba nova era bloqueada). **Pendente:** o
+  Chrome do Android não tem leitor de PDF e sempre baixa. Para ver no Android, precisa de um leitor dentro do site
+  (pdf.js, dependência nova, esperando o ok do tech lead).
+- **Contato e Seja um parceiro:** os canais com o rótulo em cima e o valor embaixo (`facts--stacked`).
+- **Grade no celular:** a peça com outras cores mostra as miniaturas delas no canto de baixo da foto (`plate__colors`).
+- **Filtros no celular:**
+  - a opção com foto (coleção, designer) mostra a miniatura na ponta direita, em zigue-zague para os lados, com o mesmo
+    espaço vertical entre todas;
+  - a barra de filtros fica presa sob o cabeçalho também no celular.
+- **Aviso de "adicionada":** só "Adicionada à lista", sem o nome da peça.
+- **AR:** `ar-scale="fixed"`: a peça no tamanho real, sem ampliar com os dedos.
+- **Caminho (breadcrumb) em tela pequena (até 48rem):** no máximo os 3 últimos itens numa linha, com "…" no começo que
+  abre o caminho inteiro (`CrumbsMore`).
+- **Quantidade:** o número troca rolando, para cima ao aumentar e para baixo ao diminuir (`RollingNumber`, em todo
+  `QuantityStepper`).
+- **Verificação:**
+  - site: lint, typecheck, 516 testes, build como no CI, `check:perf` e `check:security`;
+  - API: sem mudança.
+- **Ambiente local:** o Turbopack do `next dev` parou de recompilar o CSS. Para voltar, apagar `web/.next/dev` com o
+  servidor parado.

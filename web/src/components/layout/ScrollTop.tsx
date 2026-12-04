@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { useScrolledPast } from '@/lib/ui/use-scrolled-past';
 
@@ -13,20 +13,19 @@ export function scrollToTop() {
 
 /**
  * Botão "Topo" flutuante, logo acima do WhatsApp, do mesmo tamanho (pedido de 01/12/2026). Aparece junto com o WhatsApp,
- * a partir de 240 px rolados (`useScrolledPast`; na home, quando a segunda seção sobe), e some quando o rodapé entra na tela, onde já há o "Topo" do rodapé. Também marca o `<html>` com
- * `data-footer-in-view`, para o botão do WhatsApp trocar de cor sobre o rodapé escuro.
+ * a partir de 240 px rolados (`useScrolledPast`; na home, quando a segunda seção sobe). Continua sobre o rodapé, que não
+ * tem mais o "Topo" próprio (04/12/2026). Marca o `<html>` com `data-footer-in-view`, para os botões trocarem de cor
+ * sobre o rodapé escuro.
  */
 export function ScrollTop() {
   const t = useTranslations('footer');
   const scrolled = useScrolledPast();
-  const [footer, setFooter] = useState(false);
 
   useEffect(() => {
     const target = document.querySelector('.site-footer');
     if (!target || !('IntersectionObserver' in window)) return undefined;
     const observer = new IntersectionObserver((entries) => {
       const inView = entries.some((entry) => entry.isIntersecting);
-      setFooter(inView);
       document.documentElement.toggleAttribute('data-footer-in-view', inView);
     });
     observer.observe(target);
@@ -36,7 +35,7 @@ export function ScrollTop() {
     };
   }, []);
 
-  const visible = scrolled && !footer;
+  const visible = scrolled;
   return (
     <button
       type="button"
