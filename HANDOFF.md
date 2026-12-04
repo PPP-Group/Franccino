@@ -2365,3 +2365,24 @@ Pedido do Pedro Ivo: uma passada leve no painel pelo celular, sem auditoria comp
   margem é menor (`styles.blade.php`), e o mesmo campo passou para 278 px.
 - **Ambiente local:** o `composer install --no-scripts` não publica os arquivos do Filament, e o painel abre sem estilo.
   Rodar `php artisan filament:assets` depois da instalação.
+
+## 57. 04/12/2026: segurança e desempenho, lote 4
+
+Continuação das seções 51 a 53. Branch `feat/seguranca-desempenho-lote-4`. O estado de cada item segue em
+`docs/seguranca-e-desempenho.md`.
+
+- **Achado 13 (alto), corrigido:** as fotos do painel aceitavam qualquer `image/*`, SVG com script incluso, servido no
+  domínio do painel. Agora só JPEG, PNG e WebP, e o painel confere os primeiros bytes de fotos, PDF, GLB e vídeo
+  (`App\Rules\FileContent`, que usa o mesmo `IncomingFile::bytesMatch` da API de gestão). SVG que já estava em
+  `/storage` sai com CSP `sandbox` (`docker/Caddyfile`).
+- **Foto reduzida no navegador:** acima de 3200 px, o painel reduz antes de subir. O navegador pode devolver WebP com
+  nome `.jpg`; o `PanelUploads::fileName` grava a extensão do conteúdo.
+- **CSP:** a API responde `default-src 'none'`; o painel tem CSP própria (`SecurityHeaders::policy`). O `'unsafe-eval'`
+  fica: com o `csp_safe` do Livewire o painel quebrou (centenas de erros no console), testado em 02/12.
+- **Backup:** o zip semanal é lido até o fim (número de arquivos, tamanho e CRC); com falha, apaga e avisa. Os nomes no
+  zip usam `/` (o teste falhava no Windows).
+- **CI das imagens:** carrega o catálogo de demonstração com fotos geradas ali (`scripts/ci-demo-images.php`), espera a
+  fila, mede as páginas (agora também a de uma peça) e roda `scripts/load-test.mjs` (20 visitantes ao mesmo tempo).
+  Nunca rodar o teste de carga contra o preview: o script recusa endereço que não seja local.
+- **ASVS item a item:** `docs/asvs-4.0.3-nivel-2.md`. O mais importante que falta: os containers rodam como root
+  (1.2.1), para um PR próprio testado no CI das imagens.
