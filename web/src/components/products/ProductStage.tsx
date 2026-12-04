@@ -1,7 +1,14 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { flushSync } from 'react-dom';
 import { ApiImage } from '@/components/media/ApiImage';
 import { MorphImage } from '@/components/media/MorphImage';
@@ -22,6 +29,9 @@ const wants3dFromUrl = () => new URLSearchParams(window.location.search).get('vi
 /** Miniaturas: 5 por linha ao lado do painel, 4 no celular. */
 const THUMB_SIZES = '(max-width: 35rem) 24vw, (max-width: 61.25rem) 18vw, 160px';
 /** Cada foto da esteira: metade da tela no computador, quase a tela toda no celular (`--slide-w` em product.css). */
+/** Arraste mínimo (px) para trocar de foto, e o deslocamento que decide se o gesto é para o lado. */
+const SWIPE_PX = 40;
+const SWIPE_SLOP_PX = 8;
 const STRIP_SIZES = '(max-width: 35rem) 82vw, (max-width: 61.25rem) 64vw, 52vw';
 
 /**
@@ -142,6 +152,52 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
     setChosen('photo');
   }
 
+  // Arrastar com o dedo troca de foto (pedido de 04/12/2026); com mouse, valem as setas e o clique.
+  const swipe = useRef<{ x: number; y: number; dx: number; horizontal: boolean | null } | null>(null);
+  const swiped = useRef(false);
+
+  function track(): HTMLElement | null {
+    return stageRef.current?.querySelector<HTMLElement>('.strip__track') ?? null;
+  }
+
+  function onSwipeStart(event: ReactPointerEvent) {
+    if (event.pointerType === 'mouse' || mode !== 'photo' || images.length < 2) return;
+    swipe.current = { x: event.clientX, y: event.clientY, dx: 0, horizontal: null };
+  }
+
+  function onSwipeMove(event: ReactPointerEvent) {
+    const state = swipe.current;
+    if (!state) return;
+    const dx = event.clientX - state.x;
+    const dy = event.clientY - state.y;
+    if (state.horizontal === null && Math.abs(dx) + Math.abs(dy) > SWIPE_SLOP_PX) {
+      state.horizontal = Math.abs(dx) > Math.abs(dy);
+      if (!state.horizontal) {
+        swipe.current = null;
+        return;
+      }
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+      track()?.classList.add('is-dragging');
+    }
+    if (!state.horizontal) return;
+    state.dx = dx;
+    track()?.style.setProperty('--strip-drag', `${dx}px`);
+  }
+
+  function onSwipeEnd() {
+    const state = swipe.current;
+    swipe.current = null;
+    if (!state?.horizontal) return;
+    swiped.current = true;
+    window.setTimeout(() => {
+      swiped.current = false;
+    }, 400);
+    const el = track();
+    el?.classList.remove('is-dragging');
+    el?.style.removeProperty('--strip-drag');
+    if (Math.abs(state.dx) >= SWIPE_PX) step(state.dx < 0 ? 1 : -1);
+  }
+
   function goToSlot(slot: number) {
     setPos(slot);
     setIndex(((slot % total) + total) % total);
@@ -200,6 +256,18 @@ export function ProductStage({ images, name, slug, model, strip = false }: Produ
           .filter(Boolean)
           .join(' ')}
         style={strip ? undefined : stageStyle}
+        onPointerDown={onSwipeStart}
+        onPointerMove={onSwipeMove}
+        onPointerUp={onSwipeEnd}
+        onPointerCancel={onSwipeEnd}
+        onClickCapture={(event) => {
+          // O toque que terminou um arraste não abre a foto nem troca de slide.
+          if (swiped.current) {
+            swiped.current = false;
+            event.stopPropagation();
+            event.preventDefault();
+          }
+        }}
         onClick={(event) => {
           const target = event.target as Element;
           if (mode === 'photo' && current && target.classList.contains('stage-photo')) toggleViewer(true);

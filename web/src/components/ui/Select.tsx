@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { RowPeek } from '@/components/catalog/RowPeek';
+import { ApiImage } from '@/components/media/ApiImage';
 import type { Image } from '@/lib/api/types';
 import { isTypeAheadKey, nextListboxIndex, typeAheadIndex } from '@/lib/ui/listbox';
 import { Icon } from './Icon';
@@ -290,7 +291,9 @@ export function Select({
             id={optionId(index)}
             data-row-id={option.image ? index : undefined}
             role="option"
-            className={option.muted ? 'select__option is-muted' : 'select__option'}
+            className={['select__option', option.muted ? 'is-muted' : '', option.image ? 'has-thumb' : '']
+              .filter(Boolean)
+              .join(' ')}
             data-value={option.value}
             aria-selected={index === selectedIndex}
             data-active={(open && index === active) || undefined}
@@ -299,6 +302,19 @@ export function Select({
           >
             <span>{option.label}</span>
             {index === selectedIndex ? <Icon name="check" className="select__check" /> : null}
+            {/*
+              Celular e tablet: sem o hover que faz a foto flutuar, a miniatura fica na ponta direita da opção, em
+              zigue-zague para uma não cobrir a outra (pedido de 04/12/2026). Com mouse, some (forms.css).
+            */}
+            {option.image ? (
+              <span
+                className={imageTone === 'mono' ? 'select__thumb select__thumb--mono' : 'select__thumb'}
+                data-zig={index % 2 ? 'low' : 'high'}
+                aria-hidden="true"
+              >
+                <ApiImage image={option.image} sizes="48px" />
+              </span>
+            ) : null}
           </li>
         ))}
       </ul>
