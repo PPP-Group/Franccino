@@ -1,6 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import { RowPeek } from '@/components/catalog/RowPeek';
 import { ApiImage } from '@/components/media/ApiImage';
 import type { Image } from '@/lib/api/types';
@@ -41,16 +50,25 @@ const TYPE_AHEAD_RESET_MS = 500;
 const OPTION_HEIGHT = 44;
 const LIST_MAX_REM = 20;
 
-/** Abre para cima quando não cabe embaixo e em cima há mais espaço (campo perto do fim da tela). */
-function placementFor(button: HTMLElement | null, count: number): 'bottom' | 'top' {
+/**
+ * Abre para cima quando não cabe embaixo e em cima há mais espaço (campo perto do fim da tela). Em cima, o espaço conta
+ * só a partir do fim do cabeçalho, e a lista fica com a altura que cabe ali (retorno de 04/12/2026: aberta para cima,
+ * a primeira opção ficava atrás do cabeçalho).
+ */
+function placementFor(button: HTMLElement | null, count: number): { side: 'bottom' | 'top'; room?: number } {
   if (!button) {
-    return 'bottom';
+    return { side: 'bottom' };
   }
   const rect = button.getBoundingClientRect();
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const needed = Math.min(count * OPTION_HEIGHT + 8, LIST_MAX_REM * rem, window.innerHeight * 0.6);
-  const below = window.innerHeight - rect.bottom;
-  return below < needed && rect.top > below ? 'top' : 'bottom';
+  const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+  const below = window.innerHeight - rect.bottom - 8;
+  const above = rect.top - Math.max(header, 0) - 8;
+  if (below >= needed || below >= above) {
+    return { side: 'bottom', room: below < needed ? below : undefined };
+  }
+  return { side: 'top', room: above < needed ? above : undefined };
 }
 
 /**
@@ -77,7 +95,7 @@ export function Select({
   const [value, setValue] = useState(initial);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [placement, setPlacement] = useState<'bottom' | 'top'>('bottom');
+  const [placement, setPlacement] = useState<{ side: 'bottom' | 'top'; room?: number }>({ side: 'bottom' });
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -253,7 +271,10 @@ export function Select({
       ref={rootRef}
       className={className ? `select ${className}` : 'select'}
       data-open={open || undefined}
-      data-placement={placement}
+      data-placement={placement.side}
+      style={
+        placement.room ? ({ '--select-room': `${Math.round(placement.room)}px` } as CSSProperties) : undefined
+      }
     >
       <input type="hidden" name={name} value={value} />
       <button

@@ -28,7 +28,14 @@ export function ToastRegion() {
   return (
     <div className={toast ? 'toast is-visible' : 'toast'} role="status" aria-live="polite">
       {toast ? <span>{toast.text}</span> : null}
-      {toast?.quoteLink ? <Link href="/quote-list">{t('viewList')}</Link> : null}
+      {toast?.quoteLink ? (
+        <Link href="/quote-list" className="toast__link" aria-label={t('viewList')}>
+          <span className="toast__link-long">{t('viewList')}</span>
+          <span className="toast__link-short" aria-hidden="true">
+            {t('viewShort')}
+          </span>
+        </Link>
+      ) : null}
     </div>
   );
 }
