@@ -2,7 +2,7 @@
 
 Documento de passagem de contexto, para continuar o trabalho em outra conta ou sessão. As seções 1 a 11 fecham a
 sessão de 2026-09-30 a 2026-10-04; as seções 12 em diante registram cada sessão seguinte, em ordem. Cada seção
-descreve o estado do dia dela: **o estado atual é o da última seção** (55, de 04/12/2026). Quando uma seção antiga
+descreve o estado do dia dela: **o estado atual é o da última seção** (56, de 04/12/2026). Quando uma seção antiga
 diz que um PR está aberto ou que não há outras branches, vale o que vem depois.
 
 - **Estado técnico detalhado do projeto** (fases P1–P5, ledgers, pendências de contrato):
@@ -2352,3 +2352,16 @@ iPhone 13 e no iPad (toque simulado nos arrastes).
   - API: sem mudança.
 - **Ambiente local:** o Turbopack do `next dev` parou de recompilar o CSS. Para voltar, apagar `web/.next/dev` com o
   servidor parado.
+
+## 56. 04/12/2026 (noite): o painel no celular
+
+Pedido do Pedro Ivo: uma passada leve no painel pelo celular, sem auditoria completa. Branch `fix/painel-celular`.
+
+- **Conferido:** as 47 telas do painel (listas, criar e editar de cada recurso, Início, Ajuda, API e conectores,
+  Configurações, Perfil) num iPhone 13 (390 px), com o painel rodando local. Nenhuma tela passa da largura; o tour de
+  boas-vindas cabe; as listas rolam para o lado dentro da tabela (o comportamento do Filament), com a página parada.
+- **Corrigido:** os campos dentro de blocos dentro de blocos ficavam espremidos (no FAQ de Páginas, o campo da pergunta
+  tinha 198 px). Cada nível (aba, bloco do construtor, item da lista, seção) somava até 48 px de margem; no celular a
+  margem é menor (`styles.blade.php`), e o mesmo campo passou para 278 px.
+- **Ambiente local:** o `composer install --no-scripts` não publica os arquivos do Filament, e o painel abre sem estilo.
+  Rodar `php artisan filament:assets` depois da instalação.
