@@ -286,6 +286,20 @@ body:has(.site-header :focus-visible, .site-header [aria-expanded='true']) .hero
   opacity: 1;
 }
 
+/*
+  Celular com o vídeo que pula a abertura (lib/home/hero-video.ts): a capa é a vista aérea do começo do filme, então ela
+  não aparece; o banner fica escuro até o quadro da cena da mulher em pé (retorno de 04/12/2026).
+*/
+@media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
+  .hero--skip-mobile {
+    background: var(--ink);
+  }
+
+  .hero--skip-mobile .hero__picture {
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero__content,
   .hero__scroll {

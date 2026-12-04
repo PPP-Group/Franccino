@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { HERO_MOBILE_QUERY, heroMobileSkip } from '@/lib/home/hero-video';
 import { useReducedMotion } from '@/lib/ui/use-reduced-motion';
 
 type NetworkInformation = { saveData?: boolean };
@@ -11,21 +12,6 @@ type NetworkInformation = { saveData?: boolean };
  * slide `hidden` nunca intersecta); pausa com a aba em segundo plano. Quem pediu menos movimento ou economia de dados
  * fica com a foto, que também é o que aparece até o primeiro quadro.
  */
-/**
- * Celular: começa depois da abertura com o título "Franccino", que no vídeo horizontal sai pequeno na tela em pé
- * (pedido de 04/12/2026, até chegar o vídeo próprio para o celular). Vale só para o filme do Clara Arte, pelo nome do
- * arquivo: outro vídeo enviado no painel toca do começo. Em segundos: a cena da mulher em pé começa em 7,30 s; com o
- * pulo bem na emenda, o celular mostrava um quadro da vista aérea antes dela (retorno de 04/12/2026), então o começo fica
- * um pouco depois do corte.
- */
-const MOBILE_SKIP: Record<string, number> = { 'clara.mp4': 7.6 };
-const MOBILE_QUERY = '(max-width: 560px)';
-
-function mobileSkip(src: string): number {
-  const file = src.split('?')[0]?.split('/').pop() ?? '';
-  return MOBILE_SKIP[file] ?? 0;
-}
-
 export function HeroVideo({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const reducedMotion = useReducedMotion();
@@ -44,10 +30,11 @@ export function HeroVideo({ src }: { src: string }) {
     video.muted = true;
     video.defaultMuted = true;
     // Sem `loop` no HTML: a volta ao começo é feita aqui, para o celular voltar ao ponto depois da abertura.
-    const start = window.matchMedia(MOBILE_QUERY).matches ? mobileSkip(src) : 0;
+    const start = window.matchMedia(HERO_MOBILE_QUERY).matches ? heroMobileSkip(src) : 0;
     startRef.current = start;
+    // No celular a foto de capa (a vista aérea) fica escondida: o quadro do ponto de começo já aparece, mesmo parado.
     const reveal = () => {
-      if (!video.paused && video.currentTime >= start - 0.05) {
+      if (video.readyState >= 2 && video.currentTime >= start - 0.05) {
         setPlaying(true);
       }
     };
