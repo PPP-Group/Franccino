@@ -224,8 +224,16 @@ body:has(.hero--full) #conteudo {
   top: 100%;
   left: 0;
   right: 0;
-  /* O mesmo vidro fosco do cabeçalho ao rolar (01/12/2026): o menu aberto deixa a página desfocada atrás. */
-  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  /*
+    O degradê do menu do celular e da busca (retorno de 04/12/2026): vidro fosco logo abaixo do cabeçalho e, devagar,
+    papel sólido atrás das categorias.
+  */
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--paper) 70%, transparent) 0,
+    color-mix(in srgb, var(--paper) 70%, transparent) var(--space-3),
+    var(--paper) calc(var(--space-3) + var(--space-10))
+  );
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--line);
