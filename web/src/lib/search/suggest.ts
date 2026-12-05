@@ -79,7 +79,8 @@ export function toSuggestions(result: SearchResult, details: ProductDetail[] = [
       kind: 'collection' as const,
       slug: item.slug,
       name: item.name,
-      image: item.cover,
+      // A arte do cartão (mais estreita) no lugar da faixa larga do banner, onde houver (05/12/2026).
+      image: item.card ?? item.cover,
     })),
   ];
 }
