@@ -2404,3 +2404,7 @@ iPhone 13 e no computador.
 - **05/12/2026:** o vidro da caixa do submenu do celular não aparecia: um desfoque dentro de outro não enxerga a página,
   e atrás da caixa só havia o papel do menu. O papel passou para as linhas do menu e para a borda da caixa (box-shadow
   sem desfoque); a caixa fica quase transparente (papel a 40%) e mostra a página desfocada pelo menu (28 px).
+- **05/12/2026 (segunda rodada):** o degradê do menu quebrava no meio de "PRODUTOS" (metade vidro, metade papel), e a
+  faixa de papel presa embaixo do menu cortava as linhas ao rolar ("Sofás" pela metade). Agora o menu é só vidro; o
+  degradê da primeira linha chega ao papel antes da caixa, o papel da linha cobre o título, as margens e o espaço embaixo
+  da caixa, e o papel do fim vem da última linha, que rola junto. A caixa ficou um pouco mais branca (papel a 55%).
