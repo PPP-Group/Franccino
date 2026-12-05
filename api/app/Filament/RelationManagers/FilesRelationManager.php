@@ -4,6 +4,7 @@ namespace App\Filament\RelationManagers;
 
 use App\Enums\ProductFileType;
 use App\Filament\Support\Translatable;
+use App\Rules\FileContent;
 use App\Support\Locales;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -60,6 +61,7 @@ class FilesRelationManager extends RelationManager
                     ->directory(fn (): string => Str::plural(Str::kebab(class_basename($this->getOwnerRecord()))))
                     ->storeFileNamesIn('original_name')
                     ->maxSize(config('franccino.uploads.downloads_max_kb'))
+                    ->rule(new FileContent)
                     ->rule('extensions:'.implode(',', config('franccino.uploads.downloads_extensions')))
                     ->live()
                     ->afterStateUpdated(function (Set $set, mixed $state): void {

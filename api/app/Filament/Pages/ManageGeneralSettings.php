@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Filament\Support\PanelGuides;
 use App\Filament\Support\Translatable;
 use App\Models\User;
+use App\Rules\FileContent;
 use App\Settings\GeneralSettings;
 use App\Support\Locales;
 use BackedEnum;
@@ -149,6 +150,7 @@ class ManageGeneralSettings extends SettingsPage
                                     ->disk('media')
                                     ->directory('documents')
                                     ->acceptedFileTypes(['application/pdf'])
+                                    ->rule(new FileContent('pdf'))
                                     ->required(),
                             ])
                             ->reorderable()

@@ -25,6 +25,10 @@
 	# não dá para medir o peso das páginas (docs/seguranca-e-desempenho.md, "Medidas"). Só tempos, nenhum dado.
 	header /storage/* Timing-Allow-Origin *
 
+	# Um SVG aberto direto roda o script que tiver, no domínio do painel: nestes, nada roda (docs/auditoria-owasp, achado 13).
+	@svg path_regexp (?i)^/storage/.*[.]svg$
+	header @svg Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox"
+
 	@media_cors {
 		path /storage/*
 		header_regexp Origin "{$MEDIA_CORS_ORIGINS}"

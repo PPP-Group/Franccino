@@ -500,6 +500,7 @@
     "Only if there is no file above.": "Só se não houver arquivo acima.",
     "Code from your authenticator app": "Código do aplicativo autenticador",
     "Sensitive action: confirm it is you. The code is asked again after 5 minutes.": "Ação sensível: confirme que é você. O código é pedido de novo depois de 5 minutos.",
+    "The content of the file does not match its type.": "O conteúdo do arquivo não é do tipo que a extensão diz.",
     "The code is invalid or has expired.": "O código está errado ou venceu.",
     "The panel needs at least one active administrator.": "O painel precisa de pelo menos um administrador ativo.",
     "Drag the pieces into the order the site shows them.": "Arraste as peças para a ordem em que o site mostra.",

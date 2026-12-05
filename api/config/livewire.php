@@ -13,7 +13,8 @@ return [
         'directory' => null,
         'middleware' => null,
         'preview_mimes' => [
-            'png', 'gif', 'bmp', 'svg', 'wav', 'mp4',
+            // Sem SVG: a prévia sai no domínio do painel e um SVG pode levar script (docs/auditoria-owasp, achado 13).
+            'png', 'gif', 'bmp', 'wav', 'mp4',
             'mov', 'avi', 'wmv', 'mp3', 'm4a',
             'jpg', 'jpeg', 'mpga', 'webp', 'wma',
         ],

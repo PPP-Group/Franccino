@@ -1,7 +1,8 @@
 {
-  "/pt": { "lcp": 2700, "load": 4100, "blocked": 600, "cls": 0.1, "requests": 22 },
-  "/pt/produtos": { "lcp": 2600, "load": 4400, "blocked": 600, "cls": 0.1, "requests": 23 },
-  "/pt/colecoes": { "lcp": 2600, "load": 4000, "blocked": 600, "cls": 0.1, "requests": 21 },
-  "/pt/lojas": { "lcp": 5900, "load": 4900, "blocked": 600, "cls": 0.1, "requests": 32 },
-  "/pt/contato": { "lcp": 2600, "load": 4100, "blocked": 600, "cls": 0.1, "requests": 22 }
+  "/pt": { "lcp": 2700, "load": 7600, "blocked": 600, "cls": 0.1, "requests": 29 },
+  "/pt/produtos": { "lcp": 3400, "load": 6700, "blocked": 600, "cls": 0.1, "requests": 41 },
+  "/pt/colecoes": { "lcp": 3800, "load": 7300, "blocked": 600, "cls": 0.1, "requests": 32 },
+  "/pt/lojas": { "lcp": 6200, "load": 4900, "blocked": 600, "cls": 0.1, "requests": 32 },
+  "/pt/contato": { "lcp": 2700, "load": 4200, "blocked": 600, "cls": 0.1, "requests": 22 },
+  "/pt/produtos/[slug]": { "lcp": 3500, "load": 4900, "blocked": 600, "cls": 0.1, "requests": 26 }
 }

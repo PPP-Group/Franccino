@@ -22,7 +22,7 @@ it('lets an admin open and save the general settings', function () {
             'footer_documents' => [
                 [
                     'label' => ['pt' => 'Catálogo geral', 'en' => 'General catalog'],
-                    'path' => [UploadedFile::fake()->create('catalogo.pdf', 10, 'application/pdf')],
+                    'path' => [UploadedFile::fake()->createWithContent('catalogo.pdf', '%PDF-1.4 %%EOF')],
                 ],
             ],
         ])
