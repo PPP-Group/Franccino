@@ -585,7 +585,13 @@ body:has(.hero--full) #conteudo {
     menu (30%) dá 80%, o mesmo da caixa do submenu (70% sobre o mesmo vidro); na faixa, a caixa e o que está em volta
     ficam iguais e não se vê borda.
   */
+  /*
+    Sem o "elástico" no começo e no fim da rolagem (iOS) nem o esticar do Android: nele o conteúdo passa do fim e a
+    animação do papel para no limite, e o furo descolava da caixa por um instante (borda branca em cima, escura embaixo;
+    retorno de 05/12/2026).
+  */
   .nav.is-open {
+    overscroll-behavior: none;
     --nav-band: 224px;
     --nav-band-fade: linear-gradient(
       to bottom,
@@ -622,7 +628,8 @@ body:has(.hero--full) #conteudo {
     top: 0;
     left: 0;
     display: block;
-    fill: var(--paper);
+    background-repeat: no-repeat;
+    will-change: transform;
   }
 
   @supports (animation-timeline: scroll()) {

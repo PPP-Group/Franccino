@@ -68,10 +68,11 @@ function entryHref(menu: NavMenuKey, slug: string) {
 type NavPaper = {
   width: number;
   height: number;
+  color: string;
   holes: { x: number; y: number; w: number; h: number; r: number }[];
 };
 
-function paperPath({ width, height, holes }: NavPaper): string {
+function paperPath({ width, height, holes }: Pick<NavPaper, 'width' | 'height' | 'holes'>): string {
   let d = `M0 0H${width}V${height}H0Z`;
   for (const { x, y, w, h, r } of holes) {
     d +=
@@ -94,7 +95,19 @@ function measurePaper(nav: HTMLElement): NavPaper {
       const r = Number.parseFloat(getComputedStyle(box).borderTopLeftRadius) || 0;
       return { x: rect.left - left, y: rect.top - top, w: rect.width, h: rect.height, r };
     });
-  return { width: nav.clientWidth, height: nav.scrollHeight, holes };
+  const color = getComputedStyle(nav).getPropertyValue('--paper').trim() || '#fff';
+  return { width: nav.clientWidth, height: nav.scrollHeight, color, holes };
+}
+
+/*
+  O papel vai como imagem de fundo de um div, não como <svg> na página: o Chrome não roda no fio de rolagem a animação
+  de um elemento SVG, e o furo escorregava da caixa no começo e no fim da rolagem (retorno de 05/12/2026).
+*/
+function paperImage(paper: NavPaper): string {
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${paper.width}" height="${paper.height}">` +
+    `<path fill="${paper.color}" fill-rule="evenodd" d="${paperPath(paper)}"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
 export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: NavTabImages }) {
@@ -108,7 +121,7 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
   const [panel, setPanel] = useState<NavMenuKey | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
-  const paperRef = useRef<SVGSVGElement | null>(null);
+  const paperRef = useRef<HTMLDivElement | null>(null);
   const [paper, setPaper] = useState<NavPaper | null>(null);
   // Aberto pela seta (ou pelo teclado): fica aberto quando o mouse sai, até Esc, clique fora ou outro clique.
   const pinned = useRef(false);
@@ -272,7 +285,10 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
       nav.style.setProperty('--nav-range', `${Math.max(0, nav.scrollHeight - nav.clientHeight)}px`);
       const next = measurePaper(nav);
       setPaper((previous) =>
-        previous && paperPath(previous) === paperPath(next) && previous.height === next.height
+        previous &&
+        paperPath(previous) === paperPath(next) &&
+        previous.height === next.height &&
+        previous.color === next.color
           ? previous
           : next,
       );
@@ -373,15 +389,11 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
         {open ? (
           <div className="nav__paper" aria-hidden="true">
             {paper ? (
-              <svg
+              <div
                 ref={paperRef}
                 className="nav__paper-fill"
-                width={paper.width}
-                height={paper.height}
-                viewBox={`0 0 ${paper.width} ${paper.height}`}
-              >
-                <path d={paperPath(paper)} fillRule="evenodd" />
-              </svg>
+                style={{ width: paper.width, height: paper.height, backgroundImage: paperImage(paper) }}
+              />
             ) : null}
           </div>
         ) : null}
