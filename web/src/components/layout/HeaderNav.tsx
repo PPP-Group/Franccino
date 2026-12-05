@@ -269,7 +269,10 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
       setPaper(null);
       return;
     }
-    const timeline = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()');
+    const timeline =
+      typeof CSS !== 'undefined' &&
+      CSS.supports('animation-timeline: scroll()') &&
+      CSS.supports('animation-range: 0px 1px');
     let frame = 0;
     function follow() {
       if (!timeline && nav && paperRef.current) {
@@ -282,7 +285,6 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
         return;
       }
       nav.style.setProperty('--nav-view', `${nav.clientHeight}px`);
-      nav.style.setProperty('--nav-range', `${Math.max(0, nav.scrollHeight - nav.clientHeight)}px`);
       const next = measurePaper(nav);
       setPaper((previous) =>
         previous &&
@@ -311,7 +313,6 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
       nav.removeEventListener('scroll', follow);
       resize.disconnect();
       nav.style.removeProperty('--nav-view');
-      nav.style.removeProperty('--nav-range');
     };
   }, [open]);
 

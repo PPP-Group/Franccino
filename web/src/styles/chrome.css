@@ -632,10 +632,17 @@ body:has(.hero--full) #conteudo {
     will-change: transform;
   }
 
-  @supports (animation-timeline: scroll()) {
+  /*
+    O papel anda exatamente o que a rolagem andou: a animação vai de 0 a 20000 px de rolagem e de 0 a −20000 px de
+    deslocamento (`animation-range` em px), sem depender da altura medida do menu. Com a altura medida, quando ela ficava
+    para trás (submenu de Coleções, retorno de 05/12/2026), o furo descolava da caixa: borda branca em cima e escura
+    embaixo até a medida seguinte.
+  */
+  @supports (animation-timeline: scroll()) and (animation-range: 0px 1px) {
     .nav__paper-fill {
       animation: nav-paper-scroll linear both;
       animation-timeline: scroll(nearest block);
+      animation-range: 0px 20000px;
     }
   }
 
@@ -645,7 +652,7 @@ body:has(.hero--full) #conteudo {
     }
 
     to {
-      transform: translateY(calc(-1 * var(--nav-range, 0px)));
+      transform: translateY(-20000px);
     }
   }
 
