@@ -94,6 +94,16 @@ export function pickLoadedSource(image: Image, isLoaded: (url: string) => boolea
   return candidates.find((url) => isLoaded(url)) ?? null;
 }
 
+/**
+ * A URL é de uma versão da mesma foto: as fotos da API ficam em `/media/{id}/` (original e conversões). Sem o id no
+ * endereço da foto, não dá para saber, e a URL vale.
+ */
+export function isSamePhoto(url: string, image: Image): boolean {
+  const marker = `/${image.id}/`;
+  if (!image.src.includes(marker)) return true;
+  return url.includes(marker);
+}
+
 /** Ligação entre duas entradas do histórico: a página `to` foi aberta pela origem `name` da página `from`. */
 export type MorphEdge = { from: string; fromHref: string; name: string };
 

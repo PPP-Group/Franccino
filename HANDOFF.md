@@ -2419,3 +2419,8 @@ iPhone 13 e no computador.
   - coleções na home: no celular (até 48rem), a arte do cartão da página Coleções no lugar da faixa do banner
     (`ApiImage`/`MorphImage` com `narrow`, um `<picture>`; uma foto só, para não repetir o nome da transição);
   - foto que flutua das coleções (menu, filtros, sugestões da busca): a arte do cartão, onde houver.
+- **05/12/2026 (sexta rodada):** a foto que cresce da coleção (home no celular → página da coleção, e a volta) estava
+  quebrada desde a troca pela arte do cartão. Na ida, o banner usava a arte do cartão como foto provisória e trocava
+  no fim; na volta, a faixa mostrava o banner largo e só depois a arte. Agora a foto provisória só vem da origem quando
+  é a mesma foto (`isSamePhoto`, pelo `/media/{id}/` do endereço) e, em tela estreita, sai da foto `narrow`
+  (`MorphImage`). Vale também para o cartão da página Coleções e do designer.
