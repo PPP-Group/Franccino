@@ -557,11 +557,10 @@ body:has(.hero--full) #conteudo {
     /*
       O degradê do cabeçalho (fosco em cima, papel embaixo) fica nas linhas do menu, não no menu (regras abaixo): assim
       a caixa do submenu aberto, sem papel, mostra a página desfocada atrás, como um vidro (retornos de 04 e 05/12/2026).
-      O fio de papel embaixo fecha o menu.
+      O fundo do menu é só o vidro; o papel embaixo vem da última linha, que rola junto (preso à caixa do menu, ele
+      cortava as linhas ao rolar).
     */
-    background:
-      linear-gradient(var(--paper), var(--paper)) bottom / 100% var(--space-6) no-repeat,
-      color-mix(in srgb, var(--paper) 30%, transparent);
+    background: color-mix(in srgb, var(--paper) 30%, transparent);
     -webkit-backdrop-filter: blur(28px) saturate(1.15);
     backdrop-filter: blur(28px) saturate(1.15);
     border-bottom: 1px solid var(--line);
@@ -589,23 +588,38 @@ body:has(.hero--full) #conteudo {
     background: linear-gradient(
       to bottom,
       color-mix(in srgb, var(--paper) 70%, transparent),
-      var(--paper) 56px
+      var(--paper) 52px
     );
   }
 
-  /* Produtos e Coleções: papel só na linha do título; em volta da caixa do submenu, papel pela borda dela (abaixo). */
-  .nav.is-open > .nav-area {
-    width: auto;
-    background: linear-gradient(var(--paper), var(--paper)) top / 100% 48px no-repeat;
+  /* O respiro de baixo do menu em papel, na última linha (rola com ela). */
+  .nav.is-open > :last-child {
+    margin-bottom: calc(-1 * var(--space-6));
+    padding-bottom: var(--space-6);
   }
 
+  /*
+    Produtos e Coleções: papel na linha do título, nas margens dos lados e embaixo; só a caixa do submenu fica no vidro.
+    Fechado, as camadas cobrem a linha inteira.
+  */
+  .nav.is-open > .nav-area {
+    --area-top: linear-gradient(var(--paper), var(--paper)) top / 100% 52px no-repeat;
+    width: auto;
+    background:
+      var(--area-top),
+      linear-gradient(var(--paper), var(--paper)) left / var(--gutter) 100% no-repeat,
+      linear-gradient(var(--paper), var(--paper)) right / var(--gutter) 100% no-repeat,
+      linear-gradient(var(--paper), var(--paper)) bottom / 100% var(--space-4) no-repeat;
+  }
+
+  /* Na primeira linha, o degradê chega ao papel antes da caixa: sem corte no meio do título. */
   .nav.is-open > .nav-area:first-child {
-    background: linear-gradient(
+    --area-top: linear-gradient(
         to bottom,
         color-mix(in srgb, var(--paper) 70%, transparent),
-        var(--paper) 56px
+        var(--paper) 52px
       )
-      top / 100% calc(48px + var(--space-3)) no-repeat;
+      top / 100% calc(52px + var(--space-3)) no-repeat;
   }
 
   /* O respiro acima do PT/EN e das redes em papel, como as linhas. */
@@ -700,13 +714,13 @@ body:has(.hero--full) #conteudo {
   }
 
   /*
-    A caixa é o vidro: quase transparente, com a página desfocada atrás (o desfoque é o do menu). Em volta dela, papel,
-    pintado pela borda larga (box-shadow sem desfoque), que acompanha os cantos arredondados.
+    A caixa é o vidro: translúcida, com a página desfocada atrás (o desfoque é o do menu). Em volta, o papel das margens
+    da linha (acima); a borda de 6 px sem desfoque só preenche os cantos arredondados.
   */
   .nav-area .nav-panel__inner {
     padding: var(--space-4);
-    background: color-mix(in srgb, var(--paper) 40%, transparent);
-    box-shadow: 0 0 0 var(--space-6) var(--paper);
+    background: color-mix(in srgb, var(--paper) 55%, transparent);
+    box-shadow: 0 0 0 6px var(--paper);
   }
 
   .nav-panel__everything {
