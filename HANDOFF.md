@@ -2437,3 +2437,8 @@ iPhone 13 e no computador.
   (`overscroll-behavior: none` no menu aberto); e o Chrome não roda no fio de rolagem a animação de um `<svg>`, então o
   papel virou imagem de fundo (SVG em `data:`) de um `div`. A conferência só vale no celular de verdade: o Chromium sem
   tela não reproduz o atraso.
+- **05/12/2026 (nona rodada):** depois da oitava, Produtos ficou certo e Coleções ainda descolava às vezes. O
+  deslocamento do papel dependia da altura medida do menu (`--nav-range`); quando a medida ficava para trás, o furo saía
+  do lugar até a medida seguinte. Agora a animação vai de 0 a 20000 px de rolagem e de 0 a −20000 px de deslocamento
+  (`animation-range` em px): o papel anda exatamente o que a rolagem andou, sem medida. Conferido no iPhone 13 simulado,
+  Coleções e Produtos, do topo ao fim; falta o celular de verdade.
