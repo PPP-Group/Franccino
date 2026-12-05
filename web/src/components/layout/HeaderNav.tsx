@@ -64,12 +64,37 @@ function entryHref(menu: NavMenuKey, slug: string) {
   return categoryHref(menu, slug);
 }
 
-/** Linhas do menu recolhido e caixas de submenu, que pintam o papel com a máscara da faixa de cima. */
-function banded(nav: HTMLElement): HTMLElement[] {
-  return [
-    ...(Array.from(nav.children) as HTMLElement[]),
-    ...nav.querySelectorAll<HTMLElement>('.nav-panel__inner'),
-  ];
+/** Papel do menu recolhido: o menu inteiro, com um furo arredondado em cada caixa de submenu aberta (o vidro). */
+type NavPaper = {
+  width: number;
+  height: number;
+  holes: { x: number; y: number; w: number; h: number; r: number }[];
+};
+
+function paperPath({ width, height, holes }: NavPaper): string {
+  let d = `M0 0H${width}V${height}H0Z`;
+  for (const { x, y, w, h, r } of holes) {
+    d +=
+      `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}` +
+      `A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}` +
+      `V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+  }
+  return d;
+}
+
+/** Mede o papel do menu: tamanho do conteúdo e as caixas de submenu à vista, nas coordenadas do conteúdo. */
+function measurePaper(nav: HTMLElement): NavPaper {
+  const base = nav.getBoundingClientRect();
+  const left = base.left + nav.clientLeft;
+  const top = base.top + nav.clientTop - nav.scrollTop;
+  const holes = Array.from(nav.querySelectorAll<HTMLElement>('.nav-panel__inner'))
+    .filter((box) => box.getClientRects().length > 0)
+    .map((box) => {
+      const rect = box.getBoundingClientRect();
+      const r = Number.parseFloat(getComputedStyle(box).borderTopLeftRadius) || 0;
+      return { x: rect.left - left, y: rect.top - top, w: rect.width, h: rect.height, r };
+    });
+  return { width: nav.clientWidth, height: nav.scrollHeight, holes };
 }
 
 export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: NavTabImages }) {
@@ -83,6 +108,8 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
   const [panel, setPanel] = useState<NavMenuKey | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
+  const paperRef = useRef<SVGSVGElement | null>(null);
+  const [paper, setPaper] = useState<NavPaper | null>(null);
   // Aberto pela seta (ou pelo teclado): fica aberto quando o mouse sai, até Esc, clique fora ou outro clique.
   const pinned = useRef(false);
   const closeTimer = useRef<number | null>(null);
@@ -216,42 +243,59 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
     };
   }, [open]);
 
-  // O degradê do topo do menu recolhido fica parado e as linhas passam por ele (chrome.css, --band-y): cada linha e a
-  // caixa do submenu recebem a distância do próprio topo até o topo do menu, ao rolar e quando um submenu abre ou fecha.
+  /*
+    O degradê do topo do menu recolhido fica parado e as linhas passam por ele (chrome.css, `.nav__paper`). A camada do
+    papel é presa no topo do menu (sticky) e leva a máscara da faixa; o papel dentro dela anda com a rolagem por uma
+    animação ligada à rolagem. As duas rodam no fio de rolagem do navegador e acompanham a rolagem rápida (retorno de
+    05/12/2026: com o script a cada rolagem, o vidro ficava para trás alguns quadros ao subir depressa). O script só
+    mede o papel quando o tamanho muda (submenu abre ou fecha, tela gira).
+  */
   useEffect(() => {
     const nav = navRef.current;
     if (!open || !nav) {
+      setPaper(null);
       return;
     }
+    const timeline = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()');
     let frame = 0;
-    function place() {
+    function follow() {
+      if (!timeline && nav && paperRef.current) {
+        paperRef.current.style.transform = `translateY(${-nav.scrollTop}px)`;
+      }
+    }
+    function measure() {
       frame = 0;
       if (!nav) {
         return;
       }
-      const top = nav.getBoundingClientRect().top;
-      for (const el of banded(nav)) {
-        el.style.setProperty('--band-y', `${top - el.getBoundingClientRect().top}px`);
-      }
+      nav.style.setProperty('--nav-view', `${nav.clientHeight}px`);
+      nav.style.setProperty('--nav-range', `${Math.max(0, nav.scrollHeight - nav.clientHeight)}px`);
+      const next = measurePaper(nav);
+      setPaper((previous) =>
+        previous && paperPath(previous) === paperPath(next) && previous.height === next.height
+          ? previous
+          : next,
+      );
+      follow();
     }
     function schedule() {
       if (!frame) {
-        frame = requestAnimationFrame(place);
+        frame = requestAnimationFrame(measure);
       }
     }
-    place();
-    nav.addEventListener('scroll', schedule, { passive: true });
+    measure();
+    nav.addEventListener('scroll', follow, { passive: true });
     const resize = new ResizeObserver(schedule);
+    resize.observe(nav);
     for (const row of Array.from(nav.children)) {
       resize.observe(row);
     }
     return () => {
       cancelAnimationFrame(frame);
-      nav.removeEventListener('scroll', schedule);
+      nav.removeEventListener('scroll', follow);
       resize.disconnect();
-      for (const el of banded(nav)) {
-        el.style.removeProperty('--band-y');
-      }
+      nav.style.removeProperty('--nav-view');
+      nav.style.removeProperty('--nav-range');
     };
   }, [open]);
 
@@ -326,6 +370,21 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
   return (
     <>
       <nav ref={navRef} id="site-nav" className={open ? 'nav is-open' : 'nav'} aria-label={t('navLabel')}>
+        {open ? (
+          <div className="nav__paper" aria-hidden="true">
+            {paper ? (
+              <svg
+                ref={paperRef}
+                className="nav__paper-fill"
+                width={paper.width}
+                height={paper.height}
+                viewBox={`0 0 ${paper.width} ${paper.height}`}
+              >
+                <path d={paperPath(paper)} fillRule="evenodd" />
+              </svg>
+            ) : null}
+          </div>
+        ) : null}
         {NAV_ITEMS.map((item) => {
           const area = isMenuKey(item.key) ? item.key : null;
           const entries = area ? menus[area] : [];
