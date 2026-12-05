@@ -8,6 +8,7 @@ import { setHeroName } from '@/components/layout/navigation-motion';
 import {
   getActiveMorph,
   isImageLoaded,
+  isSamePhoto,
   morphShare,
   pendingMorphFor,
   pickLoadedSource,
@@ -38,7 +39,12 @@ type MorphImageProps = {
   narrow?: NarrowImage | null;
 };
 
-type Start = { name: string; src: string | null; fit: MorphFit };
+type Start = { name: string; src: string | null; fit: MorphFit; narrow: boolean };
+
+/** Tela estreita em que a foto `narrow` é a que aparece (só no navegador). */
+function narrowMatches(narrow: NarrowImage | null): boolean {
+  return narrow !== null && typeof window !== 'undefined' && window.matchMedia(narrow.media).matches;
+}
 
 /** Espera o movimento terminar (as animações `::view-transition`), com um limite. */
 function afterViewTransition(callback: () => void): () => void {
@@ -86,26 +92,36 @@ export function MorphImage({
   const [start] = useState<Start>(() => {
     const pending = pendingMorphFor(pathname);
     if (!pending) {
-      return { name, src: null, fit };
+      return { name, src: null, fit, narrow: false };
     }
+    // Em tela estreita a foto à vista é a `narrow` (a arte do cartão na faixa da home, 05/12/2026): a foto provisória
+    // sai dela, não da larga, para a volta encolher até a mesma foto que fica na faixa.
+    const useNarrow = narrowMatches(narrow);
+    const base = useNarrow && narrow ? narrow.image : image;
     // A foto do topo adota o nome guardado para esta entrada (a origem que abriu a página); as outras ficam com o seu.
     const adopted = hero ? pending.hero : null;
     // A peça que entra em primeiro na lista: o card dela no lugar de sempre (escondido) cede o nome ao primeiro lugar.
     if (!hero && !lead && pending.lead?.morph === name) {
-      return { name: `${name}--lead-origin`, src: null, fit };
+      return { name: `${name}--lead-origin`, src: null, fit, narrow: useNarrow };
     }
     const own = adopted?.name ?? name;
     const ownFit = adopted?.fit ?? fit;
     if (pending.name !== own) {
-      return { name: own, src: null, fit: ownFit };
+      return { name: own, src: null, fit: ownFit, narrow: useNarrow };
     }
     return {
       name: own,
       // A peça sem fundo (carrossel) não serve de foto provisória na página da peça: ela ocupa o quadro inteiro e a foto
       // da página tem margem branca; a troca no fim era o "tranco" (retorno de 09/11/2026). Ali a foto é a própria.
+      // A foto da origem só serve quando é a mesma foto: a arte do cartão da coleção esticada no banner aparecia no
+      // lugar dele durante o movimento e trocava no fim (05/12/2026).
       src:
-        pickLoadedSource(image, isImageLoaded) ?? (adopted && pending.fit !== 'cutout' ? pending.src : null),
+        pickLoadedSource(base, isImageLoaded) ??
+        (adopted && pending.fit !== 'cutout' && pending.src && isSamePhoto(pending.src, base)
+          ? pending.src
+          : null),
       fit: ownFit,
+      narrow: useNarrow,
     };
   });
   const [src, setSrc] = useState(start.src);
@@ -128,14 +144,16 @@ export function MorphImage({
   const [arriving] = useState(() => hero && pendingMorphFor(pathname) === null);
 
   // Depois do movimento, a versão do tamanho certo é baixada e decodificada antes de entrar: a troca não pisca.
+  const base = start.narrow && narrow ? narrow.image : image;
+  const baseSizes = start.narrow && narrow ? narrow.sizes : sizes;
   useEffect(() => {
     if (!src) return undefined;
     let cancelled = false;
     const stop = afterViewTransition(() => {
       const next = new window.Image();
-      next.sizes = sizes;
-      next.srcset = buildSrcSet(image);
-      next.src = image.src;
+      next.sizes = baseSizes;
+      next.srcset = buildSrcSet(base);
+      next.src = base.src;
       const swap = () => {
         if (!cancelled) setSrc(null);
       };
@@ -145,20 +163,21 @@ export function MorphImage({
       cancelled = true;
       stop();
     };
-  }, [src, image, sizes]);
+  }, [src, base, baseSizes]);
 
   // A versão provisória vale só para a foto com que a página abriu: trocada a foto (galeria), entra a nova inteira.
-  const [startImageId] = useState(image.id);
-  const shown = src && image.id === startImageId ? { ...image, src, srcset: [] } : image;
+  const [startImageId] = useState(base.id);
+  const provisional = src !== null && base.id === startImageId;
+  const shown = provisional ? { ...base, src, srcset: [] } : image;
   const picture = (
     <ApiImage
       image={shown}
-      sizes={sizes}
+      sizes={provisional ? baseSizes : sizes}
       priority={priority || src !== null}
       className={arriving ? [className, 'is-arriving'].filter(Boolean).join(' ') : className}
       // A foto que entrou no movimento já está na tela: a troca pela versão do tamanho certo não refaz o fade.
       fade={start.src === null}
-      narrow={src ? null : narrow}
+      narrow={provisional ? null : narrow}
     />
   );
   return (
