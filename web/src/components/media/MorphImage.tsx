@@ -14,7 +14,7 @@ import {
   subscribeActiveMorph,
   type MorphFit,
 } from '@/lib/ui/morph';
-import { ApiImage } from './ApiImage';
+import { ApiImage, type NarrowImage } from './ApiImage';
 
 type MorphImageProps = {
   /** Nome do par (`morphName`). Na foto de destino (`hero`), o nome inicial; ela adota o da origem clicada. */
@@ -34,6 +34,8 @@ type MorphImageProps = {
   box?: { className: string; style: CSSProperties };
   /** O card da peça que entra em primeiro na lista (`LeadPlate`): só ele fica com o nome do par. */
   lead?: boolean;
+  /** Outra foto para telas estreitas (ApiImage `narrow`). */
+  narrow?: NarrowImage | null;
 };
 
 type Start = { name: string; src: string | null; fit: MorphFit };
@@ -78,6 +80,7 @@ export function MorphImage({
   className,
   box,
   lead = false,
+  narrow = null,
 }: MorphImageProps) {
   const pathname = usePathname();
   const [start] = useState<Start>(() => {
@@ -155,6 +158,7 @@ export function MorphImage({
       className={arriving ? [className, 'is-arriving'].filter(Boolean).join(' ') : className}
       // A foto que entrou no movimento já está na tela: a troca pela versão do tamanho certo não refaz o fade.
       fade={start.src === null}
+      narrow={src ? null : narrow}
     />
   );
   return (

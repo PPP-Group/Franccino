@@ -77,7 +77,9 @@ export async function CatalogListing(props: CatalogListingProps) {
     getCollections(locale).catch(() => []),
   ]);
   const portraits = new Map(designerCards.map((designer) => [designer.slug, designer.portrait]));
-  const collectionCovers = new Map(collectionCards.map((collection) => [collection.slug, collection.cover]));
+  const collectionCovers = new Map(
+    collectionCards.map((collection) => [collection.slug, collection.card ?? collection.cover]),
+  );
 
   const query: ProductListParams = { ...props.apiParams, ...params, per_page: PER_PAGE };
   if (!query.designer) {

@@ -577,11 +577,25 @@ body:has(.hero--full) #conteudo {
   /*
     O papel de cada linha fica no ::before, com uma máscara: na faixa de cima do menu (--nav-band), o papel some aos
     poucos e aparece o vidro do menu, o degradê do cabeçalho. A faixa fica parada no topo do menu e as linhas passam por
-    ela ao rolar (retorno de 05/12/2026): o HeaderNav escreve em cada linha --band-y, a distância do topo da linha até o
-    topo da área visível do menu. Sem script, vale 0 (a faixa só no começo da primeira linha).
+    ela ao rolar (retorno de 05/12/2026): o HeaderNav escreve em cada linha (e na caixa do submenu) --band-y, a distância
+    do topo dela até o topo da área visível do menu. Sem script, vale 0 (a faixa só no começo da primeira linha).
+    A curva é a da busca (o mesmo papel a 80% em cima, chegando ao papel em 200 px): 0,714 de papel sobre o vidro do
+    menu (30%) dá 80%, o mesmo da caixa do submenu (70% sobre o mesmo vidro); na faixa, a caixa e o que está em volta
+    ficam iguais e não se vê borda. A parte de baixo da máscara é bem alta (100000 px): com a altura da linha, ela
+    acabava acima das linhas longe do topo, e essas linhas ficavam sem papel.
   */
   .nav.is-open {
-    --nav-band: 56px;
+    --nav-band: 224px;
+    --nav-band-fade: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.714) 0,
+      rgb(0 0 0 / 0.714) 24px,
+      rgb(0 0 0 / 0.757) 64px,
+      rgb(0 0 0 / 0.843) 104px,
+      rgb(0 0 0 / 0.929) 144px,
+      rgb(0 0 0 / 0.979) 184px,
+      #000 224px
+    );
   }
 
   .nav.is-open > * {
@@ -599,16 +613,18 @@ body:has(.hero--full) #conteudo {
     z-index: -1;
     pointer-events: none;
     background: var(--paper);
+  }
+
+  .nav.is-open > *::before,
+  .nav.is-open .nav-panel__inner::before {
     -webkit-mask:
-      linear-gradient(to bottom, rgb(0 0 0 / 0.55), #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) /
-        100% var(--nav-band) no-repeat,
-      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band)) / 100%
-        100% no-repeat;
+      var(--nav-band-fade) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) / 100% var(--nav-band) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band) - 1px) /
+        100% 100000px no-repeat;
     mask:
-      linear-gradient(to bottom, rgb(0 0 0 / 0.55), #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) /
-        100% var(--nav-band) no-repeat,
-      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band)) / 100%
-        100% no-repeat;
+      var(--nav-band-fade) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) / 100% var(--nav-band) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band) - 1px) /
+        100% 100000px no-repeat;
   }
 
   .nav.is-open > :first-child {

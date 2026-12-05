@@ -19,9 +19,20 @@ type ApiImageProps = {
   className?: string;
   /** `false`: sem o placeholder e sem o fade (a foto de chegada do movimento de abrir a peça já está pronta). */
   fade?: boolean;
+  /** Outra foto para telas estreitas (`<picture>` com um `<source>`), como a arte do cartão da coleção no celular. */
+  narrow?: NarrowImage | null;
 };
 
-export function ApiImage({ image, sizes, priority = false, className, fade = true }: ApiImageProps) {
+export type NarrowImage = { image: Image; media: string; sizes: string };
+
+export function ApiImage({
+  image,
+  sizes,
+  priority = false,
+  className,
+  fade = true,
+  narrow = null,
+}: ApiImageProps) {
   if (!image) {
     return null;
   }
@@ -31,12 +42,13 @@ export function ApiImage({ image, sizes, priority = false, className, fade = tru
   const style: CSSProperties = {};
   // Reserves layout space (avoids CLS) only when both dimensions are known;
   // with just one, an aspect-ratio would distort the image instead.
-  if (image.width && image.height) {
+  // Com outra foto no celular, a proporção vem das medidas de cada uma (`width`/`height` do `<source>` e do `<img>`).
+  if (image.width && image.height && !narrow) {
     style.aspectRatio = `${image.width} / ${image.height}`;
   }
   const hasStyle = Object.keys(style).length > 0;
 
-  return (
+  const img = (
     // eslint-disable-next-line @next/next/no-img-element -- see module comment above.
     <img
       src={image.src}
@@ -54,5 +66,20 @@ export function ApiImage({ image, sizes, priority = false, className, fade = tru
       // O BootScript marca `data-loaded` quando a foto chega, às vezes antes de o React hidratar a página.
       suppressHydrationWarning
     />
+  );
+  if (!narrow) {
+    return img;
+  }
+  return (
+    <picture>
+      <source
+        media={narrow.media}
+        srcSet={buildSrcSet(narrow.image) || narrow.image.src}
+        sizes={narrow.sizes}
+        width={narrow.image.width ?? undefined}
+        height={narrow.image.height ?? undefined}
+      />
+      {img}
+    </picture>
   );
 }
