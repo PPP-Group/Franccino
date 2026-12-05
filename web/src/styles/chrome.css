@@ -553,12 +553,12 @@ body:has(.hero--full) #conteudo {
     top: var(--header-offset, var(--header));
     left: 0;
     right: 0;
-    padding: var(--space-3) var(--gutter) var(--space-6);
+    /* O respiro de cima e de baixo fica na primeira e na última linha: a camada do papel cobre o menu de ponta a ponta. */
+    padding: 0 var(--gutter);
     /*
-      O degradê do cabeçalho (fosco em cima, papel embaixo) fica nas linhas do menu, não no menu (regras abaixo): assim
-      a caixa do submenu aberto, sem papel, mostra a página desfocada atrás, como um vidro (retornos de 04 e 05/12/2026).
-      O fundo do menu é só o vidro; o papel embaixo vem da última linha, que rola junto (preso à caixa do menu, ele
-      cortava as linhas ao rolar).
+      O degradê do cabeçalho (fosco em cima, papel embaixo) fica na camada do papel (regras abaixo), não no fundo do
+      menu: assim a caixa do submenu aberto, sem papel, mostra a página desfocada atrás, como um vidro (retornos de 04
+      e 05/12/2026).
     */
     background: color-mix(in srgb, var(--paper) 30%, transparent);
     -webkit-backdrop-filter: blur(28px) saturate(1.15);
@@ -575,14 +575,15 @@ body:has(.hero--full) #conteudo {
   }
 
   /*
-    O papel de cada linha fica no ::before, com uma máscara: na faixa de cima do menu (--nav-band), o papel some aos
-    poucos e aparece o vidro do menu, o degradê do cabeçalho. A faixa fica parada no topo do menu e as linhas passam por
-    ela ao rolar (retorno de 05/12/2026): o HeaderNav escreve em cada linha (e na caixa do submenu) --band-y, a distância
-    do topo dela até o topo da área visível do menu. Sem script, vale 0 (a faixa só no começo da primeira linha).
-    A curva é a da busca (o mesmo papel a 80% em cima, chegando ao papel em 200 px): 0,714 de papel sobre o vidro do
+    O papel do menu é uma camada própria (HeaderNav, `.nav__paper`): presa no topo da área visível do menu (sticky),
+    com a máscara da faixa de cima (--nav-band); dentro dela, o papel (um SVG com um furo arredondado em cada caixa de
+    submenu aberta) anda com a rolagem por uma animação ligada à rolagem. Na faixa, o papel some aos poucos e aparece o
+    vidro do menu, o degradê do cabeçalho; as linhas passam por ela. As duas coisas rodam no fio de rolagem do navegador
+    e acompanham a rolagem rápida (retorno de 05/12/2026: com o script a cada rolagem, o vidro ficava para trás alguns
+    quadros ao subir depressa). Sem `animation-timeline` (Firefox), o HeaderNav move o papel ao rolar.
+    A curva é a da busca (o mesmo papel a 80% em cima, chegando ao papel em 224 px): 0,714 de papel sobre o vidro do
     menu (30%) dá 80%, o mesmo da caixa do submenu (70% sobre o mesmo vidro); na faixa, a caixa e o que está em volta
-    ficam iguais e não se vê borda. A parte de baixo da máscara é bem alta (100000 px): com a altura da linha, ela
-    acabava acima das linhas longe do topo, e essas linhas ficavam sem papel.
+    ficam iguais e não se vê borda.
   */
   .nav.is-open {
     --nav-band: 224px;
@@ -598,71 +599,66 @@ body:has(.hero--full) #conteudo {
     );
   }
 
-  .nav.is-open > * {
+  .nav.is-open > .nav__paper {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: -1;
+    flex-shrink: 0;
+    height: var(--nav-view, 0px);
+    margin: 0 calc(-1 * var(--gutter)) calc(-1 * var(--nav-view, 0px));
+    overflow: clip;
+    pointer-events: none;
+    -webkit-mask:
+      var(--nav-band-fade) 0 0 / 100% var(--nav-band) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--nav-band) - 1px) / 100% 100000px no-repeat;
+    mask:
+      var(--nav-band-fade) 0 0 / 100% var(--nav-band) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--nav-band) - 1px) / 100% 100000px no-repeat;
+  }
+
+  .nav__paper-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    fill: var(--paper);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .nav__paper-fill {
+      animation: nav-paper-scroll linear both;
+      animation-timeline: scroll(nearest block);
+    }
+  }
+
+  @keyframes nav-paper-scroll {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(calc(-1 * var(--nav-range, 0px)));
+    }
+  }
+
+  .nav.is-open > :not(.nav__paper) {
     position: relative;
-    isolation: isolate;
     flex-shrink: 0;
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
   }
 
-  .nav.is-open > *::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--paper);
-  }
-
-  .nav.is-open > *::before,
-  .nav.is-open .nav-panel__inner::before {
-    -webkit-mask:
-      var(--nav-band-fade) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) / 100% var(--nav-band) no-repeat,
-      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band) - 1px) /
-        100% 100000px no-repeat;
-    mask:
-      var(--nav-band-fade) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) / 100% var(--nav-band) no-repeat,
-      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band) - 1px) /
-        100% 100000px no-repeat;
-  }
-
-  .nav.is-open > :first-child {
-    margin-top: calc(-1 * var(--space-3));
+  .nav.is-open > .nav__paper + * {
     padding-top: var(--space-3);
   }
 
-  /* O respiro de baixo do menu em papel, na última linha (rola com ela). */
   .nav.is-open > :last-child {
-    margin-bottom: calc(-1 * var(--space-6));
     padding-bottom: var(--space-6);
   }
 
-  /*
-    Produtos e Coleções: papel na linha do título, nas margens dos lados e embaixo; só a caixa do submenu fica no vidro.
-    Fechado, as camadas cobrem a linha inteira.
-  */
   .nav.is-open > .nav-area {
     width: auto;
-  }
-
-  .nav.is-open > .nav-area::before {
-    background:
-      linear-gradient(var(--paper), var(--paper)) top / 100% var(--area-top-height, 52px) no-repeat,
-      linear-gradient(var(--paper), var(--paper)) left / var(--gutter) 100% no-repeat,
-      linear-gradient(var(--paper), var(--paper)) right / var(--gutter) 100% no-repeat,
-      linear-gradient(var(--paper), var(--paper)) bottom / 100% var(--space-4) no-repeat;
-  }
-
-  .nav.is-open > .nav-area:first-child {
-    --area-top-height: calc(52px + var(--space-3));
-  }
-
-  /* O respiro acima do PT/EN e das redes em papel, como as linhas. */
-  .nav.is-open > .nav__lang::before,
-  .nav.is-open > .header-social--menu::before {
-    --band-pad: var(--space-3);
-    top: calc(-1 * var(--space-3));
   }
 
   .nav.is-open > a,
@@ -751,37 +747,12 @@ body:has(.hero--full) #conteudo {
   }
 
   /*
-    A caixa é o vidro: translúcida, com a página desfocada atrás (o desfoque é o do menu). Em volta, o papel das margens
-    da linha (acima); o ::before preenche de papel só o pedaço de fora de cada canto arredondado (uma borda em volta
-    ficaria fora da máscara da faixa de cima e marcava uma linha branca nos lados ao rolar).
+    A caixa é o vidro: translúcida, com a página desfocada atrás (o desfoque é o do menu). Em volta, o papel do menu,
+    com um furo arredondado do tamanho da caixa (`.nav__paper`).
   */
   .nav-area .nav-panel__inner {
-    --corner: var(--radius);
-    position: relative;
-    isolation: isolate;
     padding: var(--space-4);
     background: color-mix(in srgb, var(--paper) 70%, transparent);
-  }
-
-  .nav-area .nav-panel__inner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(
-          circle at 100% 100%,
-          transparent calc(var(--corner) - 0.5px),
-          var(--paper) var(--corner)
-        )
-        left top / var(--corner) var(--corner) no-repeat,
-      radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
-        right top / var(--corner) var(--corner) no-repeat,
-      radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
-        left bottom / var(--corner) var(--corner) no-repeat,
-      radial-gradient(circle at 0 0, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
-        right bottom / var(--corner) var(--corner) no-repeat;
   }
 
   .nav-panel__everything {
@@ -1485,4 +1456,9 @@ body:has(.hero--full) #conteudo {
   .header-search__row .peek-stack {
     --peek-stack-size: 40px;
   }
+}
+
+/* A camada do papel só existe no menu recolhido aberto (acima). */
+.nav__paper {
+  display: none;
 }

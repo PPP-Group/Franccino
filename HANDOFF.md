@@ -2424,3 +2424,10 @@ iPhone 13 e no computador.
   no fim; na volta, a faixa mostrava o banner largo e só depois a arte. Agora a foto provisória só vem da origem quando
   é a mesma foto (`isSamePhoto`, pelo `/media/{id}/` do endereço) e, em tela estreita, sai da foto `narrow`
   (`MorphImage`). Vale também para o cartão da página Coleções e do designer.
+- **05/12/2026 (sétima rodada):** no menu do celular, ao rolar para cima depressa, o vidro da faixa de cima ficava
+  para trás alguns quadros e depois subia até o lugar. A faixa seguia a rolagem por um script a cada rolagem, e o
+  navegador rola antes do script. Agora o papel do menu é uma camada própria (`.nav__paper`): presa no topo (sticky),
+  com a máscara da faixa, e o papel dentro dela (um SVG com um furo arredondado em cada caixa de submenu aberta) anda
+  com a rolagem por uma animação ligada à rolagem (`animation-timeline: scroll()`). As duas rodam no fio de rolagem do
+  navegador. O script só mede o papel quando o tamanho muda; sem `animation-timeline` (Firefox), ele move o papel ao
+  rolar.
