@@ -43,12 +43,22 @@
 
 .site-header::before {
   inset: 0;
+  transition:
+    opacity var(--t-base) var(--ease-out),
+    border-color var(--t-base) var(--ease-out);
   /* Vidro fosco ao rolar (revisão v3 da Franccino, 01/12/2026): papel quase opaco com a página desfocada atrás. */
   background: color-mix(in srgb, var(--paper) 80%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--line);
   opacity: var(--header-solid);
+}
+
+/* Com a busca ou um menu aberto no computador, o cabeçalho e o painel são um vidro só: sem o fio entre os dois. */
+@media (min-width: 1240px) {
+  .site-header:has(.nav-panel:not([hidden]), .header-search__panel:not([hidden]))::before {
+    border-bottom-color: transparent;
+  }
 }
 
 /* Sombra suave no alto da foto, só no modo transparente, para o texto branco ler em qualquer foto. */
@@ -224,8 +234,21 @@ body:has(.hero--full) #conteudo {
   top: 100%;
   left: 0;
   right: 0;
-  /* O mesmo vidro fosco do cabeçalho ao rolar (01/12/2026): o menu aberto deixa a página desfocada atrás. */
-  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  /*
+    O degradê da busca (retorno de 04/12/2026): o vidro do cabeçalho continua logo abaixo dele e vira papel sólido
+    devagar, numa curva suave (sem a linha onde o vidro acaba), atrás das categorias.
+  */
+  --glass: color-mix(in srgb, var(--paper) 80%, transparent);
+  background: linear-gradient(
+    to bottom,
+    var(--glass) 0,
+    var(--glass) 0px,
+    color-mix(in srgb, var(--paper) 83%, transparent) calc(0px + 40px),
+    color-mix(in srgb, var(--paper) 89%, transparent) calc(0px + 80px),
+    color-mix(in srgb, var(--paper) 95%, transparent) calc(0px + 120px),
+    color-mix(in srgb, var(--paper) 98.5%, transparent) calc(0px + 160px),
+    var(--paper) calc(0px + 200px)
+  );
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--line);
@@ -532,12 +555,14 @@ body:has(.hero--full) #conteudo {
     right: 0;
     padding: var(--space-3) var(--gutter) var(--space-6);
     /*
-      Vidro por inteiro, sem degradê, como o cabeçalho ao rolar (retorno de 04/12/2026). Um pouco mais opaco que o
-      cabeçalho (85%), porque aqui o vidro fica atrás de texto.
+      O degradê do cabeçalho (fosco em cima, papel embaixo) fica nas linhas do menu, não no menu (regras abaixo): assim
+      a caixa do submenu aberto, sem papel, mostra a página desfocada atrás, como um vidro (retornos de 04 e 05/12/2026).
+      O fundo do menu é só o vidro; o papel embaixo vem da última linha, que rola junto (preso à caixa do menu, ele
+      cortava as linhas ao rolar).
     */
-    background: color-mix(in srgb, var(--paper) 85%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    backdrop-filter: blur(16px) saturate(1.2);
+    background: color-mix(in srgb, var(--paper) 30%, transparent);
+    -webkit-backdrop-filter: blur(28px) saturate(1.15);
+    backdrop-filter: blur(28px) saturate(1.15);
     border-bottom: 1px solid var(--line);
     font-size: var(--fs-lead);
     max-height: calc(100dvh - var(--header));
@@ -549,8 +574,95 @@ body:has(.hero--full) #conteudo {
     justify-content: flex-start;
   }
 
+  /*
+    O papel de cada linha fica no ::before, com uma máscara: na faixa de cima do menu (--nav-band), o papel some aos
+    poucos e aparece o vidro do menu, o degradê do cabeçalho. A faixa fica parada no topo do menu e as linhas passam por
+    ela ao rolar (retorno de 05/12/2026): o HeaderNav escreve em cada linha (e na caixa do submenu) --band-y, a distância
+    do topo dela até o topo da área visível do menu. Sem script, vale 0 (a faixa só no começo da primeira linha).
+    A curva é a da busca (o mesmo papel a 80% em cima, chegando ao papel em 200 px): 0,714 de papel sobre o vidro do
+    menu (30%) dá 80%, o mesmo da caixa do submenu (70% sobre o mesmo vidro); na faixa, a caixa e o que está em volta
+    ficam iguais e não se vê borda. A parte de baixo da máscara é bem alta (100000 px): com a altura da linha, ela
+    acabava acima das linhas longe do topo, e essas linhas ficavam sem papel.
+  */
+  .nav.is-open {
+    --nav-band: 224px;
+    --nav-band-fade: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.714) 0,
+      rgb(0 0 0 / 0.714) 24px,
+      rgb(0 0 0 / 0.757) 64px,
+      rgb(0 0 0 / 0.843) 104px,
+      rgb(0 0 0 / 0.929) 144px,
+      rgb(0 0 0 / 0.979) 184px,
+      #000 224px
+    );
+  }
+
   .nav.is-open > * {
+    position: relative;
+    isolation: isolate;
     flex-shrink: 0;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .nav.is-open > *::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--paper);
+  }
+
+  .nav.is-open > *::before,
+  .nav.is-open .nav-panel__inner::before {
+    -webkit-mask:
+      var(--nav-band-fade) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) / 100% var(--nav-band) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band) - 1px) /
+        100% 100000px no-repeat;
+    mask:
+      var(--nav-band-fade) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) / 100% var(--nav-band) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band) - 1px) /
+        100% 100000px no-repeat;
+  }
+
+  .nav.is-open > :first-child {
+    margin-top: calc(-1 * var(--space-3));
+    padding-top: var(--space-3);
+  }
+
+  /* O respiro de baixo do menu em papel, na última linha (rola com ela). */
+  .nav.is-open > :last-child {
+    margin-bottom: calc(-1 * var(--space-6));
+    padding-bottom: var(--space-6);
+  }
+
+  /*
+    Produtos e Coleções: papel na linha do título, nas margens dos lados e embaixo; só a caixa do submenu fica no vidro.
+    Fechado, as camadas cobrem a linha inteira.
+  */
+  .nav.is-open > .nav-area {
+    width: auto;
+  }
+
+  .nav.is-open > .nav-area::before {
+    background:
+      linear-gradient(var(--paper), var(--paper)) top / 100% var(--area-top-height, 52px) no-repeat,
+      linear-gradient(var(--paper), var(--paper)) left / var(--gutter) 100% no-repeat,
+      linear-gradient(var(--paper), var(--paper)) right / var(--gutter) 100% no-repeat,
+      linear-gradient(var(--paper), var(--paper)) bottom / 100% var(--space-4) no-repeat;
+  }
+
+  .nav.is-open > .nav-area:first-child {
+    --area-top-height: calc(52px + var(--space-3));
+  }
+
+  /* O respiro acima do PT/EN e das redes em papel, como as linhas. */
+  .nav.is-open > .nav__lang::before,
+  .nav.is-open > .header-social--menu::before {
+    --band-pad: var(--space-3);
+    top: calc(-1 * var(--space-3));
   }
 
   .nav.is-open > a,
@@ -631,18 +743,45 @@ body:has(.hero--full) #conteudo {
   }
 
   /*
-    Submenus de Produtos e Coleções num bloco à parte, separado dos títulos do menu (retorno de 04/12/2026: o "Ver todos
-    os produtos" ficava colado em Lançamentos e parecia mais uma aba).
+    Submenus de Produtos e Coleções numa caixa à parte, arredondada e encaixada embaixo do título (retornos de
+    04/12/2026): no lugar do bege, um vidro fosco, sem borda e dentro da largura do menu.
   */
   .nav-area .nav-panel {
     margin: var(--space-1) 0 var(--space-4);
   }
 
-  /* O submenu no mesmo vidro do menu, separado por um fio (retorno de 04/12/2026: sem o bege). */
+  /*
+    A caixa é o vidro: translúcida, com a página desfocada atrás (o desfoque é o do menu). Em volta, o papel das margens
+    da linha (acima); o ::before preenche de papel só o pedaço de fora de cada canto arredondado (uma borda em volta
+    ficaria fora da máscara da faixa de cima e marcava uma linha branca nos lados ao rolar).
+  */
   .nav-area .nav-panel__inner {
+    --corner: var(--radius);
+    position: relative;
+    isolation: isolate;
     padding: var(--space-4);
-    background: color-mix(in srgb, var(--paper) 40%, transparent);
-    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--paper) 70%, transparent);
+  }
+
+  .nav-area .nav-panel__inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+          circle at 100% 100%,
+          transparent calc(var(--corner) - 0.5px),
+          var(--paper) var(--corner)
+        )
+        left top / var(--corner) var(--corner) no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
+        right top / var(--corner) var(--corner) no-repeat,
+      radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
+        left bottom / var(--corner) var(--corner) no-repeat,
+      radial-gradient(circle at 0 0, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
+        right bottom / var(--corner) var(--corner) no-repeat;
   }
 
   .nav-panel__everything {
@@ -1011,13 +1150,26 @@ body:has(.hero--full) #conteudo {
 }
 
 .header-search__panel:has(.header-search__list, .header-search__empty) {
+  --glass: var(--search-glass);
+  /* Curva suave do vidro ao papel (04/12/2026: a passagem em linha reta mostrava onde o vidro acabava). */
   background: linear-gradient(
       to bottom,
-      var(--search-glass) 0,
-      var(--search-glass) calc(var(--space-5) + 56px),
-      var(--paper) calc(var(--space-5) + 56px + var(--space-10))
+      var(--glass) 0,
+      var(--glass) calc(var(--space-5) + 40px),
+      color-mix(in srgb, var(--paper) 83%, transparent) calc(calc(var(--space-5) + 40px) + 40px),
+      color-mix(in srgb, var(--paper) 89%, transparent) calc(calc(var(--space-5) + 40px) + 80px),
+      color-mix(in srgb, var(--paper) 95%, transparent) calc(calc(var(--space-5) + 40px) + 120px),
+      color-mix(in srgb, var(--paper) 98.5%, transparent) calc(calc(var(--space-5) + 40px) + 160px),
+      var(--paper) calc(calc(var(--space-5) + 40px) + 200px)
     )
     local;
+}
+
+/* No celular, o degradê fica parado no topo do painel e a lista passa por ele (retorno de 05/12/2026). */
+@media (max-width: 1239px) {
+  .header-search__panel:has(.header-search__list, .header-search__empty) {
+    background-attachment: scroll;
+  }
 }
 
 .header-search__panel[hidden] {

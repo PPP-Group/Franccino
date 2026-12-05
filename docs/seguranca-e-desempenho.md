@@ -127,6 +127,9 @@ Lote 4 (04/12/2026), no CI das imagens, já com o catálogo de demonstração (c
   +10%), porque os anteriores eram do site vazio: com peças e fotos, cada página faz mais pedidos. O LCP da home ficou
   com o limite anterior: com o catálogo, o navegador não registrou LCP nela (a maior coisa da tela é o filme ou o
   carrossel da capa), e um limite de zero não serve.
+- **Lojas com 32 pedidos de limite, não 23:** o mapa pede os ladrilhos do OpenStreetMap (8 no celular) só depois que o
+  JavaScript mede o quadro. Se isso acontece antes do fim da carga, eles entram na conta (27 pedidos na segunda rodada do
+  CI); se depois, ficam fora (19 na primeira). O limite segue a regra do script sobre o caso com o mapa.
 - **Carga** (20 visitantes ao mesmo tempo por 10 s, sem nenhum erro): home 180 por segundo (95% em até 0,15 s); lista
   de produtos 24 por segundo (95% em até 1,1 s); API da lista 45 por segundo (0,55 s); API dos filtros 83 por segundo
   (0,3 s). A lista de produtos é a mais cara: é montada por pedido, por causa dos filtros na URL.

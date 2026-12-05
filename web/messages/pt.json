@@ -84,6 +84,7 @@
   },
   "quote": {
     "viewList": "Ver a lista de desejos",
+    "viewShort": "Ver",
     "quickAdd": "Adicionar {name} à lista de desejos",
     "addedPendingFinish": "Adicionada à lista",
     "listFull": "A lista atingiu o limite de 50 itens. Envie esta solicitação antes de iniciar uma nova.",

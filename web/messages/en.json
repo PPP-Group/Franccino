@@ -84,6 +84,7 @@
   },
   "quote": {
     "viewList": "View wishlist",
+    "viewShort": "View",
     "quickAdd": "Add {name} to the wishlist",
     "addedPendingFinish": "Added to your list",
     "listFull": "The list has reached its limit of 50 items. Please send this request before starting a new one.",

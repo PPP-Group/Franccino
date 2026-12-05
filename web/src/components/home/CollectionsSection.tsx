@@ -12,6 +12,9 @@ const SHOWN = 6;
 /** Largura desenhada da faixa: a arte não é recortada (segue a proporção dela), então é a largura do bloco. */
 const WIDE_SIZES = '(max-width: 97.5rem) 94vw, 1448px';
 const HALF_SIZES = '(max-width: 48rem) 94vw, (max-width: 97.5rem) 47vw, 712px';
+/** A arte do cartão só aparece no celular (até 48rem, uma coluna), na largura da coluna. */
+const NARROW_MEDIA = '(max-width: 48rem)';
+const CARD_SIZES = '94vw';
 
 export type StripSize = 'wide' | 'half';
 
@@ -73,6 +76,13 @@ export function CollectionsSection({ collections, tone }: { collections: Collect
                         name={morphName('collection', collection.slug)}
                         image={collection.cover}
                         sizes={size === 'wide' ? WIDE_SIZES : HALF_SIZES}
+                        // No celular, a faixa larga do banner virava uma tarja fina (05/12/2026): no lugar dela, a arte
+                        // do cartão da página Coleções, mais alta.
+                        narrow={
+                          collection.card
+                            ? { image: collection.card, media: NARROW_MEDIA, sizes: CARD_SIZES }
+                            : null
+                        }
                       />
                     ) : null}
                   </span>

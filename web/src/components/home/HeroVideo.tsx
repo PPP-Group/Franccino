@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { HERO_MOBILE_QUERY, heroMobileSkip } from '@/lib/home/hero-video';
 import { useReducedMotion } from '@/lib/ui/use-reduced-motion';
 
 type NetworkInformation = { saveData?: boolean };
@@ -11,23 +12,12 @@ type NetworkInformation = { saveData?: boolean };
  * slide `hidden` nunca intersecta); pausa com a aba em segundo plano. Quem pediu menos movimento ou economia de dados
  * fica com a foto, que também é o que aparece até o primeiro quadro.
  */
-/**
- * Celular: começa depois da abertura com o título "Franccino", que no vídeo horizontal sai pequeno na tela em pé
- * (pedido de 04/12/2026, até chegar o vídeo próprio para o celular). Vale só para o filme do Clara Arte, pelo nome do
- * arquivo: outro vídeo enviado no painel toca do começo. Em segundos, o corte da cena.
- */
-const MOBILE_SKIP: Record<string, number> = { 'clara.mp4': 7.3 };
-const MOBILE_QUERY = '(max-width: 560px)';
-
-function mobileSkip(src: string): number {
-  const file = src.split('?')[0]?.split('/').pop() ?? '';
-  return MOBILE_SKIP[file] ?? 0;
-}
-
 export function HeroVideo({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const reducedMotion = useReducedMotion();
   const [playing, setPlaying] = useState(false);
+  // O ponto de começo (celular): o vídeo só aparece por cima da foto depois de chegar lá, sem mostrar a abertura.
+  const startRef = useRef(0);
 
   useEffect(() => {
     const video = ref.current;
@@ -40,7 +30,15 @@ export function HeroVideo({ src }: { src: string }) {
     video.muted = true;
     video.defaultMuted = true;
     // Sem `loop` no HTML: a volta ao começo é feita aqui, para o celular voltar ao ponto depois da abertura.
-    const start = window.matchMedia(MOBILE_QUERY).matches ? mobileSkip(src) : 0;
+    const start = window.matchMedia(HERO_MOBILE_QUERY).matches ? heroMobileSkip(src) : 0;
+    startRef.current = start;
+    // No celular a foto de capa (a vista aérea) fica escondida: o quadro do ponto de começo já aparece, mesmo parado.
+    const reveal = () => {
+      if (video.readyState >= 2 && video.currentTime >= start - 0.05) {
+        setPlaying(true);
+      }
+    };
+    video.addEventListener('seeked', reveal);
     const rewind = () => {
       if (video.currentTime < start) {
         video.currentTime = start;
@@ -85,6 +83,7 @@ export function HeroVideo({ src }: { src: string }) {
       document.removeEventListener('visibilitychange', sync);
       video.removeEventListener('ended', restart);
       video.removeEventListener('loadedmetadata', rewind);
+      video.removeEventListener('seeked', reveal);
       video.pause();
     };
   }, [reducedMotion, src]);
@@ -103,7 +102,11 @@ export function HeroVideo({ src }: { src: string }) {
       preload="metadata"
       aria-hidden="true"
       tabIndex={-1}
-      onPlaying={() => setPlaying(true)}
+      onPlaying={(event) => {
+        if (event.currentTarget.currentTime >= startRef.current - 0.05) {
+          setPlaying(true);
+        }
+      }}
     />
   );
 }

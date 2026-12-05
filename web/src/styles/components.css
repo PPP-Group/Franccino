@@ -385,6 +385,9 @@
   transition:
     transform var(--t-mid) var(--ease-out),
     visibility 0s linear var(--t-mid);
+  /* Do tamanho do texto: preso ao meio com `left: 50%`, sem isso a largura parava em metade da tela e o texto quebrava
+     várias vezes no celular (retorno de 04/12/2026). */
+  width: max-content;
   max-width: calc(100% - var(--space-6));
 }
 
@@ -399,6 +402,31 @@
 .toast a {
   color: var(--paper);
   font-weight: 500;
+}
+
+.toast__link-short {
+  display: none;
+}
+
+/* Celular: só "Adicionada à lista" e um "Ver" curto, em versalete sublinhado (retorno de 04/12/2026). */
+@media (max-width: 560px) {
+  .toast {
+    gap: var(--space-3);
+    white-space: nowrap;
+  }
+
+  .toast__link-long {
+    display: none;
+  }
+
+  .toast__link-short {
+    display: inline;
+    font-size: var(--fs-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 @media (max-width: 560px) {

@@ -6,6 +6,7 @@ import { ROOM_PLANNER_ENABLED } from '@/lib/features';
 import type { Banner } from '@/lib/api/types';
 import { heroSizes } from '@/lib/images/cover';
 import { buildSrcSet } from '@/lib/images/srcset';
+import { heroMobileSkip } from '@/lib/home/hero-video';
 import { HeroVideo } from './HeroVideo';
 
 type HeroSectionProps = {
@@ -48,7 +49,16 @@ export function HeroSection({ banner, brandNames, designerCount, index = 0 }: He
 
   const cta = banner.cta_url ? { url: banner.cta_url, label: banner.cta_label } : null;
   return (
-    <section className={first ? 'hero hero--photo hero--full' : 'hero hero--photo'} aria-labelledby={titleId}>
+    <section
+      className={[
+        'hero hero--photo',
+        first ? 'hero--full' : '',
+        banner.video && heroMobileSkip(banner.video) > 0 ? 'hero--skip-mobile' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      aria-labelledby={titleId}
+    >
       <picture className="hero__picture">
         {banner.image_mobile ? (
           <source

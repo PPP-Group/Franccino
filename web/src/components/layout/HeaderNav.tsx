@@ -64,6 +64,14 @@ function entryHref(menu: NavMenuKey, slug: string) {
   return categoryHref(menu, slug);
 }
 
+/** Linhas do menu recolhido e caixas de submenu, que pintam o papel com a máscara da faixa de cima. */
+function banded(nav: HTMLElement): HTMLElement[] {
+  return [
+    ...(Array.from(nav.children) as HTMLElement[]),
+    ...nav.querySelectorAll<HTMLElement>('.nav-panel__inner'),
+  ];
+}
+
 export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: NavTabImages }) {
   const t = useTranslations('header');
   const nav = useTranslations('nav');
@@ -205,6 +213,45 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
     root.style.overflow = 'hidden';
     return () => {
       root.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  // O degradê do topo do menu recolhido fica parado e as linhas passam por ele (chrome.css, --band-y): cada linha e a
+  // caixa do submenu recebem a distância do próprio topo até o topo do menu, ao rolar e quando um submenu abre ou fecha.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!open || !nav) {
+      return;
+    }
+    let frame = 0;
+    function place() {
+      frame = 0;
+      if (!nav) {
+        return;
+      }
+      const top = nav.getBoundingClientRect().top;
+      for (const el of banded(nav)) {
+        el.style.setProperty('--band-y', `${top - el.getBoundingClientRect().top}px`);
+      }
+    }
+    function schedule() {
+      if (!frame) {
+        frame = requestAnimationFrame(place);
+      }
+    }
+    place();
+    nav.addEventListener('scroll', schedule, { passive: true });
+    const resize = new ResizeObserver(schedule);
+    for (const row of Array.from(nav.children)) {
+      resize.observe(row);
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      nav.removeEventListener('scroll', schedule);
+      resize.disconnect();
+      for (const el of banded(nav)) {
+        el.style.removeProperty('--band-y');
+      }
     };
   }, [open]);
 

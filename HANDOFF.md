@@ -2,7 +2,7 @@
 
 Documento de passagem de contexto, para continuar o trabalho em outra conta ou sessão. As seções 1 a 11 fecham a
 sessão de 2026-09-30 a 2026-10-04; as seções 12 em diante registram cada sessão seguinte, em ordem. Cada seção
-descreve o estado do dia dela: **o estado atual é o da última seção** (56, de 04/12/2026). Quando uma seção antiga
+descreve o estado do dia dela: **o estado atual é o da última seção** (57, de 04/12/2026). Quando uma seção antiga
 diz que um PR está aberto ou que não há outras branches, vale o que vem depois.
 
 - **Estado técnico detalhado do projeto** (fases P1–P5, ledgers, pendências de contrato):
@@ -2332,9 +2332,8 @@ iPhone 13 e no iPad (toque simulado nos arrastes).
   como em Lançamentos.
 - **Ponto clicável no celular:** cartão menor (132 px).
 - **Setas da linha do tempo (Fábrica):** iguais às das faixas de peças (caixa com contorno, embaixo, à direita).
-- **Catálogos, "Visualizar":** depois do cadastro, o PDF abre na mesma aba (a aba nova era bloqueada). **Pendente:** o
-  Chrome do Android não tem leitor de PDF e sempre baixa. Para ver no Android, precisa de um leitor dentro do site
-  (pdf.js, dependência nova, esperando o ok do tech lead).
+- **Catálogos, "Visualizar":** depois do cadastro, o PDF abre na mesma aba (a aba nova era bloqueada). No Android,
+  ver a seção 57.
 - **Contato e Seja um parceiro:** os canais com o rótulo em cima e o valor embaixo (`facts--stacked`).
 - **Grade no celular:** a peça com outras cores mostra as miniaturas delas no canto de baixo da foto (`plate__colors`).
 - **Filtros no celular:**
@@ -2366,7 +2365,67 @@ Pedido do Pedro Ivo: uma passada leve no painel pelo celular, sem auditoria comp
 - **Ambiente local:** o `composer install --no-scripts` não publica os arquivos do Filament, e o painel abre sem estilo.
   Rodar `php artisan filament:assets` depois da instalação.
 
-## 57. 04/12/2026: segurança e desempenho, lote 4
+## 57. 04/12/2026 (noite): segundo retorno do celular
+
+Branch `fix/celular-04-12-b`, saída da `develop`. Conferido num `next dev` contra a API do preview, com Playwright no
+iPhone 13 e no computador.
+
+- **Menu do celular:** volta o degradê do cabeçalho (papel embaixo, mais claro em cima). Só o submenu de Produtos e
+  Coleções é vidro, de uma borda à outra, mais transparente e mais desfocado, sem borda. Como um vidro dentro de outro
+  não enxerga a página, o papel do menu fica nas linhas e não no menu inteiro (`chrome.css`).
+- **Lista dos filtros no celular:** abria com 3 opções e a primeira cortada. A barra de filtros presa tinha rolagem
+  própria e cortava a lista. Agora a lista abre para o lado com mais espaço e, para cima, para embaixo do cabeçalho
+  (`Select.tsx`, `--select-room`).
+- **Aviso de "adicionada" no celular:** uma linha só, "Adicionada à lista" e "Ver" em versalete sublinhado.
+- **Acabamento em detalhe** (peça e Acabamentos, celular e computador): o cabeçalho pulava e sumia durante a animação.
+  A camada própria do cabeçalho na troca de página ficava por cima da janela. Durante a animação da janela, o cabeçalho
+  fica sem camada (`data-vt-dialog`, `motion.css`).
+- **Vídeo da home no celular:** começa em 7,6 s, já na cena da mulher em pé, e só aparece por cima da foto depois de
+  chegar lá (`HeroVideo`). Não deu para ver tocando aqui (o Chromium sem H.264); conferir no celular depois do deploy.
+- **Linha do tempo da Fábrica:** a faixa tinha a altura do ano mais comprido (2021, com 433 px no celular), e as setas
+  ficavam longe dos anos à vista. A altura agora acompanha os anos à vista, com transição (`Timeline.tsx`,
+  `--tl-height`): no começo da faixa, o bloco passou de 590 para 351 px no celular.
+- **PDF no Android:** o Chrome do Android 12 ou mais novo (versão 135 em diante) abre PDF na própria aba, e a API já
+  manda o PDF para abrir (`inline`). Baixam: aba anônima, Android 11 ou mais antigo e o Samsung Internet (que oferece
+  abrir com outro app). Sem mudança e sem leitor próprio (pdf.js).
+- **Depois do deploy (mesmo dia):**
+  - o "quadro da vista aérea" no celular era a capa do banner (`clara-capa`, o primeiro quadro do filme), que aparece
+    até o vídeo carregar. No celular, com o vídeo que pula a abertura, a capa fica escondida e o banner fica escuro até
+    o quadro da cena da mulher em pé (`hero--skip-mobile`, `lib/home/hero-video.ts`);
+  - menu do computador (Produtos e Coleções): o mesmo degradê do menu do celular e da busca, vidro logo abaixo do
+    cabeçalho e papel atrás das categorias.
+  - O site compila ao subir: depois do merge, as mudanças levam alguns minutos para aparecer, e a aba aberta pede
+    recarregar.
+- **Terceiro retorno (mesmo dia):**
+  - submenu do celular de volta à caixa encaixada embaixo de Produtos e Coleções, arredondada e sem borda, com vidro
+    fosco no lugar do bege; o menu voltou ao degradê de antes (sem a página aparecendo por trás);
+  - computador: o degradê da busca e dos menus vai do vidro ao papel numa curva suave, sem a linha onde o vidro acaba,
+    e o fio entre o cabeçalho e o painel aberto some.
+- **05/12/2026:** o vidro da caixa do submenu do celular não aparecia: um desfoque dentro de outro não enxerga a página,
+  e atrás da caixa só havia o papel do menu. O papel passou para as linhas do menu e para a borda da caixa (box-shadow
+  sem desfoque); a caixa fica quase transparente (papel a 40%) e mostra a página desfocada pelo menu (28 px).
+- **05/12/2026 (segunda rodada):** o degradê do menu quebrava no meio de "PRODUTOS" (metade vidro, metade papel), e a
+  faixa de papel presa embaixo do menu cortava as linhas ao rolar ("Sofás" pela metade). Agora o menu é só vidro; o
+  degradê da primeira linha chega ao papel antes da caixa, o papel da linha cobre o título, as margens e o espaço embaixo
+  da caixa, e o papel do fim vem da última linha, que rola junto. A caixa ficou um pouco mais branca (papel a 55%).
+- **05/12/2026 (terceira rodada):** nos cantos, o papel das margens cobria o degradê do título (branco até o cabeçalho e
+  vidro de repente); as margens agora começam abaixo do título. A caixa do submenu ficou mais clara (papel a 70%).
+- **05/12/2026 (quinta rodada):**
+  - menu do celular: as linhas longe do topo ficavam sem papel (a máscara tinha a altura da linha e acabava antes dela;
+    estava assim na `main` desde o #240). A parte de baixo da máscara agora é bem alta, e as duas partes se sobrepõem
+    1 px (sem a linha fina no fim da faixa);
+  - faixa de cima com a curva da busca: papel a 80% em cima (o mesmo da caixa do submenu, sem borda entre as duas),
+    chegando ao papel em 224 px. A caixa do submenu também passa pela faixa;
+  - coleções na home: no celular (até 48rem), a arte do cartão da página Coleções no lugar da faixa do banner
+    (`ApiImage`/`MorphImage` com `narrow`, um `<picture>`; uma foto só, para não repetir o nome da transição);
+  - foto que flutua das coleções (menu, filtros, sugestões da busca): a arte do cartão, onde houver.
+- **05/12/2026 (sexta rodada):** a foto que cresce da coleção (home no celular → página da coleção, e a volta) estava
+  quebrada desde a troca pela arte do cartão. Na ida, o banner usava a arte do cartão como foto provisória e trocava
+  no fim; na volta, a faixa mostrava o banner largo e só depois a arte. Agora a foto provisória só vem da origem quando
+  é a mesma foto (`isSamePhoto`, pelo `/media/{id}/` do endereço) e, em tela estreita, sai da foto `narrow`
+  (`MorphImage`). Vale também para o cartão da página Coleções e do designer.
+
+## 58. 04/12/2026: segurança e desempenho, lote 4
 
 Continuação das seções 51 a 53. Branch `feat/seguranca-desempenho-lote-4`. O estado de cada item segue em
 `docs/seguranca-e-desempenho.md`.

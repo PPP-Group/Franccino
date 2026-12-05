@@ -48,7 +48,11 @@ export function navMenus(
     ].sort(byName),
     collections: collections
       .filter((collection) => collection.product_count > 0)
-      .map((collection) => ({ slug: collection.slug, name: collection.name, image: collection.cover }))
+      .map((collection) => ({
+        slug: collection.slug,
+        name: collection.name,
+        image: collection.card ?? collection.cover,
+      }))
       .sort(byName),
   };
 }
