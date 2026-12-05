@@ -2431,3 +2431,9 @@ iPhone 13 e no computador.
   com a rolagem por uma animação ligada à rolagem (`animation-timeline: scroll()`). As duas rodam no fio de rolagem do
   navegador. O script só mede o papel quando o tamanho muda; sem `animation-timeline` (Firefox), ele move o papel ao
   rolar.
+- **05/12/2026 (oitava rodada):** no submenu do celular, no começo e no fim da rolagem, o furo do papel descolava da
+  caixa de vidro por um instante (borda branca em cima, escura embaixo). Duas causas prováveis, as duas tratadas: o
+  "elástico" do iOS (e o esticar do Android) leva o conteúdo além do fim, e a animação do papel para no limite
+  (`overscroll-behavior: none` no menu aberto); e o Chrome não roda no fio de rolagem a animação de um `<svg>`, então o
+  papel virou imagem de fundo (SVG em `data:`) de um `div`. A conferência só vale no celular de verdade: o Chromium sem
+  tela não reproduz o atraso.
