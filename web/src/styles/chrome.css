@@ -603,23 +603,28 @@ body:has(.hero--full) #conteudo {
     Fechado, as camadas cobrem a linha inteira.
   */
   .nav.is-open > .nav-area {
-    --area-top: linear-gradient(var(--paper), var(--paper)) top / 100% 52px no-repeat;
+    --area-top-height: 52px;
+    --area-top: linear-gradient(var(--paper), var(--paper)) top / 100% var(--area-top-height) no-repeat;
     width: auto;
+    /* As margens começam abaixo do título, para não cobrir o degradê nos cantos (retorno de 05/12/2026). */
     background:
       var(--area-top),
-      linear-gradient(var(--paper), var(--paper)) left / var(--gutter) 100% no-repeat,
-      linear-gradient(var(--paper), var(--paper)) right / var(--gutter) 100% no-repeat,
+      linear-gradient(var(--paper), var(--paper)) left bottom / var(--gutter)
+        calc(100% - var(--area-top-height)) no-repeat,
+      linear-gradient(var(--paper), var(--paper)) right bottom / var(--gutter)
+        calc(100% - var(--area-top-height)) no-repeat,
       linear-gradient(var(--paper), var(--paper)) bottom / 100% var(--space-4) no-repeat;
   }
 
   /* Na primeira linha, o degradê chega ao papel antes da caixa: sem corte no meio do título. */
   .nav.is-open > .nav-area:first-child {
+    --area-top-height: calc(52px + var(--space-3));
     --area-top: linear-gradient(
         to bottom,
         color-mix(in srgb, var(--paper) 70%, transparent),
         var(--paper) 52px
       )
-      top / 100% calc(52px + var(--space-3)) no-repeat;
+      top / 100% var(--area-top-height) no-repeat;
   }
 
   /* O respiro acima do PT/EN e das redes em papel, como as linhas. */
@@ -719,7 +724,7 @@ body:has(.hero--full) #conteudo {
   */
   .nav-area .nav-panel__inner {
     padding: var(--space-4);
-    background: color-mix(in srgb, var(--paper) 55%, transparent);
+    background: color-mix(in srgb, var(--paper) 70%, transparent);
     box-shadow: 0 0 0 6px var(--paper);
   }
 
