@@ -2408,3 +2408,5 @@ iPhone 13 e no computador.
   faixa de papel presa embaixo do menu cortava as linhas ao rolar ("Sofás" pela metade). Agora o menu é só vidro; o
   degradê da primeira linha chega ao papel antes da caixa, o papel da linha cobre o título, as margens e o espaço embaixo
   da caixa, e o papel do fim vem da última linha, que rola junto. A caixa ficou um pouco mais branca (papel a 55%).
+- **05/12/2026 (terceira rodada):** nos cantos, o papel das margens cobria o degradê do título (branco até o cabeçalho e
+  vidro de repente); as margens agora começam abaixo do título. A caixa do submenu ficou mais clara (papel a 70%).
