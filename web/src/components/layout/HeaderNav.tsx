@@ -64,6 +64,14 @@ function entryHref(menu: NavMenuKey, slug: string) {
   return categoryHref(menu, slug);
 }
 
+/** Linhas do menu recolhido e caixas de submenu, que pintam o papel com a máscara da faixa de cima. */
+function banded(nav: HTMLElement): HTMLElement[] {
+  return [
+    ...(Array.from(nav.children) as HTMLElement[]),
+    ...nav.querySelectorAll<HTMLElement>('.nav-panel__inner'),
+  ];
+}
+
 export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: NavTabImages }) {
   const t = useTranslations('header');
   const nav = useTranslations('nav');
@@ -208,8 +216,8 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
     };
   }, [open]);
 
-  // O degradê do topo do menu recolhido fica parado e as linhas passam por ele (chrome.css, --band-y): cada linha
-  // recebe a distância do próprio topo até o topo da área visível do menu, ao rolar e quando um submenu abre ou fecha.
+  // O degradê do topo do menu recolhido fica parado e as linhas passam por ele (chrome.css, --band-y): cada linha e a
+  // caixa do submenu recebem a distância do próprio topo até o topo do menu, ao rolar e quando um submenu abre ou fecha.
   useEffect(() => {
     const nav = navRef.current;
     if (!open || !nav) {
@@ -221,8 +229,9 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
       if (!nav) {
         return;
       }
-      for (const row of Array.from(nav.children) as HTMLElement[]) {
-        row.style.setProperty('--band-y', `${nav.scrollTop - row.offsetTop}px`);
+      const top = nav.getBoundingClientRect().top;
+      for (const el of banded(nav)) {
+        el.style.setProperty('--band-y', `${top - el.getBoundingClientRect().top}px`);
       }
     }
     function schedule() {
@@ -240,8 +249,8 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
       cancelAnimationFrame(frame);
       nav.removeEventListener('scroll', schedule);
       resize.disconnect();
-      for (const row of Array.from(nav.children) as HTMLElement[]) {
-        row.style.removeProperty('--band-y');
+      for (const el of banded(nav)) {
+        el.style.removeProperty('--band-y');
       }
     };
   }, [open]);

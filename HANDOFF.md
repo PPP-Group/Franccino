@@ -2410,3 +2410,12 @@ iPhone 13 e no computador.
   da caixa, e o papel do fim vem da última linha, que rola junto. A caixa ficou um pouco mais branca (papel a 55%).
 - **05/12/2026 (terceira rodada):** nos cantos, o papel das margens cobria o degradê do título (branco até o cabeçalho e
   vidro de repente); as margens agora começam abaixo do título. A caixa do submenu ficou mais clara (papel a 70%).
+- **05/12/2026 (quinta rodada):**
+  - menu do celular: as linhas longe do topo ficavam sem papel (a máscara tinha a altura da linha e acabava antes dela;
+    estava assim na `main` desde o #240). A parte de baixo da máscara agora é bem alta, e as duas partes se sobrepõem
+    1 px (sem a linha fina no fim da faixa);
+  - faixa de cima com a curva da busca: papel a 80% em cima (o mesmo da caixa do submenu, sem borda entre as duas),
+    chegando ao papel em 224 px. A caixa do submenu também passa pela faixa;
+  - coleções na home: no celular (até 48rem), a arte do cartão da página Coleções no lugar da faixa do banner
+    (`ApiImage`/`MorphImage` com `narrow`, um `<picture>`; uma foto só, para não repetir o nome da transição);
+  - foto que flutua das coleções (menu, filtros, sugestões da busca): a arte do cartão, onde houver.
