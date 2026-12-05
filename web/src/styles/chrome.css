@@ -574,22 +574,46 @@ body:has(.hero--full) #conteudo {
     justify-content: flex-start;
   }
 
+  /*
+    O papel de cada linha fica no ::before, com uma máscara: na faixa de cima do menu (--nav-band), o papel some aos
+    poucos e aparece o vidro do menu, o degradê do cabeçalho. A faixa fica parada no topo do menu e as linhas passam por
+    ela ao rolar (retorno de 05/12/2026): o HeaderNav escreve em cada linha --band-y, a distância do topo da linha até o
+    topo da área visível do menu. Sem script, vale 0 (a faixa só no começo da primeira linha).
+  */
+  .nav.is-open {
+    --nav-band: 56px;
+  }
+
   .nav.is-open > * {
+    position: relative;
+    isolation: isolate;
     flex-shrink: 0;
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
-    background: var(--paper);
   }
 
-  /* A primeira linha começa no vidro do cabeçalho e vira papel: o degradê do menu. */
+  .nav.is-open > *::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--paper);
+    -webkit-mask:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.55), #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) /
+        100% var(--nav-band) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band)) / 100%
+        100% no-repeat;
+    mask:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.55), #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px)) /
+        100% var(--nav-band) no-repeat,
+      linear-gradient(#000, #000) 0 calc(var(--band-y, 0px) + var(--band-pad, 0px) + var(--nav-band)) / 100%
+        100% no-repeat;
+  }
+
   .nav.is-open > :first-child {
     margin-top: calc(-1 * var(--space-3));
     padding-top: var(--space-3);
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--paper) 70%, transparent),
-      var(--paper) 52px
-    );
   }
 
   /* O respiro de baixo do menu em papel, na última linha (rola com ela). */
@@ -603,34 +627,26 @@ body:has(.hero--full) #conteudo {
     Fechado, as camadas cobrem a linha inteira.
   */
   .nav.is-open > .nav-area {
-    --area-top-height: 52px;
-    --area-top: linear-gradient(var(--paper), var(--paper)) top / 100% var(--area-top-height) no-repeat;
     width: auto;
-    /* As margens começam abaixo do título, para não cobrir o degradê nos cantos (retorno de 05/12/2026). */
+  }
+
+  .nav.is-open > .nav-area::before {
     background:
-      var(--area-top),
-      linear-gradient(var(--paper), var(--paper)) left bottom / var(--gutter)
-        calc(100% - var(--area-top-height)) no-repeat,
-      linear-gradient(var(--paper), var(--paper)) right bottom / var(--gutter)
-        calc(100% - var(--area-top-height)) no-repeat,
+      linear-gradient(var(--paper), var(--paper)) top / 100% var(--area-top-height, 52px) no-repeat,
+      linear-gradient(var(--paper), var(--paper)) left / var(--gutter) 100% no-repeat,
+      linear-gradient(var(--paper), var(--paper)) right / var(--gutter) 100% no-repeat,
       linear-gradient(var(--paper), var(--paper)) bottom / 100% var(--space-4) no-repeat;
   }
 
-  /* Na primeira linha, o degradê chega ao papel antes da caixa: sem corte no meio do título. */
   .nav.is-open > .nav-area:first-child {
     --area-top-height: calc(52px + var(--space-3));
-    --area-top: linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--paper) 70%, transparent),
-        var(--paper) 52px
-      )
-      top / 100% var(--area-top-height) no-repeat;
   }
 
   /* O respiro acima do PT/EN e das redes em papel, como as linhas. */
-  .nav.is-open > .nav__lang,
-  .nav.is-open > .header-social--menu {
-    box-shadow: 0 calc(-1 * var(--space-3)) 0 var(--paper);
+  .nav.is-open > .nav__lang::before,
+  .nav.is-open > .header-social--menu::before {
+    --band-pad: var(--space-3);
+    top: calc(-1 * var(--space-3));
   }
 
   .nav.is-open > a,
@@ -720,12 +736,36 @@ body:has(.hero--full) #conteudo {
 
   /*
     A caixa é o vidro: translúcida, com a página desfocada atrás (o desfoque é o do menu). Em volta, o papel das margens
-    da linha (acima); a borda de 6 px sem desfoque só preenche os cantos arredondados.
+    da linha (acima); o ::before preenche de papel só o pedaço de fora de cada canto arredondado (uma borda em volta
+    ficaria fora da máscara da faixa de cima e marcava uma linha branca nos lados ao rolar).
   */
   .nav-area .nav-panel__inner {
+    --corner: var(--radius);
+    position: relative;
+    isolation: isolate;
     padding: var(--space-4);
     background: color-mix(in srgb, var(--paper) 70%, transparent);
-    box-shadow: 0 0 0 6px var(--paper);
+  }
+
+  .nav-area .nav-panel__inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+          circle at 100% 100%,
+          transparent calc(var(--corner) - 0.5px),
+          var(--paper) var(--corner)
+        )
+        left top / var(--corner) var(--corner) no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
+        right top / var(--corner) var(--corner) no-repeat,
+      radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
+        left bottom / var(--corner) var(--corner) no-repeat,
+      radial-gradient(circle at 0 0, transparent calc(var(--corner) - 0.5px), var(--paper) var(--corner))
+        right bottom / var(--corner) var(--corner) no-repeat;
   }
 
   .nav-panel__everything {
@@ -1107,6 +1147,13 @@ body:has(.hero--full) #conteudo {
       var(--paper) calc(calc(var(--space-5) + 40px) + 200px)
     )
     local;
+}
+
+/* No celular, o degradê fica parado no topo do painel e a lista passa por ele (retorno de 05/12/2026). */
+@media (max-width: 1239px) {
+  .header-search__panel:has(.header-search__list, .header-search__empty) {
+    background-attachment: scroll;
+  }
 }
 
 .header-search__panel[hidden] {
