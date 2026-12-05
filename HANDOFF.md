@@ -2401,3 +2401,6 @@ iPhone 13 e no computador.
     fosco no lugar do bege; o menu voltou ao degradê de antes (sem a página aparecendo por trás);
   - computador: o degradê da busca e dos menus vai do vidro ao papel numa curva suave, sem a linha onde o vidro acaba,
     e o fio entre o cabeçalho e o painel aberto some.
+- **05/12/2026:** o vidro da caixa do submenu do celular não aparecia: um desfoque dentro de outro não enxerga a página,
+  e atrás da caixa só havia o papel do menu. O papel passou para as linhas do menu e para a borda da caixa (box-shadow
+  sem desfoque); a caixa fica quase transparente (papel a 40%) e mostra a página desfocada pelo menu (28 px).
