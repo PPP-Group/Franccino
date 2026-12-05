@@ -208,6 +208,44 @@ export function HeaderNav({ menus, tabImages }: { menus: NavMenus; tabImages: Na
     };
   }, [open]);
 
+  // O degradê do topo do menu recolhido fica parado e as linhas passam por ele (chrome.css, --band-y): cada linha
+  // recebe a distância do próprio topo até o topo da área visível do menu, ao rolar e quando um submenu abre ou fecha.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!open || !nav) {
+      return;
+    }
+    let frame = 0;
+    function place() {
+      frame = 0;
+      if (!nav) {
+        return;
+      }
+      for (const row of Array.from(nav.children) as HTMLElement[]) {
+        row.style.setProperty('--band-y', `${nav.scrollTop - row.offsetTop}px`);
+      }
+    }
+    function schedule() {
+      if (!frame) {
+        frame = requestAnimationFrame(place);
+      }
+    }
+    place();
+    nav.addEventListener('scroll', schedule, { passive: true });
+    const resize = new ResizeObserver(schedule);
+    for (const row of Array.from(nav.children)) {
+      resize.observe(row);
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      nav.removeEventListener('scroll', schedule);
+      resize.disconnect();
+      for (const row of Array.from(nav.children) as HTMLElement[]) {
+        row.style.removeProperty('--band-y');
+      }
+    };
+  }, [open]);
+
   // Ao passar para a largura de desktop (girar o tablet, redimensionar) o botão
   // some; fechar o menu libera a rolagem que o bloqueio acima prendeu.
   useEffect(() => {
